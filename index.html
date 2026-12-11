@@ -88,6 +88,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .explain{margin:0 0 20px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A;font-size:15px;line-height:1.5;color:#A9B1BD}
 .explain summary{min-height:28px;font-size:16px;font-weight:700;color:#E8EAED;cursor:pointer}
 .explain[open] summary{margin-bottom:10px}
+.note{margin:0 0 12px;font-size:14px;color:#8A94A3;font-style:italic}
 .explain p{margin:0 0 8px}
 .explain p:last-child{margin:0}
 .explain b{color:#F5C542}
@@ -233,7 +234,7 @@ const T = {
     match: 'MATCH', matches: 'MATCHEN', m1: 'match', mN: 'matchen', hStad: 'Tik op een stadion om de wedstrijden te zien.',
     hTeams: (n) => `${n} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'uur volgt', capTbc: 'capaciteit volgt',
-    exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling. Eén score per stadion.',
+    exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling, maar ook parkeren en de service van eten en drinken. Eén score per stadion.', personal: 'Alle scores zijn mijn persoonlijke ervaring en mening.',
     exHome: 'per wedstrijd: de sfeer van de thuisfans.', exAway: 'per wedstrijd: de sfeer van de uitfans.',
     exT: 'gemiddelde van de stadion-sterren en de gemiddelde sfeer van de thuisfans in dat stadion.',
     exFan: 'gemiddelde van alle sfeersterren die de fans van een club kregen, thuis én uit.',
@@ -252,7 +253,7 @@ const T = {
     match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', hStad: 'Tap a stadium to see the matches.',
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
-    exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character. One score per stadium.',
+    exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character, but also parking and the food and drink service. One score per stadium.', personal: 'All scores are my personal experience and opinion.',
     exHome: 'per match: the atmosphere of the home fans.', exAway: 'per match: the atmosphere of the away fans.',
     exT: 'average of the stadium stars and the average atmosphere of the home fans at that stadium.',
     exFan: 'average of all atmosphere stars a club\'s fans received, home and away.',
@@ -272,7 +273,7 @@ const T = {
     match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion, um die Spiele zu sehen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
-    exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Bauwerk, Sicht aufs Spielfeld und Ausstrahlung. Eine Wertung pro Stadion.',
+    exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Bauwerk, Sicht aufs Spielfeld und Ausstrahlung, aber auch Parken und der Service bei Essen und Trinken. Eine Wertung pro Stadion.', personal: 'Alle Wertungen sind meine persönliche Erfahrung und Meinung.',
     exHome: 'pro Spiel: die Stimmung der Heimfans.', exAway: 'pro Spiel: die Stimmung der Gästefans.',
     exT: 'Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung der Heimfans in diesem Stadion.',
     exFan: 'Durchschnitt aller Stimmungssterne, die die Fans eines Vereins bekommen haben, daheim und auswärts.',
@@ -404,6 +405,7 @@ function renderRanking() {
   const fans = fanScores();
   const empty = rankView === 'stad' ? !stad.length : !fans.length;
   document.getElementById('hint').innerHTML = `<div class="seg" id="rankSeg"><button type="button" data-v="stad" aria-pressed="${rankView === 'stad'}">${L().rkStad}</button><button type="button" data-v="fans" aria-pressed="${rankView === 'fans'}">${L().rkFans}</button></div>
+<p class="note">${L().personal}</p>
 <details class="explain"><summary>${L().exH}</summary>
 <p><b>${L().stadium} (1–5★)</b> – ${L().exS}</p>
 <p><b>${L().home} (1–5★)</b> – ${L().exHome}</p>
