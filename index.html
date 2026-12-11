@@ -61,6 +61,8 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .sc{margin:-2px 0 2px;font-size:13px;line-height:1.4;color:#8A94A3}
 .sc::before{content:'⚽ ';font-size:11px}
 .rate{display:flex;align-items:center;gap:10px;font-size:13px;color:#8A94A3}
+.rate .rl{flex:none;min-width:72px}
+.rate.big .rl{min-width:0}
 .rate.big{padding:14px 20px;border-bottom:1px solid #252D3A;font-size:15px;color:#E8EAED;font-weight:700}
 .stars{display:inline-flex;color:#F5C542;letter-spacing:2px}
 .stars .off{color:#3A4352}
@@ -78,7 +80,8 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .editbar button,.linkbtn{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .linkbtn{color:#6E7885;font-weight:400}
 .explain{margin:0 0 20px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A;font-size:15px;line-height:1.5;color:#A9B1BD}
-.explain h2{margin:0 0 10px;font-size:16px;color:#E8EAED}
+.explain summary{min-height:28px;font-size:16px;font-weight:700;color:#E8EAED;cursor:pointer}
+.explain[open] summary{margin-bottom:10px}
 .explain p{margin:0 0 8px}
 .explain p:last-child{margin:0}
 .explain b{color:#F5C542}
@@ -225,8 +228,10 @@ const T = {
     hTeams: (n) => `${n} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'uur volgt', capTbc: 'capaciteit volgt',
     exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling. Eén score per stadion.',
-    exF: 'per wedstrijd bekeken: de sfeer van zowel de thuis- als de uitfans. Elke match is anders.',
-    exT: 'het gemiddelde van de stadion-sterren en de gemiddelde sfeer van al mijn matchen in dat stadion.', score: 'Score',
+    exHome: 'per wedstrijd: de sfeer van de thuisfans.', exAway: 'per wedstrijd: de sfeer van de uitfans.',
+    exT: 'gemiddelde van de stadion-sterren en de gemiddelde sfeer van de thuisfans in dat stadion.',
+    exFan: 'gemiddelde van alle sfeersterren die de fans van een club kregen, thuis én uit.',
+    home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
     voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
@@ -241,8 +246,10 @@ const T = {
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
     exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character. One score per stadium.',
-    exF: 'rated per match: the atmosphere of both the home and the away fans. Every match is different.',
-    exT: 'the average of the stadium stars and the average atmosphere of all my matches at that stadium.', score: 'Score',
+    exHome: 'per match: the atmosphere of the home fans.', exAway: 'per match: the atmosphere of the away fans.',
+    exT: 'average of the stadium stars and the average atmosphere of the home fans at that stadium.',
+    exFan: 'average of all atmosphere stars a club\'s fans received, home and away.',
+    home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
@@ -258,8 +265,10 @@ const T = {
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
     exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Bauwerk, Sicht aufs Spielfeld und Ausstrahlung. Eine Wertung pro Stadion.',
-    exF: 'pro Spiel bewertet: die Stimmung der Heim- und der Gästefans. Jedes Spiel ist anders.',
-    exT: 'der Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung all meiner Spiele in diesem Stadion.', score: 'Wertung',
+    exHome: 'pro Spiel: die Stimmung der Heimfans.', exAway: 'pro Spiel: die Stimmung der Gästefans.',
+    exT: 'Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung der Heimfans in diesem Stadion.',
+    exFan: 'Durchschnitt aller Stimmungssterne, die die Fans eines Vereins bekommen haben, daheim und auswärts.',
+    home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
     voteH: 'Für wen bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
@@ -298,7 +307,7 @@ const base = M.map((r) => {
 const SB = 'https://orciotkstclbqgahyozi.supabase.co';
 const SBKEY = 'sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
 const sbHead = { apikey: SBKEY, 'Content-Type': 'application/json' };
-const R = { stadium: {}, match: {} };
+const R = { stadium: {}, match: {}, away: {} };
 let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
@@ -319,9 +328,10 @@ function stadiumScore(k) {
 }
 async function loadRatings() {
   try {
-    const [a, b] = await Promise.all(['stadium_ratings', 'match_ratings'].map((t) => fetch(`${SB}/rest/v1/${t}?select=*`, { headers: sbHead }).then((r) => (r.ok ? r.json() : []))));
+    const [a, b, c] = await Promise.all(['stadium_ratings', 'match_ratings', 'away_ratings'].map((t) => fetch(`${SB}/rest/v1/${t}?select=*`, { headers: sbHead }).then((r) => (r.ok ? r.json() : []))));
     a.forEach((r) => (R.stadium[r.stadium] = Number(r.stars)));
     b.forEach((r) => (R.match[r.match_id] = Number(r.stars)));
+    c.forEach((r) => (R.away[r.match_id] = Number(r.stars)));
     render();
   } catch (e) { /* offline: site werkt gewoon zonder sterren */ }
 }
@@ -339,7 +349,8 @@ ${m.hs ? `<p class="sc">${esc(tr(m.hs))}</p>` : ''}
 <div class="row ${m.a !== null && m.a < m.h ? 'lose' : ''}"><span>${esc(m.away)}</span><b>${m.a ?? '–'}</b></div>
 ${m.as ? `<p class="sc">${esc(tr(m.as))}</p>` : ''}
 ${where ? `<p class="where">${esc(where)}</p>` : ''}
-<div class="rate"><span>${L().sfeer}</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
+<div class="rate"><span class="rl">${L().home}</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
+<div class="rate"><span class="rl">${L().away}</span>${starsHtml('away', mid(m), R.away[mid(m)] || 0)}</div>
 </div>`;
 
 const stadiumItems = Object.keys(S).map((k) => {
@@ -366,19 +377,41 @@ const teamItems = Object.keys(teams).map((n) => ({
 let tab = 'stadions', open = null;
 const listEl = document.getElementById('list');
 
+let rankView = 'stad';
+function fanScores() {
+  const c = {};
+  const add = (club, side, v) => { if (!v || BUITENLAND.includes(club)) return; (c[club] = c[club] || { h: [], a: [] })[side].push(v); };
+  base.forEach((m) => { add(m.home, 'h', R.match[mid(m)]); add(m.away, 'a', R.away[mid(m)]); });
+  const avg = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
+  return Object.keys(c).map((club) => ({ club, h: c[club].h, a: c[club].a, hAvg: avg(c[club].h), aAvg: avg(c[club].a), total: avg(c[club].h.concat(c[club].a)) }))
+    .sort((x, y) => y.total - x.total || (y.h.length + y.a.length) - (x.h.length + x.a.length));
+}
 function renderRanking() {
-  const rows = stadiumItems.map((i) => ({ i, s: stadiumScore(i.key) })).filter((x) => x.s.total).sort((a, b) => b.s.total - a.s.total);
-  document.getElementById('hint').innerHTML = `<div class="explain">
-<h2>${L().exH}</h2>
+  const stad = stadiumItems.map((i) => ({ i, s: stadiumScore(i.key) })).filter((x) => x.s.total).sort((a, b) => b.s.total - a.s.total);
+  const fans = fanScores();
+  const empty = rankView === 'stad' ? !stad.length : !fans.length;
+  document.getElementById('hint').innerHTML = `<div class="seg" id="rankSeg"><button type="button" data-v="stad" aria-pressed="${rankView === 'stad'}">${L().rkStad}</button><button type="button" data-v="fans" aria-pressed="${rankView === 'fans'}">${L().rkFans}</button></div>
+<details class="explain"><summary>${L().exH}</summary>
 <p><b>${L().stadium} (1–5★)</b> – ${L().exS}</p>
-<p><b>${L().sfeer} (1–5★)</b> – ${L().exF}</p>
-<p><b>${L().score}</b> – ${L().exT}</p>
-</div>${rows.length ? '' : `<p>${L().none}</p>`}`;
-  listEl.innerHTML = rows.map(({ i, s }, n) => `<div class="rank">
+<p><b>${L().home} (1–5★)</b> – ${L().exHome}</p>
+<p><b>${L().away} (1–5★)</b> – ${L().exAway}</p>
+<p><b>${L().stadScore}</b> – ${L().exT}</p>
+<p><b>${L().fanScore}</b> – ${L().exFan}</p>
+</details>
+${empty ? `<p>${L().none}</p>` : ''}`;
+  const n1 = (n) => `${n} ${n === 1 ? L().m1 : L().mN}`;
+  listEl.innerHTML = rankView === 'stad'
+    ? stad.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
-<div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(i.title)}</h3>
-<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().sfeer} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${s.nSf} ${s.nSf === 1 ? L().m1 : L().mN})` : ''}</p></div>
+<div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title))}</h3>
+<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p></div>
 <div class="tot">${fmt(s.total)}<small>${L().of5}</small></div>
+</div>`).join('')
+    : fans.map((f, n) => `<div class="rank">
+<div class="pos">${n + 1}</div>
+<div class="info"><h3>${esc(f.club)}</h3>
+<p class="sub">${L().homeS} ${f.h.length ? fmt(f.hAvg) + '★ (' + n1(f.h.length) + ')' : '–'} · ${L().awayS} ${f.a.length ? fmt(f.aAvg) + '★ (' + n1(f.a.length) + ')' : '–'}</p></div>
+<div class="tot">${fmt(f.total)}<small>${L().of5}</small></div>
 </div>`).join('');
 }
 
@@ -524,6 +557,11 @@ document.getElementById('editOff').addEventListener('click', () => {
   render();
 });
 
+document.getElementById('hint').addEventListener('click', (e) => {
+  const b = e.target.closest('#rankSeg button');
+  if (!b) return;
+  rankView = b.dataset.v; renderRanking();
+});
 document.getElementById('lang').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
