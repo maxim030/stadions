@@ -171,7 +171,7 @@ const M = [
   ['24/02/2019', 'Zo', '18:00', 'Borussia Dortmund', '3 - 2', 'Bayer Leverkusen', 'sip', 'Uitverkocht', "Zagadou 30' · Sancho 38' · Götze 60'", "Volland 37' · Tah 75'"],
   ['09/02/2019', 'Za', '15:30', 'Borussia Dortmund', '3 - 3', 'TSG Hoffenheim', 'sip', 'Uitverkocht', "Sancho 32' · Götze 43' · Guerreiro 66'", "Belfodil 75', 87' · Kadeřábek 83'"],
   ['26/01/2019', 'Za', '15:30', 'Borussia Dortmund', '5 - 1', 'Hannover 96', 'sip', 'Uitverkocht', "Hakimi 24' · Reus 60' · Götze 62' · Guerreiro 67' · Witsel 90'", "Bakalorz 86'"],
-  ['28/11/2018', 'Wo', '21:00', 'Borussia Dortmund', '0 - 0', 'Club Brugge', 'sip', 'Uitverkocht', '', ''],
+  ['28/11/2018', 'Wo', '21:00', 'Borussia Dortmund', '0 - 0', 'Club Brugge', 'sip', 'Uitverkocht · Champions League', '', ''],
   ['10/11/2018', 'Za', '13:00', '1. FC Köln', '8 - 1', 'Dynamo Dresden', 'rhe', 'Uitverkocht', "Córdoba 3', 51' · Terodde 42', 46', 61' · Hector 56', 83' · Schaub 78'", "Atik 72'"],
   ['25/08/2018', 'Za', '15:30', 'Fortuna Düsseldorf', '1 - 2', 'FC Augsburg', 'msa', '40.000 fans', "Raman 39'", "Hinteregger 57' · Hahn 76'"],
   ['11/03/2018', 'Zo', '18:00', 'Borussia Dortmund', '3 - 2', 'Eintracht Frankfurt', 'sip', 'Uitverkocht', "Russ 12' (e.d.) · Batshuayi 77', 90+4'", "Jović 75' · Blum 90+1'"],
@@ -248,7 +248,8 @@ base.forEach((m) => {
   [[m.home, m.h, m.a], [m.away, m.a, m.h]].forEach(([name, own, opp]) => {
     if (BUITENLAND.includes(name)) return;
     const t = (teams[name] = teams[name] || { w: 0, d: 0, l: 0, list: [] });
-    if (own !== null) { if (own > opp) t.w++; else if (own < opp) t.l++; else t.d++; }
+    // oefenmatchen tellen niet mee voor W/G/V
+    if (own !== null && !/oefenmatch/i.test(m.crowd)) { if (own > opp) t.w++; else if (own < opp) t.l++; else t.d++; }
     t.list.push(m);
   });
 });
