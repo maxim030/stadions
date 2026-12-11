@@ -75,6 +75,11 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .editbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#2A2410;border:1px solid #F5C542;font-size:14px;color:#F5C542}
 .editbar button,.linkbtn{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .linkbtn{color:#6E7885;font-weight:400}
+.explain{margin:0 0 20px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A;font-size:15px;line-height:1.5;color:#A9B1BD}
+.explain h2{margin:0 0 10px;font-size:16px;color:#E8EAED}
+.explain p{margin:0 0 8px}
+.explain p:last-child{margin:0}
+.explain b{color:#F5C542}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -262,9 +267,12 @@ const listEl = document.getElementById('list');
 
 function renderRanking() {
   const rows = stadiumItems.map((i) => ({ i, s: stadiumScore(i.key) })).filter((x) => x.s.total).sort((a, b) => b.s.total - a.s.total);
-  document.getElementById('hint').textContent = rows.length
-    ? 'Score = gemiddelde van stadion-sterren en de gemiddelde sfeer van mijn wedstrijden daar.'
-    : 'Nog geen beoordelingen. Zodra er sterren gegeven zijn, verschijnt hier de ranking.';
+  document.getElementById('hint').innerHTML = `<div class="explain">
+<h2>Hoe werkt de score?</h2>
+<p><b>Stadion (1–5★)</b> – het stadion zelf: gebouw, zicht op het veld en uitstraling. Eén score per stadion.</p>
+<p><b>Sfeer (1–5★)</b> – per wedstrijd bekeken: de sfeer van zowel de thuis- als de uitfans. Elke match is anders.</p>
+<p><b>Score</b> – het gemiddelde van de stadion-sterren en de gemiddelde sfeer van al mijn matchen in dat stadion.</p>
+</div>${rows.length ? '' : '<p>Nog geen beoordelingen.</p>'}`;
   listEl.innerHTML = rows.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(i.title)}</h3>
