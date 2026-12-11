@@ -74,6 +74,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .rank .tot{flex:none;text-align:right;font-family:'Archivo Black',sans-serif;font-size:26px;color:#F5C542;line-height:1}
 .rank .tot small{display:block;font-family:inherit;font-size:11px;color:#8A94A3;margin-top:4px}
 .editbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#2A2410;border:1px solid #F5C542;font-size:14px;color:#F5C542}
+.editbar[hidden]{display:none}
 .editbar button,.linkbtn{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .linkbtn{color:#6E7885;font-weight:400}
 .explain{margin:0 0 20px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A;font-size:15px;line-height:1.5;color:#A9B1BD}
@@ -81,6 +82,10 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .explain p{margin:0 0 8px}
 .explain p:last-child{margin:0}
 .explain b{color:#F5C542}
+.lang{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#161C26;border:1px solid #252D3A}
+.lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:#A9B1BD;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#252D3A;color:#F5C542}
+.hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -91,28 +96,31 @@ footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom
 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>
 DUITSEVOETBALBELEVING
 </div>
-<a class="cta" href="https://www.tiktok.com/@duitsevoetbalbeleving">Volg op TikTok</a>
+<div class="hright">
+<div class="lang" id="lang" role="group" aria-label="Taal / Language / Sprache"><button type="button" data-l="nl">NL</button><button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button></div>
+<a class="cta" href="https://www.tiktok.com/@duitsevoetbalbeleving" data-t="follow">Volg op TikTok</a>
+</div>
 </header>
 
 <section class="wrap hero">
-<h1 class="display">Mijn stadions – Groundhopping</h1>
-<p class="lead">Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.</p>
+<h1 class="display" data-t="title">Mijn stadions – Groundhopping</h1>
+<p class="lead" data-t="lead">Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.</p>
 </section>
 
 <section class="wrap stats">
-<div class="stat"><b id="nMatches">0</b><span>wedstrijden</span></div>
-<div class="stat"><b id="nStadiums">0</b><span>stadions</span></div>
-<div class="stat"><b id="nGoals">0</b><span>doelpunten gezien</span></div>
-<div class="stat"><b id="firstYear">–</b><span>eerste wedstrijd</span></div>
+<div class="stat"><b id="nMatches">0</b><span data-t="sMatches">wedstrijden</span></div>
+<div class="stat"><b id="nStadiums">0</b><span data-t="sStadiums">stadions</span></div>
+<div class="stat"><b id="nGoals">0</b><span data-t="sGoals">doelpunten gezien</span></div>
+<div class="stat"><b id="firstYear">–</b><span data-t="sFirst">eerste wedstrijd</span></div>
 </section>
 
 <main class="wrap">
 <div class="tabs" role="tablist" aria-label="Weergave">
-<button type="button" role="tab" data-tab="stadions" aria-selected="true">Stadions</button>
-<button type="button" role="tab" data-tab="ploegen" aria-selected="false">Ploegen</button>
+<button type="button" role="tab" data-tab="stadions" aria-selected="true" data-t="tStad">Stadions</button>
+<button type="button" role="tab" data-tab="ploegen" aria-selected="false" data-t="tTeams">Ploegen</button>
 <button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
 </div>
-<div class="editbar" id="editbar" hidden><span>Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.</span><button type="button" id="editOff">Uit</button></div>
+<div class="editbar" id="editbar" hidden><span data-t="editbar">Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div>
 <p class="hint" id="hint"></p>
 <div class="list" id="list"></div>
 </main>
@@ -187,13 +195,67 @@ const M = [
   ['05/11/2015', 'Do', '19:00', 'Borussia Dortmund', '4 - 0', 'FK Qäbälä', 'sip', '57.000 fans · Europa League', "Reus 28' · Aubameyang 45' · Zenjov 67' (e.d.) · Mkhitaryan 70'", '']
 ];
 
+// ---------- Talen ----------
+const T = {
+  nl: { follow: 'Volg op TikTok', title: 'Mijn stadions – Groundhopping', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
+    sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sFirst: 'eerste wedstrijd', tStad: 'Stadions', tTeams: 'Ploegen',
+    editbar: 'Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.', off: 'Uit',
+    match: 'MATCH', matches: 'MATCHEN', m1: 'match', mN: 'matchen', hStad: 'Tik op een stadion om de wedstrijden te zien.',
+    hTeams: (n) => `${n} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
+    stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'uur volgt', capTbc: 'capaciteit volgt',
+    exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling. Eén score per stadion.',
+    exF: 'per wedstrijd bekeken: de sfeer van zowel de thuis- als de uitfans. Elke match is anders.',
+    exT: 'het gemiddelde van de stadion-sterren en de gemiddelde sfeer van al mijn matchen in dat stadion.', score: 'Score',
+    pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
+    days: {}, words: [] },
+  en: { follow: 'Follow on TikTok', title: 'My stadiums – Groundhopping', lead: 'Every German stadium I have visited, with every match I saw there.',
+    sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sFirst: 'first match', tStad: 'Stadiums', tTeams: 'Teams',
+    editbar: 'Rating mode on – tap the stars. Tap the same star again = half star, once more = clear.', off: 'Off',
+    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', hStad: 'Tap a stadium to see the matches.',
+    hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
+    stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
+    exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character. One score per stadium.',
+    exF: 'rated per match: the atmosphere of both the home and the away fans. Every match is different.',
+    exT: 'the average of the stadium stars and the average atmosphere of all my matches at that stadium.', score: 'Score',
+    pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
+    days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
+    words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
+  de: { follow: 'Folge auf TikTok', title: 'Meine Stadien – Groundhopping', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
+    sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sFirst: 'erstes Spiel', tStad: 'Stadien', tTeams: 'Vereine',
+    editbar: 'Bewertungsmodus an – tippe auf die Sterne. Nochmal auf denselben Stern = halber Stern, nochmal = löschen.', off: 'Aus',
+    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion, um die Spiele zu sehen.',
+    hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
+    stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
+    exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Bauwerk, Sicht aufs Spielfeld und Ausstrahlung. Eine Wertung pro Stadion.',
+    exF: 'pro Spiel bewertet: die Stimmung der Heim- und der Gästefans. Jedes Spiel ist anders.',
+    exT: 'der Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung all meiner Spiele in diesem Stadion.', score: 'Wertung',
+    pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
+    days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
+    words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
+};
+let lang = 'nl';
+try { lang = localStorage.getItem('stadionsLang') || ''; } catch (e) {}
+if (!T[lang]) { const n = (navigator.language || 'nl').slice(0, 2); lang = T[n] ? n : n === 'fr' ? 'nl' : 'en'; }
+const L = () => T[lang];
+const tr = (s) => {
+  let r = String(s);
+  L().words.forEach(([a, b]) => (r = r.split(a).join(b)));
+  if (lang === 'en') r = r.replace(/(\d)\.(\d{3})/g, '$1,$2');
+  return r;
+};
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = L()[el.dataset.t]));
+  document.querySelectorAll('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+}
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let goals = 0;
 const base = M.map((r) => {
   const g = r[4].split('-').map((x) => parseInt(x, 10));
   const ok = g.length === 2 && !isNaN(g[0]) && !isNaN(g[1]);
   if (ok) goals += g[0] + g[1];
-  return { date: r[0], day: r[1], time: r[2] || 'uur volgt', home: r[3], away: r[5], key: r[6], h: ok ? g[0] : null, a: ok ? g[1] : null, crowd: r[7] || '', hs: r[8] || '', as: r[9] || '' };
+  return { date: r[0], day: r[1], time: r[2] || '', home: r[3], away: r[5], key: r[6], h: ok ? g[0] : null, a: ok ? g[1] : null, crowd: r[7] || '', hs: r[8] || '', as: r[9] || '' };
 });
 
 // ---------- Beoordelingen (Supabase) ----------
@@ -204,13 +266,13 @@ const R = { stadium: {}, match: {} };
 let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
-const fmt = (x) => x.toFixed(1).replace('.', ',');
+const fmt = (x) => (lang === 'en' ? x.toFixed(1) : x.toFixed(1).replace('.', ','));
 const cls = (n, val) => (n <= val ? 'on' : n - 0.5 === val ? 'h' : '');
 const fmtS = (x) => (x % 1 ? fmt(x) : String(x));
 const starsHtml = (kind, id, val) => {
   if (pin) return `<span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${cls(n, val)}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n} ster${n > 1 ? 'ren' : ''}">★</button>`).join('')}</span>`;
-  if (!val) return '<span class="stars"><span class="off">nog niet beoordeeld</span></span>';
-  return `<span class="stars" aria-label="${fmtS(val)} van 5">${[1, 2, 3, 4, 5].map((n) => `<span class="${cls(n, val) || 'off'}">★</span>`).join('')}</span>`;
+  if (!val) return '<span class="stars"><span class="off">${L().notRated}</span></span>';
+  return `<span class="stars" aria-label="${fmtS(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="${cls(n, val) || 'off'}">★</span>`).join('')}</span>`;
 };
 function stadiumScore(k) {
   const st = R.stadium[k] || 0;
@@ -235,18 +297,18 @@ async function rpc(fn, body) {
 
 const matchHtml = (m, where) => `
 <div class="m">
-<div class="meta"><span>${esc(m.day)} ${esc(m.date)} · ${esc(m.time)}</span><span>${esc(m.crowd)}</span></div>
+<div class="meta"><span>${esc(L().days[m.day] || m.day)} ${esc(m.date)} · ${esc(m.time || L().tbc)}</span><span>${esc(tr(m.crowd))}</span></div>
 <div class="row ${m.h !== null && m.h < m.a ? 'lose' : ''}"><span>${esc(m.home)}</span><b>${m.h ?? '–'}</b></div>
-${m.hs ? `<p class="sc">${esc(m.hs)}</p>` : ''}
+${m.hs ? `<p class="sc">${esc(tr(m.hs))}</p>` : ''}
 <div class="row ${m.a !== null && m.a < m.h ? 'lose' : ''}"><span>${esc(m.away)}</span><b>${m.a ?? '–'}</b></div>
-${m.as ? `<p class="sc">${esc(m.as)}</p>` : ''}
+${m.as ? `<p class="sc">${esc(tr(m.as))}</p>` : ''}
 ${where ? `<p class="where">${esc(where)}</p>` : ''}
-<div class="rate"><span>Sfeer</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
+<div class="rate"><span>${L().sfeer}</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
 </div>`;
 
 const stadiumItems = Object.keys(S).map((k) => {
   const list = base.filter((m) => m.key === k);
-  return { id: 's:' + k, key: k, kicker: S[k].club, title: S[k].name, sub: S[k].city + ' · ' + (S[k].capacity || 'capaciteit volgt'), list, where: false };
+  return { id: 's:' + k, key: k, kicker: S[k].club, title: S[k].name, sub: () => tr(S[k].city + ' · ' + (S[k].capacity || L().capTbc)), list, where: false };
 }).filter((i) => i.list.length).sort((a, b) => b.list.length - a.list.length);
 
 // Buitenlandse ploegen niet tonen bij Ploegen (wel bij Stadions)
@@ -262,7 +324,7 @@ base.forEach((m) => {
   });
 });
 const teamItems = Object.keys(teams).map((n) => ({
-  id: 't:' + n, kicker: '', title: n, sub: `Met mij erbij: ${teams[n].w}W · ${teams[n].d}G · ${teams[n].l}V`, list: teams[n].list, where: true
+  id: 't:' + n, kicker: '', title: n, sub: () => L().record(teams[n].w, teams[n].d, teams[n].l), list: teams[n].list, where: true
 })).sort((a, b) => b.list.length - a.list.length || a.title.localeCompare(b.title));
 
 let tab = 'stadions', open = null;
@@ -271,16 +333,16 @@ const listEl = document.getElementById('list');
 function renderRanking() {
   const rows = stadiumItems.map((i) => ({ i, s: stadiumScore(i.key) })).filter((x) => x.s.total).sort((a, b) => b.s.total - a.s.total);
   document.getElementById('hint').innerHTML = `<div class="explain">
-<h2>Hoe werkt de score?</h2>
-<p><b>Stadion (1–5★)</b> – het stadion zelf: gebouw, zicht op het veld en uitstraling. Eén score per stadion.</p>
-<p><b>Sfeer (1–5★)</b> – per wedstrijd bekeken: de sfeer van zowel de thuis- als de uitfans. Elke match is anders.</p>
-<p><b>Score</b> – het gemiddelde van de stadion-sterren en de gemiddelde sfeer van al mijn matchen in dat stadion.</p>
-</div>${rows.length ? '' : '<p>Nog geen beoordelingen.</p>'}`;
+<h2>${L().exH}</h2>
+<p><b>${L().stadium} (1–5★)</b> – ${L().exS}</p>
+<p><b>${L().sfeer} (1–5★)</b> – ${L().exF}</p>
+<p><b>${L().score}</b> – ${L().exT}</p>
+</div>${rows.length ? '' : `<p>${L().none}</p>`}`;
   listEl.innerHTML = rows.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(i.title)}</h3>
-<p class="sub">Stadion ${s.st ? fmtS(s.st) + '★' : '–'} · Sfeer ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${s.nSf} ${s.nSf === 1 ? 'match' : 'matchen'})` : ''}</p></div>
-<div class="tot">${fmt(s.total)}<small>van 5</small></div>
+<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().sfeer} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${s.nSf} ${s.nSf === 1 ? L().m1 : L().mN})` : ''}</p></div>
+<div class="tot">${fmt(s.total)}<small>${L().of5}</small></div>
 </div>`).join('');
 }
 
@@ -290,19 +352,17 @@ function render() {
   document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   if (tab === 'ranking') return renderRanking();
   const items = tab === 'stadions' ? stadiumItems : teamItems;
-  document.getElementById('hint').textContent = tab === 'stadions'
-    ? 'Tik op een stadion om de wedstrijden te zien.'
-    : `${teamItems.length} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`;
+  document.getElementById('hint').textContent = tab === 'stadions' ? L().hStad : L().hTeams(teamItems.length);
   listEl.innerHTML = items.map((i) => {
     const isOpen = open === i.id;
     const n = i.list.length;
     return `<article class="card ${isOpen ? 'open' : ''}">
 <button type="button" class="head" data-id="${esc(i.id)}" aria-expanded="${isOpen}">
-<div class="badge"><b>${n}</b><small>${n === 1 ? 'MATCH' : 'MATCHEN'}</small></div>
-<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub)}${i.key && stadiumScore(i.key).total ? ` · <span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}</p></div>
+<div class="badge"><b>${n}</b><small>${n === 1 ? L().match : L().matches}</small></div>
+<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub())}${i.key && stadiumScore(i.key).total ? ` · <span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}</p></div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
-${isOpen ? `<div class="matches">${i.key ? `<div class="rate big"><span>Stadion</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${i.list.map((m) => matchHtml(m, i.where ? S[m.key].name : '')).join('')}</div>` : ''}
+${isOpen ? `<div class="matches">${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${i.list.map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}</div>` : ''}
 </article>`;
   }).join('');
 }
@@ -323,7 +383,7 @@ listEl.addEventListener('click', async (e) => {
     } catch (err) {
       if (old) R[kind][id] = old; else delete R[kind][id];
       render();
-      alert('Opslaan mislukt. Controleer je internet of code.');
+      alert(L().saveFail);
     }
     return;
   }
@@ -340,14 +400,14 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
 });
 
 document.getElementById('editOn').addEventListener('click', async () => {
-  const p = prompt('Code om te beoordelen:');
+  const p = prompt(L().pin);
   if (!p) return;
   try {
-    if (!(await rpc('check_pin', { pin: p.trim() }))) return alert('Verkeerde code.');
+    if (!(await rpc('check_pin', { pin: p.trim() }))) return alert(L().wrong);
     pin = p.trim();
     try { localStorage.setItem('stadionsPin', pin); } catch (e) {}
     render();
-  } catch (e) { alert('Geen verbinding. Probeer later opnieuw.'); }
+  } catch (e) { alert(L().offline); }
 });
 document.getElementById('editOff').addEventListener('click', () => {
   pin = null;
@@ -355,11 +415,20 @@ document.getElementById('editOff').addEventListener('click', () => {
   render();
 });
 
+document.getElementById('lang').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem('stadionsLang', lang); } catch (e) {}
+  applyLang(); render();
+});
+
 document.getElementById('nMatches').textContent = base.length;
 document.getElementById('nStadiums').textContent = stadiumItems.length;
 document.getElementById('nGoals').textContent = goals;
 document.getElementById('firstYear').textContent = Math.min(...base.map((m) => +m.date.slice(-4)));
 document.getElementById('year').textContent = new Date().getFullYear();
+applyLang();
 render();
 loadRatings();
 </script>
