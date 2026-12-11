@@ -69,7 +69,13 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .edit .stars{letter-spacing:0}
 .stars button{min-width:40px;min-height:40px;padding:0;border:0;background:none;font-size:26px;line-height:1;color:#3A4352;cursor:pointer}
 .stars button.on{color:#F5C542}
-.stars .h,.stars button.h{background:linear-gradient(90deg,#F5C542 50%,#3A4352 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars .p{-webkit-background-clip:text;background-clip:text;color:transparent}
+.val{min-width:28px;font-weight:700;color:#F5C542;font-variant-numeric:tabular-nums}
+.ctl{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.adj{flex:none;width:34px;height:34px;border:1px solid #2E3848;border-radius:50%;background:#1B2230;color:#E9ECF1;font:inherit;font-size:18px;line-height:1;cursor:pointer}
+.edit .rate{flex-wrap:wrap;row-gap:2px}
+.edit .rate .rl{width:100%}
+.edit .stars button{min-width:30px;min-height:40px;font-size:24px}
 .score{color:#F5C542;font-weight:700}
 .rank{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
 .rank .pos{flex:none;width:40px;font-family:'Archivo Black',sans-serif;font-size:24px;color:#7FA7FF;text-align:center}
@@ -144,7 +150,7 @@ DUITSEVOETBALBELEVING
 <button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
 <button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
-<div class="editbar" id="editbar" hidden><span data-t="editbar">Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div>
+<div class="editbar" id="editbar" hidden><span data-t="editbar">Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div>
 <p class="hint" id="hint"></p>
 <div class="list" id="list"></div>
 </main>
@@ -223,7 +229,7 @@ const M = [
 const T = {
   nl: { follow: 'Volg op TikTok', title: 'Mijn stadions – Groundhopping', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sFirst: 'eerste wedstrijd', tStad: 'Stadions', tTeams: 'Ploegen',
-    editbar: 'Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.', off: 'Uit',
+    editbar: 'Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
     match: 'MATCH', matches: 'MATCHEN', m1: 'match', mN: 'matchen', hStad: 'Tik op een stadion om de wedstrijden te zien.',
     hTeams: (n) => `${n} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'uur volgt', capTbc: 'capaciteit volgt',
@@ -231,6 +237,7 @@ const T = {
     exHome: 'per wedstrijd: de sfeer van de thuisfans.', exAway: 'per wedstrijd: de sfeer van de uitfans.',
     exT: 'gemiddelde van de stadion-sterren en de gemiddelde sfeer van de thuisfans in dat stadion.',
     exFan: 'gemiddelde van alle sfeersterren die de fans van een club kregen, thuis én uit.',
+    exFix: 'Met weinig matchen wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer matchen, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
     home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
     voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
@@ -241,7 +248,7 @@ const T = {
     days: {}, words: [] },
   en: { follow: 'Follow on TikTok', title: 'My stadiums – Groundhopping', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sFirst: 'first match', tStad: 'Stadiums', tTeams: 'Teams',
-    editbar: 'Rating mode on – tap the stars. Tap the same star again = half star, once more = clear.', off: 'Off',
+    editbar: 'Rating mode on – tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
     match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', hStad: 'Tap a stadium to see the matches.',
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
@@ -249,6 +256,7 @@ const T = {
     exHome: 'per match: the atmosphere of the home fans.', exAway: 'per match: the atmosphere of the away fans.',
     exT: 'average of the stadium stars and the average atmosphere of the home fans at that stadium.',
     exFan: 'average of all atmosphere stars a club\'s fans received, home and away.',
+    exFix: 'With only a few matches, the atmosphere is pulled slightly towards the average, so one lucky night doesn\'t decide everything. The more matches, the smaller this correction.', fix: 'Fair correction',
     home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
@@ -260,7 +268,7 @@ const T = {
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
   de: { follow: 'Folge auf TikTok', title: 'Meine Stadien – Groundhopping', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sFirst: 'erstes Spiel', tStad: 'Stadien', tTeams: 'Vereine',
-    editbar: 'Bewertungsmodus an – tippe auf die Sterne. Nochmal auf denselben Stern = halber Stern, nochmal = löschen.', off: 'Aus',
+    editbar: 'Bewertungsmodus an – tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
     match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion, um die Spiele zu sehen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
@@ -268,6 +276,7 @@ const T = {
     exHome: 'pro Spiel: die Stimmung der Heimfans.', exAway: 'pro Spiel: die Stimmung der Gästefans.',
     exT: 'Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung der Heimfans in diesem Stadion.',
     exFan: 'Durchschnitt aller Stimmungssterne, die die Fans eines Vereins bekommen haben, daheim und auswärts.',
+    exFix: 'Bei wenigen Spielen wird die Stimmung leicht zum Durchschnitt gezogen, damit nicht ein einzelner Glückstag alles entscheidet. Je mehr Spiele, desto kleiner die Korrektur.', fix: 'Faire Korrektur',
     home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
@@ -312,18 +321,21 @@ let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
 const fmt = (x) => (lang === 'en' ? x.toFixed(1) : x.toFixed(1).replace('.', ','));
-const cls = (n, val) => (n <= val ? 'on' : n - 0.5 === val ? 'h' : '');
-const fmtS = (x) => (x % 1 ? fmt(x) : String(x));
+const fmtS = (x) => (Math.round(x * 10) % 10 ? fmt(x) : String(Math.round(x)));
+const fillStyle = (n, val) => { const p = Math.round(Math.max(0, Math.min(1, val - (n - 1))) * 100); return `background-image:linear-gradient(90deg,#F5C542 ${p}%,#3A4352 ${p}%)`; };
 const starsHtml = (kind, id, val) => {
-  if (pin) return `<span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${cls(n, val)}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n} ster${n > 1 ? 'ren' : ''}">★</button>`).join('')}</span>`;
-  if (!val) return '<span class="stars"><span class="off">${L().notRated}</span></span>';
-  return `<span class="stars" aria-label="${fmtS(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="${cls(n, val) || 'off'}">★</span>`).join('')}</span>`;
+  if (pin) return `<span class="ctl"><span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="p" style="${fillStyle(n, val)}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n}">★</button>`).join('')}</span><button type="button" class="adj" data-kind="${kind}" data-id="${esc(id)}" data-d="-1" aria-label="-0,1">−</button><button type="button" class="adj" data-kind="${kind}" data-id="${esc(id)}" data-d="1" aria-label="+0,1">+</button><span class="val">${val ? fmt(val) : '–'}</span></span>`;
+  if (!val) return `<span class="stars"><span class="off">${L().notRated}</span></span>`;
+  return `<span class="stars" aria-label="${fmt(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="p" style="${fillStyle(n, val)}">★</span>`).join('')}</span><span class="val">${fmt(val)}</span>`;
 };
+// Slimme correctie: bij weinig matchen wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
+const mean = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
+const shrink = (l, m) => (l.length ? (l.reduce((x, y) => x + y, 0) + m) / (l.length + 1) : 0);
 function stadiumScore(k) {
   const st = R.stadium[k] || 0;
   const sf = base.filter((m) => m.key === k).map((m) => R.match[mid(m)]).filter(Boolean);
-  const avg = sf.length ? sf.reduce((a, b) => a + b, 0) / sf.length : 0;
-  const parts = [st, avg].filter(Boolean);
+  const avg = mean(sf);
+  const parts = [st, shrink(sf, mean(Object.values(R.match)))].filter(Boolean);
   return { st, avg, nSf: sf.length, total: parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0 };
 }
 async function loadRatings() {
@@ -382,8 +394,9 @@ function fanScores() {
   const c = {};
   const add = (club, side, v) => { if (!v || BUITENLAND.includes(club)) return; (c[club] = c[club] || { h: [], a: [] })[side].push(v); };
   base.forEach((m) => { add(m.home, 'h', R.match[mid(m)]); add(m.away, 'a', R.away[mid(m)]); });
-  const avg = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
-  return Object.keys(c).map((club) => ({ club, h: c[club].h, a: c[club].a, hAvg: avg(c[club].h), aAvg: avg(c[club].a), total: avg(c[club].h.concat(c[club].a)) }))
+  const all = Object.values(c).flatMap((x) => x.h.concat(x.a));
+  const m = mean(all);
+  return Object.keys(c).map((club) => ({ club, h: c[club].h, a: c[club].a, hAvg: mean(c[club].h), aAvg: mean(c[club].a), total: shrink(c[club].h.concat(c[club].a), m) }))
     .sort((x, y) => y.total - x.total || (y.h.length + y.a.length) - (x.h.length + x.a.length));
 }
 function renderRanking() {
@@ -397,6 +410,7 @@ function renderRanking() {
 <p><b>${L().away} (1–5★)</b> – ${L().exAway}</p>
 <p><b>${L().stadScore}</b> – ${L().exT}</p>
 <p><b>${L().fanScore}</b> – ${L().exFan}</p>
+<p><b>${L().fix}</b> – ${L().exFix}</p>
 </details>
 ${empty ? `<p>${L().none}</p>` : ''}`;
   const n1 = (n) => `${n} ${n === 1 ? L().m1 : L().mN}`;
@@ -510,13 +524,15 @@ listEl.addEventListener('click', async (e) => {
     finally { F.busy = false; }
     return;
   }
-  const s = e.target.closest('.stars button');
+  const s = e.target.closest('.stars button, .adj');
   if (s) {
     const { kind, id } = s.dataset;
     const old = R[kind][id] || 0;
-    // tik = hele ster, nog eens = halve ster, nog eens = wissen
-    const t = +s.dataset.n;
-    const n = old === t ? t - 0.5 : old === t - 0.5 ? 0 : t;
+    // tik op ster = hele score (nog eens = wissen), − / + = 0,1 erbij of eraf
+    let n;
+    if (s.dataset.d) n = Math.max(0, Math.min(50, Math.round(old * 10) + +s.dataset.d)) / 10;
+    else n = old === +s.dataset.n ? 0 : +s.dataset.n;
+    if (n === old) return;
     if (n) R[kind][id] = n; else delete R[kind][id];
     render();
     try {
