@@ -60,6 +60,21 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .where{margin:0;font-size:13px;color:#8A94A3}
 .sc{margin:-2px 0 2px;font-size:13px;line-height:1.4;color:#8A94A3}
 .sc::before{content:'⚽ ';font-size:11px}
+.rate{display:flex;align-items:center;gap:10px;font-size:13px;color:#8A94A3}
+.rate.big{padding:14px 20px;border-bottom:1px solid #252D3A;font-size:15px;color:#E8EAED;font-weight:700}
+.stars{display:inline-flex;color:#F5C542;letter-spacing:2px}
+.stars .off{color:#3A4352}
+.edit .stars{letter-spacing:0}
+.stars button{min-width:40px;min-height:40px;padding:0;border:0;background:none;font-size:26px;line-height:1;color:#3A4352;cursor:pointer}
+.stars button.on{color:#F5C542}
+.score{color:#F5C542;font-weight:700}
+.rank{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
+.rank .pos{flex:none;width:40px;font-family:'Archivo Black',sans-serif;font-size:24px;color:#7FA7FF;text-align:center}
+.rank .tot{flex:none;text-align:right;font-family:'Archivo Black',sans-serif;font-size:26px;color:#F5C542;line-height:1}
+.rank .tot small{display:block;font-family:inherit;font-size:11px;color:#8A94A3;margin-top:4px}
+.editbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#2A2410;border:1px solid #F5C542;font-size:14px;color:#F5C542}
+.editbar button,.linkbtn{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.linkbtn{color:#6E7885;font-weight:400}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -89,7 +104,9 @@ DUITSEVOETBALBELEVING
 <div class="tabs" role="tablist" aria-label="Weergave">
 <button type="button" role="tab" data-tab="stadions" aria-selected="true">Stadions</button>
 <button type="button" role="tab" data-tab="ploegen" aria-selected="false">Ploegen</button>
+<button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
 </div>
+<div class="editbar" id="editbar" hidden><span>Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = wissen.</span><button type="button" id="editOff">Uit</button></div>
 <p class="hint" id="hint"></p>
 <div class="list" id="list"></div>
 </main>
@@ -97,6 +114,7 @@ DUITSEVOETBALBELEVING
 <footer><div class="wrap">
 <span>© <span id="year"></span> Duitse Voetbalbeleving</span>
 <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a>
+<button type="button" class="linkbtn" id="editOn">✎</button>
 </div></footer>
 
 <script>
@@ -172,6 +190,41 @@ const base = M.map((r) => {
   return { date: r[0], day: r[1], time: r[2] || 'uur volgt', home: r[3], away: r[5], key: r[6], h: ok ? g[0] : null, a: ok ? g[1] : null, crowd: r[7] || '', hs: r[8] || '', as: r[9] || '' };
 });
 
+// ---------- Beoordelingen (Supabase) ----------
+const SB = 'https://orciotkstclbqgahyozi.supabase.co';
+const SBKEY = 'sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
+const sbHead = { apikey: SBKEY, 'Content-Type': 'application/json' };
+const R = { stadium: {}, match: {} };
+let pin = null;
+try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
+const mid = (m) => m.date + '|' + m.key;
+const fmt = (x) => x.toFixed(1).replace('.', ',');
+const starsHtml = (kind, id, val) => {
+  if (pin) return `<span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${n <= val ? 'on' : ''}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n} ster${n > 1 ? 'ren' : ''}">★</button>`).join('')}</span>`;
+  if (!val) return '<span class="stars"><span class="off">nog niet beoordeeld</span></span>';
+  return `<span class="stars" aria-label="${val} van 5">${'★'.repeat(val)}<span class="off">${'★'.repeat(5 - val)}</span></span>`;
+};
+function stadiumScore(k) {
+  const st = R.stadium[k] || 0;
+  const sf = base.filter((m) => m.key === k).map((m) => R.match[mid(m)]).filter(Boolean);
+  const avg = sf.length ? sf.reduce((a, b) => a + b, 0) / sf.length : 0;
+  const parts = [st, avg].filter(Boolean);
+  return { st, avg, nSf: sf.length, total: parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0 };
+}
+async function loadRatings() {
+  try {
+    const [a, b] = await Promise.all(['stadium_ratings', 'match_ratings'].map((t) => fetch(`${SB}/rest/v1/${t}?select=*`, { headers: sbHead }).then((r) => (r.ok ? r.json() : []))));
+    a.forEach((r) => (R.stadium[r.stadium] = r.stars));
+    b.forEach((r) => (R.match[r.match_id] = r.stars));
+    render();
+  } catch (e) { /* offline: site werkt gewoon zonder sterren */ }
+}
+async function rpc(fn, body) {
+  const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: sbHead, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
 const matchHtml = (m, where) => `
 <div class="m">
 <div class="meta"><span>${esc(m.day)} ${esc(m.date)} · ${esc(m.time)}</span><span>${esc(m.crowd)}</span></div>
@@ -180,11 +233,12 @@ ${m.hs ? `<p class="sc">${esc(m.hs)}</p>` : ''}
 <div class="row ${m.a !== null && m.a < m.h ? 'lose' : ''}"><span>${esc(m.away)}</span><b>${m.a ?? '–'}</b></div>
 ${m.as ? `<p class="sc">${esc(m.as)}</p>` : ''}
 ${where ? `<p class="where">${esc(where)}</p>` : ''}
+<div class="rate"><span>Sfeer</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
 </div>`;
 
 const stadiumItems = Object.keys(S).map((k) => {
   const list = base.filter((m) => m.key === k);
-  return { id: 's:' + k, kicker: S[k].club, title: S[k].name, sub: S[k].city + ' · ' + (S[k].capacity || 'capaciteit volgt'), list, where: false };
+  return { id: 's:' + k, key: k, kicker: S[k].club, title: S[k].name, sub: S[k].city + ' · ' + (S[k].capacity || 'capaciteit volgt'), list, where: false };
 }).filter((i) => i.list.length).sort((a, b) => b.list.length - a.list.length);
 
 // Buitenlandse ploegen niet tonen bij Ploegen (wel bij Stadions)
@@ -205,27 +259,60 @@ const teamItems = Object.keys(teams).map((n) => ({
 let tab = 'stadions', open = null;
 const listEl = document.getElementById('list');
 
+function renderRanking() {
+  const rows = stadiumItems.map((i) => ({ i, s: stadiumScore(i.key) })).filter((x) => x.s.total).sort((a, b) => b.s.total - a.s.total);
+  document.getElementById('hint').textContent = rows.length
+    ? 'Score = gemiddelde van stadion-sterren en de gemiddelde sfeer van mijn wedstrijden daar.'
+    : 'Nog geen beoordelingen. Zodra er sterren gegeven zijn, verschijnt hier de ranking.';
+  listEl.innerHTML = rows.map(({ i, s }, n) => `<div class="rank">
+<div class="pos">${n + 1}</div>
+<div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(i.title)}</h3>
+<p class="sub">Stadion ${s.st ? s.st + '★' : '–'} · Sfeer ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${s.nSf} ${s.nSf === 1 ? 'match' : 'matchen'})` : ''}</p></div>
+<div class="tot">${fmt(s.total)}<small>van 5</small></div>
+</div>`).join('');
+}
+
 function render() {
+  document.getElementById('editbar').hidden = !pin;
+  document.body.classList.toggle('edit', !!pin);
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  if (tab === 'ranking') return renderRanking();
   const items = tab === 'stadions' ? stadiumItems : teamItems;
   document.getElementById('hint').textContent = tab === 'stadions'
     ? 'Tik op een stadion om de wedstrijden te zien.'
     : `${teamItems.length} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`;
-  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   listEl.innerHTML = items.map((i) => {
     const isOpen = open === i.id;
     const n = i.list.length;
     return `<article class="card ${isOpen ? 'open' : ''}">
 <button type="button" class="head" data-id="${esc(i.id)}" aria-expanded="${isOpen}">
 <div class="badge"><b>${n}</b><small>${n === 1 ? 'MATCH' : 'MATCHEN'}</small></div>
-<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub)}</p></div>
+<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub)}${i.key && stadiumScore(i.key).total ? ` · <span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}</p></div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
-${isOpen ? `<div class="matches">${i.list.map((m) => matchHtml(m, i.where ? S[m.key].name : '')).join('')}</div>` : ''}
+${isOpen ? `<div class="matches">${i.key ? `<div class="rate big"><span>Stadion</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${i.list.map((m) => matchHtml(m, i.where ? S[m.key].name : '')).join('')}</div>` : ''}
 </article>`;
   }).join('');
 }
 
-listEl.addEventListener('click', (e) => {
+listEl.addEventListener('click', async (e) => {
+  const s = e.target.closest('.stars button');
+  if (s) {
+    const { kind, id } = s.dataset;
+    const old = R[kind][id] || 0;
+    const n = +s.dataset.n === old ? 0 : +s.dataset.n;
+    if (n) R[kind][id] = n; else delete R[kind][id];
+    render();
+    try {
+      const res = await rpc('set_rating', { pin, kind, item: id, stars: n });
+      if (res !== 'ok') throw new Error(res);
+    } catch (err) {
+      if (old) R[kind][id] = old; else delete R[kind][id];
+      render();
+      alert('Opslaan mislukt. Controleer je internet of code.');
+    }
+    return;
+  }
   const b = e.target.closest('.head');
   if (!b) return;
   open = open === b.dataset.id ? null : b.dataset.id;
@@ -238,12 +325,29 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   tab = b.dataset.tab; open = null; render();
 });
 
+document.getElementById('editOn').addEventListener('click', async () => {
+  const p = prompt('Code om te beoordelen:');
+  if (!p) return;
+  try {
+    if (!(await rpc('check_pin', { pin: p.trim() }))) return alert('Verkeerde code.');
+    pin = p.trim();
+    try { localStorage.setItem('stadionsPin', pin); } catch (e) {}
+    render();
+  } catch (e) { alert('Geen verbinding. Probeer later opnieuw.'); }
+});
+document.getElementById('editOff').addEventListener('click', () => {
+  pin = null;
+  try { localStorage.removeItem('stadionsPin'); } catch (e) {}
+  render();
+});
+
 document.getElementById('nMatches').textContent = base.length;
 document.getElementById('nStadiums').textContent = stadiumItems.length;
 document.getElementById('nGoals').textContent = goals;
 document.getElementById('firstYear').textContent = Math.min(...base.map((m) => +m.date.slice(-4)));
 document.getElementById('year').textContent = new Date().getFullYear();
 render();
+loadRatings();
 </script>
 </body>
 </html>
