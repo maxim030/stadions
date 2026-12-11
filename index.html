@@ -188,9 +188,12 @@ const stadiumItems = Object.keys(S).map((k) => {
   return { id: 's:' + k, kicker: S[k].club, title: S[k].name, sub: S[k].city + ' · ' + (S[k].capacity || 'capaciteit volgt'), list, where: false };
 }).filter((i) => i.list.length).sort((a, b) => b.list.length - a.list.length);
 
+// Buitenlandse ploegen niet tonen bij Ploegen (wel bij Stadions)
+const BUITENLAND = ['AS Roma', 'Club Brugge', 'FK Qäbälä'];
 const teams = {};
 base.forEach((m) => {
   [[m.home, m.h, m.a], [m.away, m.a, m.h]].forEach(([name, own, opp]) => {
+    if (BUITENLAND.includes(name)) return;
     const t = (teams[name] = teams[name] || { w: 0, d: 0, l: 0, list: [] });
     if (own !== null) { if (own > opp) t.w++; else if (own < opp) t.l++; else t.d++; }
     t.list.push(m);
