@@ -94,7 +94,8 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .clubs{margin-top:10px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
 .clubs button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #252D3A;background:#1B2230;color:#E9ECF1;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
 .clubs button:active{background:#F5C542;color:#0D1117}
-.voted{font-size:16px;font-weight:700;color:#F5C542}
+.voted{margin:0 0 14px;font-size:16px;font-weight:700;color:#F5C542}
+.share{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#F5C542;color:#0D1117;font:inherit;font-weight:700;cursor:pointer}
 .seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:12px;border-radius:999px;background:#0D1117;border:1px solid #252D3A}
 .seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:#A9B1BD;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#252D3A;color:#F5C542}
@@ -228,7 +229,8 @@ const T = {
     exT: 'het gemiddelde van de stadion-sterren en de gemiddelde sfeer van al mijn matchen in dat stadion.', score: 'Score',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
     voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
-    voted: (c) => `Jij stemde voor ${c} ✓`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
+    voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
+    shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor wie supporter jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
@@ -244,7 +246,8 @@ const T = {
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
-    voted: (c) => `You voted for ${c} ✓`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
+    voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with your mates',
+    shareTxt: (c) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽ Who do you support?`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
     rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
@@ -260,7 +263,8 @@ const T = {
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
     voteH: 'Für wen bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
-    voted: (c) => `Du hast für ${c} gestimmt ✓`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
+    voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen',
+    shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für wen bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
     rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
@@ -410,7 +414,7 @@ function renderFans(onlyRank) {
     return;
   }
   const voteBox = myVote
-    ? `<p class="voted">${esc(L().voted(myVote))}</p>`
+    ? `<p class="voted">${esc(L().voted(myVote))}</p><button type="button" class="share" id="shareVote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>${L().shareBtn}</button>`
     : `<h3>${L().voteH}</h3><p class="sub">${L().voteP}</p>
 ${F.clubs ? `<input class="search" id="clubSearch" type="search" placeholder="${L().searchPh}" autocomplete="off" aria-label="${L().searchPh}">
 <div class="clubs" id="clubList">${F.clubs.map((c) => `<button type="button" data-club="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : `<p class="sub">${L().loading}</p>`}`;
@@ -446,6 +450,13 @@ listEl.addEventListener('input', (e) => {
   document.querySelectorAll('#clubList button').forEach((b) => (b.hidden = q && !b.dataset.club.toLowerCase().includes(q)));
 });
 listEl.addEventListener('click', async (e) => {
+  if (e.target.closest('#shareVote')) {
+    const url = location.origin + location.pathname;
+    const text = L().shareTxt(myVote);
+    if (navigator.share) { try { await navigator.share({ text, url }); } catch (err) {} }
+    else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
+    return;
+  }
   const seg = e.target.closest('#fanSeg button');
   if (seg) { F.view = seg.dataset.v; document.getElementById('fanRank').innerHTML = renderFansRank(); return; }
   const cb = e.target.closest('#clubList button');
