@@ -69,6 +69,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .rate.big{padding:14px 20px;border-bottom:1px solid #252D3A;font-size:15px;color:#E8EAED;font-weight:700}
 .stars{display:inline-flex;color:#F5C542;letter-spacing:2px}
 .stars .off{color:#3A4352}
+.nr{font-style:italic;color:#6E7885}
 .edit .stars{letter-spacing:0}
 .stars button{min-width:40px;min-height:40px;padding:0;border:0;background:none;font-size:26px;line-height:1;color:#3A4352;cursor:pointer}
 .stars button.on{color:#F5C542}
@@ -129,6 +130,8 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .vb-arrow{flex:none;color:#F5C542}
 .vb-x{flex:none;width:44px;height:44px;margin-right:8px;border:0;border-radius:50%;background:none;color:#8A94A3;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .vb-x:hover{background:#252D3A;color:#E9ECF1}
+.tt{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;margin:4px 0 2px;padding:0 14px 0 10px;border-radius:999px;border:1px solid #F5C542;color:#F5C542;font-size:14px;font-weight:700;text-decoration:none}
+.tt:hover{background:#F5C542;color:#0D1117}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -188,7 +191,7 @@ DUITSEVOETBALBELEVING
 /* ============================================================
    NIEUWE WEDSTRIJD TOEVOEGEN?
    Zet een nieuwe regel bovenaan de lijst M (nieuwste eerst):
-   ['dd/mm/jjjj', 'Za', 'uu:mm', 'Thuisploeg', 'x - y', 'Uitploeg', 'stadioncode', 'toeschouwers']
+   ['dd/mm/jjjj', 'Za', 'uu:mm', 'Thuisploeg', 'x - y', 'Uitploeg', 'stadioncode', 'toeschouwers', 'doelpunten thuis', 'doelpunten uit', 'TikTok-link (optioneel)']
    Nieuw stadion? Voeg het eerst toe aan S met een eigen korte code.
    ============================================================ */
 const S = {
@@ -215,7 +218,7 @@ const M = [
   ['15/08/2026', 'Za', '17:30', 'Borussia Dortmund', '2 - 2', 'AS Roma', 'sip', 'Uitverkocht · oefenmatch', "Ryerson 12' · Guirassy 28'", "Dybala 4' · Cristante 9'"],
   ['22/03/2026', 'Zo', '16:30', 'MSV Duisburg', '2 - 1', 'TSV 1860 München', 'msv', '24.394 fans', "Bitter 60' · Töpken 90'", "Jacobsen 69' (pen.)"],
   ['22/03/2026', 'Zo', '13:30', 'Fortuna Düsseldorf', '2 - 5', 'Hertha BSC', 'msa', '38.391 fans', "Gechter 4' (e.d.) · Itten 54'", "Reese 18', 26' · Kownacki 44' · Winkler 45+6' · Schuler 90+4'"],
-  ['28/11/2025', 'Vr', '20:30', 'Borussia Mönchengladbach', '0 - 0', 'RB Leipzig', 'bpk', '51.000 fans', '', ''],
+  ['28/11/2025', 'Vr', '20:30', 'Borussia Mönchengladbach', '0 - 0', 'RB Leipzig', 'bpk', '51.000 fans', '', '', 'https://vm.tiktok.com/ZGd44TmMe/'],
   ['10/05/2025', 'Za', '14:00', 'Alemannia Aachen', '4 - 2', '1. FC Saarbrücken', 'tiv', '28.000 fans', "Wiebe 33' · Gaudino 52' · Bahn 69' (pen.) · Heinz 85'", "Krüger 75' · Rabihić 90+4'"],
   ['08/03/2025', 'Za', '14:00', 'Alemannia Aachen', '0 - 1', 'Dynamo Dresden', 'tiv', '30.700 fans', '', "Hauptmann 47'"],
   ['06/10/2024', 'Zo', '13:30', 'Fortuna Düsseldorf', '0 - 3', 'Hamburger SV', 'msa', 'Uitverkocht', '', "Dompé 8' · Glatzel 83' (pen.), 90'"],
@@ -263,7 +266,7 @@ const T = {
     exFix: 'Met weinig matchen wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer matchen, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
     home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
-    vbH: 'Voor wie supporter jij?', vbP: 'Stem mee in het fanklassement',
+    ttBtn: 'Bekijk op TikTok', vbH: 'Voor wie supporter jij?', vbP: 'Stem mee in het fanklassement',
     voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
     shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor wie supporter jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
@@ -284,7 +287,7 @@ const T = {
     home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
-    vbH: 'Who do you support?', vbP: 'Vote in the fan ranking',
+    ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with your mates',
     shareTxt: (c) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽ Who do you support?`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
@@ -305,7 +308,7 @@ const T = {
     home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
-    vbH: 'Für wen bist du?', vbP: 'Stimm mit in der Fan-Tabelle ab',
+    ttBtn: 'Auf TikTok ansehen', vbH: 'Für wen bist du?', vbP: 'Stimm mit in der Fan-Tabelle ab',
     voteH: 'Für wen bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen',
     shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für wen bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
@@ -335,7 +338,7 @@ const base = M.map((r) => {
   const g = r[4].split('-').map((x) => parseInt(x, 10));
   const ok = g.length === 2 && !isNaN(g[0]) && !isNaN(g[1]);
   if (ok) goals += g[0] + g[1];
-  return { date: r[0], day: r[1], time: r[2] || '', home: r[3], away: r[5], key: r[6], h: ok ? g[0] : null, a: ok ? g[1] : null, crowd: r[7] || '', hs: r[8] || '', as: r[9] || '' };
+  return { date: r[0], day: r[1], time: r[2] || '', home: r[3], away: r[5], key: r[6], h: ok ? g[0] : null, a: ok ? g[1] : null, crowd: r[7] || '', hs: r[8] || '', as: r[9] || '', tt: /^https:\/\/(vm\.|www\.)?tiktok\.com\//.test(r[10] || '') ? r[10] : '' };
 });
 
 // ---------- Beoordelingen (Supabase) ----------
@@ -351,7 +354,7 @@ const fmtS = (x) => (Math.round(x * 10) % 10 ? fmt(x) : String(Math.round(x)));
 const fillStyle = (n, val) => { const p = Math.round(Math.max(0, Math.min(1, val - (n - 1))) * 100); return `background-image:linear-gradient(90deg,#F5C542 ${p}%,#3A4352 ${p}%)`; };
 const starsHtml = (kind, id, val) => {
   if (pin) return `<span class="ctl"><span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="p" style="${fillStyle(n, val)}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n}">★</button>`).join('')}</span><button type="button" class="adj" data-kind="${kind}" data-id="${esc(id)}" data-d="-1" aria-label="-0,1">−</button><button type="button" class="adj" data-kind="${kind}" data-id="${esc(id)}" data-d="1" aria-label="+0,1">+</button><span class="val">${val ? fmt(val) : '–'}</span></span>`;
-  if (!val) return `<span class="stars"><span class="off">${L().notRated}</span></span>`;
+  if (!val) return `<span class="nr">${L().notRated}</span>`;
   return `<span class="stars" aria-label="${fmt(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="p" style="${fillStyle(n, val)}">★</span>`).join('')}</span><span class="val">${fmt(val)}</span>`;
 };
 // Slimme correctie: bij weinig matchen wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
@@ -387,6 +390,7 @@ ${m.hs ? `<p class="sc">${esc(tr(m.hs))}</p>` : ''}
 <div class="row ${m.a !== null && m.a < m.h ? 'lose' : ''}"><span>${esc(m.away)}</span><b>${m.a ?? '–'}</b></div>
 ${m.as ? `<p class="sc">${esc(tr(m.as))}</p>` : ''}
 ${where ? `<p class="where">${esc(where)}</p>` : ''}
+${m.tt ? `<a class="tt" href="${esc(m.tt)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${L().ttBtn}</a>` : ''}
 <div class="rate"><span class="rl">${L().home}</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
 <div class="rate"><span class="rl">${L().away}</span>${starsHtml('away', mid(m), R.away[mid(m)] || 0)}</div>
 </div>`;
