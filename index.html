@@ -19,17 +19,20 @@ body{margin:0;background:#0D1117;color:#E9ECF1;font-family:'Archivo',system-ui,s
 a{color:#F5C542}a:hover{color:#FFD970}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .display{font-family:'Archivo Black',sans-serif}
-header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:max(24px,env(safe-area-inset-top))}
+header.wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:max(20px,env(safe-area-inset-top))}
+@media (max-width:620px){header .hright{width:100%;justify-content:space-between}}
+@media (max-width:420px){.vb-arrow{display:none}.vb-main{gap:12px}}
 .brand{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.5px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 .cta:hover{color:#0D1117;background:#FFD970}
-.hero{padding:56px 20px 36px}
+.hero{padding:36px 20px 28px}
 .kick{margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:3px;color:#F5C542}
 h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
-.lead{margin:24px 0 0;font-size:19px;line-height:1.55;color:#A9B1BD;max-width:620px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding-bottom:40px}
-.stat{padding:20px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
-.stat b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:40px;color:#F5C542}
+.lead{margin:16px 0 0;font-size:18px;line-height:1.55;color:#A9B1BD;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:32px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:56px 20px 36px}}
+.stat{padding:16px 18px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
+.stat b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:34px;line-height:1.1;color:#F5C542}
 .stat span{font-size:15px;color:#A9B1BD}
 .tabs{display:flex;max-width:480px;gap:4px;padding:4px;border-radius:999px;background:#161C26;border:1px solid #252D3A;margin-bottom:16px}
 .tabs button{flex:1 1 auto;min-height:44px;padding:0 8px;font-size:15px!important;border-radius:999px;border:0;background:transparent;color:#A9B1BD;font:inherit;font-weight:700;cursor:pointer}
@@ -116,6 +119,16 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .fr .bar{grid-column:2/4;height:6px;border-radius:3px;background:#252D3A;overflow:hidden}
 .fr .bar i{display:block;height:100%;background:#F5C542;border-radius:3px}
 .fr.me .n{color:#F5C542}
+.vbanner{display:flex;align-items:center;margin-top:20px;border-radius:16px;background:#1B2230;border:1px solid rgba(245,197,66,.45)}
+.vbanner[hidden]{display:none}
+.vb-main{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:14px;min-height:72px;padding:12px 4px 12px 14px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vb-ico{flex:none;width:44px;height:44px;border-radius:12px;background:#F5C542;color:#0D1117;display:flex;align-items:center;justify-content:center}
+.vb-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vb-txt b{font-size:16px;line-height:1.25;color:#E9ECF1}
+.vb-txt span{font-size:14px;line-height:1.35;color:#A9B1BD}
+.vb-arrow{flex:none;color:#F5C542}
+.vb-x{flex:none;width:44px;height:44px;margin-right:8px;border:0;border-radius:50%;background:none;color:#8A94A3;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vb-x:hover{background:#252D3A;color:#E9ECF1}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -131,6 +144,15 @@ DUITSEVOETBALBELEVING
 <a class="cta" href="https://www.tiktok.com/@duitsevoetbalbeleving" data-t="follow">Volg op TikTok</a>
 </div>
 </header>
+
+<section class="wrap"><div class="vbanner" id="vbanner" hidden>
+<button type="button" class="vb-main" id="vbGo">
+<span class="vb-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg></span>
+<span class="vb-txt"><b data-t="vbH">Voor wie supporter jij?</b><span data-t="vbP">Stem mee in het fanklassement</span></span>
+<svg class="vb-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+<button type="button" class="vb-x" id="vbX" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></section>
 
 <section class="wrap hero">
 <h1 class="display" data-t="title">Mijn stadions – Groundhopping</h1>
@@ -241,6 +263,7 @@ const T = {
     exFix: 'Met weinig matchen wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer matchen, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
     home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
+    vbH: 'Voor wie supporter jij?', vbP: 'Stem mee in het fanklassement',
     voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
     shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor wie supporter jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
@@ -261,6 +284,7 @@ const T = {
     home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
+    vbH: 'Who do you support?', vbP: 'Vote in the fan ranking',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with your mates',
     shareTxt: (c) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽ Who do you support?`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
@@ -281,6 +305,7 @@ const T = {
     home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
+    vbH: 'Für wen bist du?', vbP: 'Stimm mit in der Fan-Tabelle ab',
     voteH: 'Für wen bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen',
     shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für wen bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
@@ -470,7 +495,13 @@ ${F.clubs ? `<input class="search" id="clubSearch" type="search" placeholder="${
   listEl.innerHTML = `<div class="panel">${voteBox}</div><div class="panel" id="fanRank">${renderFansRank()}</div>`;
 }
 
+function updateBanner() {
+  let off = false;
+  try { off = localStorage.getItem('stadionsBannerOff') === '1'; } catch (e) {}
+  document.getElementById('vbanner').hidden = !!myVote || off || tab === 'fans';
+}
 function render() {
+  updateBanner();
   document.getElementById('editbar').hidden = !pin;
   document.body.classList.toggle('edit', !!pin);
   document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
@@ -568,6 +599,14 @@ document.getElementById('editOn').addEventListener('click', async () => {
     try { localStorage.setItem('stadionsPin', pin); } catch (e) {}
     render();
   } catch (e) { alert(L().offline); }
+});
+document.getElementById('vbGo').addEventListener('click', () => {
+  tab = 'fans'; open = null; render();
+  document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.getElementById('vbX').addEventListener('click', () => {
+  try { localStorage.setItem('stadionsBannerOff', '1'); } catch (e) {}
+  updateBanner();
 });
 document.getElementById('editOff').addEventListener('click', () => {
   pin = null;
