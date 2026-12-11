@@ -31,8 +31,8 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .stat{padding:20px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
 .stat b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:40px;color:#F5C542}
 .stat span{font-size:15px;color:#A9B1BD}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:#161C26;border:1px solid #252D3A;margin-bottom:16px}
-.tabs button{min-height:44px;padding:0 22px;border-radius:999px;border:0;background:transparent;color:#A9B1BD;font:inherit;font-weight:700;cursor:pointer}
+.tabs{display:flex;max-width:480px;gap:4px;padding:4px;border-radius:999px;background:#161C26;border:1px solid #252D3A;margin-bottom:16px}
+.tabs button{flex:1 1 auto;min-height:44px;padding:0 8px;font-size:15px!important;border-radius:999px;border:0;background:transparent;color:#A9B1BD;font:inherit;font-weight:700;cursor:pointer}
 .tabs button[aria-selected="true"]{background:#F5C542;color:#0D1117}
 .hint{margin:0 0 20px;font-size:16px;color:#A9B1BD}
 .list{display:flex;flex-direction:column;gap:12px;padding-bottom:80px}
@@ -86,6 +86,25 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .lang button{min-width:44px;min-height:38px;border:0;border-radius:999px;background:none;color:#A9B1BD;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .lang button[aria-pressed="true"]{background:#252D3A;color:#F5C542}
 .hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel{padding:20px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
+.panel h3{margin:0 0 6px;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px}
+.panel .sub{margin:0 0 14px;font-size:14px;color:#A9B1BD}
+.search{width:100%;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #252D3A;background:#0D1117;color:#E9ECF1;font:inherit;font-size:16px}
+.search:focus{outline:2px solid #F5C542;border-color:transparent}
+.clubs{margin-top:10px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.clubs button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #252D3A;background:#1B2230;color:#E9ECF1;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
+.clubs button:active{background:#F5C542;color:#0D1117}
+.voted{font-size:16px;font-weight:700;color:#F5C542}
+.seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:12px;border-radius:999px;background:#0D1117;border:1px solid #252D3A}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:#A9B1BD;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#252D3A;color:#F5C542}
+.fr{display:grid;grid-template-columns:32px 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #1F2733}
+.fr .p{font-family:'Archivo Black',sans-serif;color:#7FA7FF;text-align:center}
+.fr .n{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr .c{font-weight:700;color:#F5C542}
+.fr .bar{grid-column:2/4;height:6px;border-radius:3px;background:#252D3A;overflow:hidden}
+.fr .bar i{display:block;height:100%;background:#F5C542;border-radius:3px}
+.fr.me .n{color:#F5C542}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -119,6 +138,7 @@ DUITSEVOETBALBELEVING
 <button type="button" role="tab" data-tab="stadions" aria-selected="true" data-t="tStad">Stadions</button>
 <button type="button" role="tab" data-tab="ploegen" aria-selected="false" data-t="tTeams">Ploegen</button>
 <button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
+<button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
 <div class="editbar" id="editbar" hidden><span data-t="editbar">Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div>
 <p class="hint" id="hint"></p>
@@ -207,6 +227,10 @@ const T = {
     exF: 'per wedstrijd bekeken: de sfeer van zowel de thuis- als de uitfans. Elke match is anders.',
     exT: 'het gemiddelde van de stadion-sterren en de gemiddelde sfeer van al mijn matchen in dat stadion.', score: 'Score',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
+    voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
+    voted: (c) => `Jij stemde voor ${c} ✓`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
+    rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
+    noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
   en: { follow: 'Follow on TikTok', title: 'My stadiums – Groundhopping', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sFirst: 'first match', tStad: 'Stadiums', tTeams: 'Teams',
@@ -219,6 +243,10 @@ const T = {
     exT: 'the average of the stadium stars and the average atmosphere of all my matches at that stadium.', score: 'Score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
+    voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
+    voted: (c) => `You voted for ${c} ✓`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
+    rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
+    noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
   de: { follow: 'Folge auf TikTok', title: 'Meine Stadien – Groundhopping', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sFirst: 'erstes Spiel', tStad: 'Stadien', tTeams: 'Vereine',
@@ -231,6 +259,10 @@ const T = {
     exT: 'der Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung all meiner Spiele in diesem Stadion.', score: 'Wertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
+    voteH: 'Für wen bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
+    voted: (c) => `Du hast für ${c} gestimmt ✓`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
+    rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
+    noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
 };
 let lang = 'nl';
@@ -346,11 +378,52 @@ function renderRanking() {
 </div>`).join('');
 }
 
+// ---------- Fans-stemming ----------
+const F = { clubs: null, rank: [], view: 'top', timer: null, busy: false };
+let myVote = null;
+try { myVote = localStorage.getItem('stadionsVote'); } catch (e) {}
+const sortKey = (n) => n.replace(/^(1\. |FC |SV |SC |VfL |VfB |TSV |SpVgg |SSV |FSV |KSV |KFC |BSG |SG |TSG |RB |BFC )+/, '');
+async function loadFans() {
+  try {
+    const jobs = [rpc('fan_ranking', {})];
+    if (!F.clubs && !myVote) jobs.push(fetch(`${SB}/rest/v1/fan_clubs?select=name`, { headers: sbHead }).then((r) => r.json()));
+    const [rank, clubs] = await Promise.all(jobs);
+    F.rank = rank.map((r) => ({ club: r.club, votes: Number(r.votes) }));
+    if (clubs) F.clubs = clubs.map((c) => c.name).sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'de'));
+    if (tab === 'fans') renderFans(true);
+  } catch (e) { /* geen verbinding */ }
+}
+function renderFansRank() {
+  const total = F.rank.reduce((a, r) => a + r.votes, 0);
+  const max = F.rank.length ? F.rank[0].votes : 1;
+  const rows = F.view === 'top' ? F.rank.slice(0, 10) : F.rank;
+  let pos = 0, prev = null;
+  return `<h3>${L().rankH}</h3><p class="sub">${L().votesN(total)}</p>
+<div class="seg" id="fanSeg"><button type="button" data-v="top" aria-pressed="${F.view === 'top'}">${L().top10}</button><button type="button" data-v="all" aria-pressed="${F.view === 'all'}">${L().all}${F.rank.length > 10 ? ` (${F.rank.length})` : ''}</button></div>
+${rows.length ? rows.map((r, i) => { if (r.votes !== prev) { pos = i + 1; prev = r.votes; } return `<div class="fr ${r.club === myVote ? 'me' : ''}"><span class="p">${pos}</span><span class="n">${esc(r.club)}</span><span class="c">${r.votes}</span><span class="bar"><i style="width:${Math.max(3, Math.round((r.votes / max) * 100))}%"></i></span></div>`; }).join('') : `<p class="sub">${L().noVotes}</p>`}`;
+}
+function renderFans(onlyRank) {
+  document.getElementById('hint').textContent = '';
+  if (onlyRank && document.getElementById('fanRank')) {
+    document.getElementById('fanRank').innerHTML = renderFansRank();
+    if (!myVote && F.clubs && !document.getElementById('clubList')) renderFans(false);
+    return;
+  }
+  const voteBox = myVote
+    ? `<p class="voted">${esc(L().voted(myVote))}</p>`
+    : `<h3>${L().voteH}</h3><p class="sub">${L().voteP}</p>
+${F.clubs ? `<input class="search" id="clubSearch" type="search" placeholder="${L().searchPh}" autocomplete="off" aria-label="${L().searchPh}">
+<div class="clubs" id="clubList">${F.clubs.map((c) => `<button type="button" data-club="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : `<p class="sub">${L().loading}</p>`}`;
+  listEl.innerHTML = `<div class="panel">${voteBox}</div><div class="panel" id="fanRank">${renderFansRank()}</div>`;
+}
+
 function render() {
   document.getElementById('editbar').hidden = !pin;
   document.body.classList.toggle('edit', !!pin);
   document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  clearInterval(F.timer);
   if (tab === 'ranking') return renderRanking();
+  if (tab === 'fans') { renderFans(false); loadFans(); F.timer = setInterval(loadFans, 30000); return; }
   const items = tab === 'stadions' ? stadiumItems : teamItems;
   document.getElementById('hint').textContent = tab === 'stadions' ? L().hStad : L().hTeams(teamItems.length);
   listEl.innerHTML = items.map((i) => {
@@ -367,7 +440,32 @@ ${isOpen ? `<div class="matches">${i.key ? `<div class="rate big"><span>${L().st
   }).join('');
 }
 
+listEl.addEventListener('input', (e) => {
+  if (e.target.id !== 'clubSearch') return;
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#clubList button').forEach((b) => (b.hidden = q && !b.dataset.club.toLowerCase().includes(q)));
+});
 listEl.addEventListener('click', async (e) => {
+  const seg = e.target.closest('#fanSeg button');
+  if (seg) { F.view = seg.dataset.v; document.getElementById('fanRank').innerHTML = renderFansRank(); return; }
+  const cb = e.target.closest('#clubList button');
+  if (cb) {
+    if (F.busy || myVote) return;
+    const club = cb.dataset.club;
+    if (!confirm(L().confirm(club))) return;
+    F.busy = true;
+    try {
+      const res = await rpc('cast_vote', { club });
+      if (res === 'druk') { alert(L().busy); return; }
+      if (res !== 'ok') throw new Error(res);
+      myVote = club;
+      try { localStorage.setItem('stadionsVote', club); } catch (err) {}
+      renderFans(false);
+      loadFans();
+    } catch (err) { alert(L().voteFail); }
+    finally { F.busy = false; }
+    return;
+  }
   const s = e.target.closest('.stars button');
   if (s) {
     const { kind, id } = s.dataset;
