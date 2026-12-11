@@ -67,6 +67,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .edit .stars{letter-spacing:0}
 .stars button{min-width:40px;min-height:40px;padding:0;border:0;background:none;font-size:26px;line-height:1;color:#3A4352;cursor:pointer}
 .stars button.on{color:#F5C542}
+.stars .h,.stars button.h{background:linear-gradient(90deg,#F5C542 50%,#3A4352 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .score{color:#F5C542;font-weight:700}
 .rank{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px;background:#161C26;border:1px solid #252D3A}
 .rank .pos{flex:none;width:40px;font-family:'Archivo Black',sans-serif;font-size:24px;color:#7FA7FF;text-align:center}
@@ -111,7 +112,7 @@ DUITSEVOETBALBELEVING
 <button type="button" role="tab" data-tab="ploegen" aria-selected="false">Ploegen</button>
 <button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
 </div>
-<div class="editbar" id="editbar" hidden><span>Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = wissen.</span><button type="button" id="editOff">Uit</button></div>
+<div class="editbar" id="editbar" hidden><span>Beoordeelmodus aan – tik op de sterren. Nog eens op dezelfde ster = halve ster, nog eens = wissen.</span><button type="button" id="editOff">Uit</button></div>
 <p class="hint" id="hint"></p>
 <div class="list" id="list"></div>
 </main>
@@ -204,10 +205,12 @@ let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
 const fmt = (x) => x.toFixed(1).replace('.', ',');
+const cls = (n, val) => (n <= val ? 'on' : n - 0.5 === val ? 'h' : '');
+const fmtS = (x) => (x % 1 ? fmt(x) : String(x));
 const starsHtml = (kind, id, val) => {
-  if (pin) return `<span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${n <= val ? 'on' : ''}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n} ster${n > 1 ? 'ren' : ''}">★</button>`).join('')}</span>`;
+  if (pin) return `<span class="stars">${[1, 2, 3, 4, 5].map((n) => `<button type="button" class="${cls(n, val)}" data-kind="${kind}" data-id="${esc(id)}" data-n="${n}" aria-label="${n} ster${n > 1 ? 'ren' : ''}">★</button>`).join('')}</span>`;
   if (!val) return '<span class="stars"><span class="off">nog niet beoordeeld</span></span>';
-  return `<span class="stars" aria-label="${val} van 5">${'★'.repeat(val)}<span class="off">${'★'.repeat(5 - val)}</span></span>`;
+  return `<span class="stars" aria-label="${fmtS(val)} van 5">${[1, 2, 3, 4, 5].map((n) => `<span class="${cls(n, val) || 'off'}">★</span>`).join('')}</span>`;
 };
 function stadiumScore(k) {
   const st = R.stadium[k] || 0;
@@ -219,8 +222,8 @@ function stadiumScore(k) {
 async function loadRatings() {
   try {
     const [a, b] = await Promise.all(['stadium_ratings', 'match_ratings'].map((t) => fetch(`${SB}/rest/v1/${t}?select=*`, { headers: sbHead }).then((r) => (r.ok ? r.json() : []))));
-    a.forEach((r) => (R.stadium[r.stadium] = r.stars));
-    b.forEach((r) => (R.match[r.match_id] = r.stars));
+    a.forEach((r) => (R.stadium[r.stadium] = Number(r.stars)));
+    b.forEach((r) => (R.match[r.match_id] = Number(r.stars)));
     render();
   } catch (e) { /* offline: site werkt gewoon zonder sterren */ }
 }
@@ -276,7 +279,7 @@ function renderRanking() {
   listEl.innerHTML = rows.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(i.title)}</h3>
-<p class="sub">Stadion ${s.st ? s.st + '★' : '–'} · Sfeer ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${s.nSf} ${s.nSf === 1 ? 'match' : 'matchen'})` : ''}</p></div>
+<p class="sub">Stadion ${s.st ? fmtS(s.st) + '★' : '–'} · Sfeer ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${s.nSf} ${s.nSf === 1 ? 'match' : 'matchen'})` : ''}</p></div>
 <div class="tot">${fmt(s.total)}<small>van 5</small></div>
 </div>`).join('');
 }
@@ -309,7 +312,9 @@ listEl.addEventListener('click', async (e) => {
   if (s) {
     const { kind, id } = s.dataset;
     const old = R[kind][id] || 0;
-    const n = +s.dataset.n === old ? 0 : +s.dataset.n;
+    // tik = hele ster, nog eens = halve ster, nog eens = wissen
+    const t = +s.dataset.n;
+    const n = old === t ? t - 0.5 : old === t - 0.5 ? 0 : t;
     if (n) R[kind][id] = n; else delete R[kind][id];
     render();
     try {
