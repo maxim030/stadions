@@ -377,6 +377,7 @@ const R = { stadium: {}, match: {}, away: {} };
 let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
+const fmt2 = (x) => (lang === 'en' ? x.toFixed(2) : x.toFixed(2).replace('.', ','));
 const fmt = (x) => (lang === 'en' ? x.toFixed(1) : x.toFixed(1).replace('.', ','));
 const fmtS = (x) => (Math.round(x * 10) % 10 ? fmt(x) : String(Math.round(x)));
 const fillStyle = (n, val) => { const p = Math.round(Math.max(0, Math.min(1, val - (n - 1))) * 100); return `background-image:linear-gradient(90deg,#F5C542 ${p}%,#3A4352 ${p}%)`; };
@@ -478,13 +479,13 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title))}</h3>
 <p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p></div>
-<div class="tot">${fmt(s.total)}<small>${L().of5}</small></div>
+<div class="tot">${fmt2(s.total)}<small>${L().of5}</small></div>
 </div>`).join('')
     : fans.map((f, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><h3>${esc(f.club)}</h3>
 <p class="sub">${[f.h.length ? `${L().homeS} ${fmt(f.hAvg)}★ (${n1(f.h.length)})` : '', f.a.length ? `${L().awayS} ${fmt(f.aAvg)}★ (${n1(f.a.length)})` : ''].filter(Boolean).join(' · ')}</p></div>
-<div class="tot">${fmt(f.total)}<small>${L().of5}</small></div>
+<div class="tot">${fmt2(f.total)}<small>${L().of5}</small></div>
 </div>`).join('');
 }
 
