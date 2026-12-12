@@ -149,6 +149,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .lead2{margin:10px 0 0;max-width:640px;font-size:16px;line-height:1.5;color:#8A94A3}
 .lead-link{padding:0;border:0;background:none;color:#F5C542;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .lead-link:hover{text-decoration:underline}
+.note-tag{display:inline-flex;align-items:flex-start;gap:6px;margin:8px 0 0;padding:5px 10px;border-radius:10px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);color:#F5C542;font-size:13px;font-weight:600;line-height:1.3}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -232,7 +233,7 @@ const S = {
   msv: { name: 'MSV-Arena', club: 'MSV DUISBURG', city: 'Duisburg', capacity: '31.500 plaatsen' },
   bpk: { name: 'Borussia-Park', club: 'BORUSSIA MÖNCHENGLADBACH', city: 'Mönchengladbach', capacity: '54.000 plaatsen' },
   rhe: { name: 'RheinEnergieStadion', club: '1. FC KÖLN', city: 'Keulen', capacity: '50.000 plaatsen' },
-  boc: { name: 'Vonovia Ruhrstadion', club: 'VFL BOCHUM', city: 'Bochum', capacity: '26.000 plaatsen' },
+  boc: { name: 'Vonovia Ruhrstadion', club: 'VFL BOCHUM', city: 'Bochum', capacity: '26.000 plaatsen', note: { nl: 'In verbouwing tijdens mijn bezoek', en: 'Under renovation during my visit', de: 'Während meines Besuchs im Umbau' } },
   mew: { name: 'MEWA ARENA', club: '1. FSV MAINZ 05', city: 'Mainz', capacity: '33.305 plaatsen' },
   lps: { name: 'Ludwigsparkstadion', club: '1. FC SAARBRÜCKEN', city: 'Saarbrücken', capacity: '16.003 plaatsen' },
   fws: { name: 'Fritz-Walter-Stadion', club: '1. FC KAISERSLAUTERN', city: 'Kaiserslautern', capacity: '49.327 plaatsen' },
@@ -394,6 +395,7 @@ const starsHtml = (kind, id, val) => {
   return `<span class="stars" aria-label="${fmt(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="p" style="${fillStyle(n, val)}">★</span>`).join('')}</span><span class="val">${fmt(val)}</span>`;
 };
 // Slimme correctie: bij weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
+const noteHtml = (k) => (k && S[k] && S[k].note ? `<p class="note-tag"><span aria-hidden="true">🚧</span> ${esc(S[k].note[lang] || S[k].note.nl)}</p>` : '');
 const isFriendly = (m) => /oefenmatch/i.test(m.crowd);
 const mean = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
 const shrink = (l, m) => (l.length ? (l.reduce((x, y) => x + y, 0) + m) / (l.length + 1) : 0);
@@ -486,7 +488,7 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
     ? stad.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title))}</h3>
-<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p></div>
+<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}</div>
 <div class="tot">${fmt2(s.total)}<small>${L().of5}</small></div>
 </div>`).join('')
     : fans.map((f, n) => `<div class="rank">
@@ -590,7 +592,7 @@ function render() {
     return `<article class="card ${isOpen ? 'open' : ''}">
 <button type="button" class="head" data-id="${esc(i.id)}" aria-expanded="${isOpen}">
 <div class="badge"><b>${n}</b><small>${n === 1 ? L().match : L().matches}</small></div>
-<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub())}${i.key && stadiumScore(i.key).total ? ` · <span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}</p></div>
+<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub())}${i.key && stadiumScore(i.key).total ? ` · <span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}</p>${noteHtml(i.key)}</div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
 ${isOpen ? `<div class="matches">${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${i.list.map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}</div>` : ''}
