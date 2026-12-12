@@ -54,7 +54,10 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .chev{flex:none;transition:transform .2s}
 .open .chev{transform:rotate(180deg)}
 .matches{border-top:1px solid #252D3A}
-.m{padding:14px 20px;border-bottom:1px solid #1F2733;display:flex;flex-direction:column;gap:6px}
+.m{padding:16px 20px;border-bottom:1px solid #1F2733;display:flex;flex-direction:column;gap:6px;background:#161C26}
+.m:nth-child(even of .m){background:#1C2431}
+.m > *{width:100%;max-width:640px}
+.m:last-child{border-bottom:0;border-radius:0 0 16px 16px}
 .m:last-child{border-bottom:0}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#8A94A3}
 .meta span:last-child{text-align:right}
