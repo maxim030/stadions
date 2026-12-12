@@ -153,7 +153,7 @@ DUITSEVOETBALBELEVING
 <section class="wrap"><div class="vbanner" id="vbanner" hidden>
 <button type="button" class="vb-main" id="vbGo">
 <span class="vb-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg></span>
-<span class="vb-txt"><b data-t="vbH">Voor wie supporter jij?</b><span data-t="vbP">Stem mee in het fanklassement</span></span>
+<span class="vb-txt"><b data-t="vbH">Voor welke club ben jij?</b><span data-t="vbP">Stem mee in het fanklassement</span></span>
 <svg class="vb-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
 </button>
 <button type="button" class="vb-x" id="vbX" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -174,7 +174,7 @@ DUITSEVOETBALBELEVING
 <main class="wrap">
 <div class="tabs" role="tablist" aria-label="Weergave">
 <button type="button" role="tab" data-tab="stadions" aria-selected="true" data-t="tStad">Stadions</button>
-<button type="button" role="tab" data-tab="ploegen" aria-selected="false" data-t="tTeams">Ploegen</button>
+<button type="button" role="tab" data-tab="ploegen" aria-selected="false" data-t="tTeams">Clubs</button>
 <button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
 <button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
@@ -257,22 +257,22 @@ const M = [
 // ---------- Talen ----------
 const T = {
   nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
-    sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sFirst: 'eerste wedstrijd', tStad: 'Stadions', tTeams: 'Ploegen',
+    sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sFirst: 'eerste wedstrijd', tStad: 'Stadions', tTeams: 'Clubs',
     editbar: 'Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
-    match: 'MATCH', matches: 'MATCHEN', m1: 'match', mN: 'matchen', hStad: 'Tik op een stadion om de wedstrijden te zien.',
-    hTeams: (n) => `${n} ploegen gezien. Tik op een ploeg om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
-    stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'uur volgt', capTbc: 'capaciteit volgt',
+    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', hStad: 'Tik op een stadion om de wedstrijden te zien.',
+    hTeams: (n) => `${n} clubs gezien. Tik op een club om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
+    stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'tijd volgt', capTbc: 'capaciteit volgt',
     exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling, maar ook parkeren en de service van eten en drinken. Eén score per stadion.', personal: 'Alle scores zijn mijn persoonlijke ervaring en mening.',
     exHome: 'per wedstrijd: de sfeer van de thuisfans.', exAway: 'per wedstrijd: de sfeer van de uitfans.',
     exT: 'gemiddelde van de stadion-sterren en de gemiddelde sfeer van de thuisfans in dat stadion.',
     exFan: 'gemiddelde van alle sfeersterren die de fans van een club kregen, thuis én uit.',
-    exFix: 'Met weinig matchen wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer matchen, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
+    exFix: 'Met weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer wedstrijden, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
     home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
-    ttBtn: 'Bekijk op TikTok', vbH: 'Voor wie supporter jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
-    voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
+    ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
+    voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
-    shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor wie supporter jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
+    shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor welke club ben jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
@@ -362,7 +362,7 @@ const starsHtml = (kind, id, val) => {
   if (!val) return `<span class="nr">${L().notRated}</span>`;
   return `<span class="stars" aria-label="${fmt(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="p" style="${fillStyle(n, val)}">★</span>`).join('')}</span><span class="val">${fmt(val)}</span>`;
 };
-// Slimme correctie: bij weinig matchen wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
+// Slimme correctie: bij weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
 const mean = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
 const shrink = (l, m) => (l.length ? (l.reduce((x, y) => x + y, 0) + m) / (l.length + 1) : 0);
 function stadiumScore(k) {
