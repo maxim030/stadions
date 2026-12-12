@@ -726,6 +726,16 @@ document.getElementById('ovlLang').addEventListener('click', (e) => {
 applyLang();
 render();
 loadRatings();
+// Bezoekersteller (GoatCounter, zonder cookies). Telt jouw eigen toestel niet mee zodra de beoordeelcode erop staat.
+(() => {
+  let me = false;
+  try { me = !!localStorage.getItem('stadionsPin') || location.hash === '#beoordelen'; } catch (e) {}
+  if (me || location.protocol === 'file:') return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://duitsevoetbalbeleving.goatcounter.com/count';
+  document.body.appendChild(s);
+})();
 (() => {
   let skipped = false;
   try { skipped = sessionStorage.getItem('stadionsSkip') === '1'; } catch (e) {}
