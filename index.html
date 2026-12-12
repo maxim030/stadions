@@ -134,6 +134,14 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .tts{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
 .tt{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px 0 10px;border-radius:999px;border:1px solid #F5C542;color:#F5C542;font-size:14px;font-weight:700;text-decoration:none}
 .tt:hover{background:#F5C542;color:#0D1117}
+.ovl{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,11,16,.88);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.ovl[hidden]{display:none}
+.ovl-card{width:100%;max-width:480px;max-height:100%;display:flex;flex-direction:column;padding:22px 20px 14px;border-radius:20px;background:#161C26;border:1px solid #2E3848}
+.ovl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ovl-card h2{margin:0 0 6px;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:26px;line-height:1.15;color:#E9ECF1}
+.ovl-card .sub{margin:0 0 14px;font-size:15px;line-height:1.45;color:#A9B1BD}
+.ovl-card .clubs{flex:1 1 auto;min-height:120px;max-height:none}
+.ovl-skip{align-self:center;min-height:44px;margin-top:8px;padding:0 12px;border:0;background:none;color:#8A94A3;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
 </style>
@@ -182,6 +190,20 @@ DUITSEVOETBALBELEVING
 <p class="hint" id="hint"></p>
 <div class="list" id="list"></div>
 </main>
+
+<div class="ovl" id="ovl" hidden role="dialog" aria-modal="true" aria-labelledby="ovlH">
+<div class="ovl-card">
+<div class="ovl-top">
+<span class="vb-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg></span>
+<div class="lang" id="ovlLang" role="group" aria-label="Taal / Language / Sprache"><button type="button" data-l="nl">NL</button><button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button></div>
+</div>
+<h2 id="ovlH" data-t="voteH">Voor welke club ben jij?</h2>
+<p class="sub" data-t="ovlP"></p>
+<input class="search" id="ovlSearch" type="search" autocomplete="off">
+<div class="clubs" id="ovlList"></div>
+<button type="button" class="ovl-skip" id="ovlSkip" data-t="skip">Eerst rondkijken</button>
+</div>
+</div>
 
 <footer><div class="wrap">
 <span>© <span id="year"></span> Duitse Voetbalbeleving</span>
@@ -271,7 +293,7 @@ const T = {
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
     ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
     voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
-    voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
+    voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden', skip: 'Eerst rondkijken', ovlP: 'Kies je club en zie waar jullie fans staan. Anoniem, één stem per toestel.',
     shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor welke club ben jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
@@ -292,7 +314,7 @@ const T = {
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
     ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking', close: 'Close',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
-    voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with your mates',
+    voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with friends', skip: 'Look around first', ovlP: 'Pick your club and see how your fans rank. Anonymous, one vote per device.',
     shareTxt: (c) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽ Who do you support?`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
     rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
@@ -313,7 +335,7 @@ const T = {
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
     ttBtn: 'Auf TikTok ansehen', vbH: 'Für welchen Verein bist du?', vbP: 'Jetzt in der Fan-Tabelle abstimmen', close: 'Schließen',
     voteH: 'Für welchen Verein bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
-    voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen',
+    voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen', skip: 'Erst umschauen', ovlP: 'Wähle deinen Verein und sieh, wo eure Fans stehen. Anonym, eine Stimme pro Gerät.',
     shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für welchen Verein bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
     rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
@@ -334,7 +356,8 @@ function applyLang() {
   document.title = L().title + ' · Duitse Voetbalbeleving';
   document.getElementById('vbX').setAttribute('aria-label', L().close);
   document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = L()[el.dataset.t]));
-  document.querySelectorAll('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  document.querySelectorAll('#lang button, #ovlLang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
+  const os = document.getElementById('ovlSearch'); if (os) { os.placeholder = L().searchPh; os.setAttribute('aria-label', L().searchPh); }
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -480,6 +503,39 @@ async function loadFans() {
     if (tab === 'fans') renderFans(true);
   } catch (e) { /* geen verbinding */ }
 }
+async function castVote(club) {
+  if (F.busy || myVote) return false;
+  if (!confirm(L().confirm(club))) return false;
+  F.busy = true;
+  try {
+    const res = await rpc('cast_vote', { club });
+    if (res === 'druk') { alert(L().busy); return false; }
+    if (res !== 'ok') throw new Error(res);
+    myVote = club;
+    try { localStorage.setItem('stadionsVote', club); } catch (err) {}
+    closeOverlay();
+    tab = 'fans'; open = null; render();
+    window.scrollTo({ top: document.querySelector('.tabs').getBoundingClientRect().top + window.scrollY - 12 });
+    return true;
+  } catch (err) { alert(L().voteFail); return false; }
+  finally { F.busy = false; }
+}
+// ---------- Eerste bezoek: eerst je club kiezen ----------
+function fillOverlay() {
+  const list = document.getElementById('ovlList');
+  if (!F.clubs) { list.innerHTML = `<p class="sub">${L().loading}</p>`; return; }
+  list.innerHTML = F.clubs.map((c) => `<button type="button" data-club="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function openOverlay() {
+  document.getElementById('ovl').hidden = false;
+  document.body.style.overflow = 'hidden';
+  fillOverlay();
+  if (!F.clubs) loadFans().then(fillOverlay);
+}
+function closeOverlay() {
+  document.getElementById('ovl').hidden = true;
+  document.body.style.overflow = '';
+}
 function renderFansRank() {
   const total = F.rank.reduce((a, r) => a + r.votes, 0);
   const max = F.rank.length ? F.rank[0].votes : 1;
@@ -549,23 +605,7 @@ listEl.addEventListener('click', async (e) => {
   const seg = e.target.closest('#fanSeg button');
   if (seg) { F.view = seg.dataset.v; document.getElementById('fanRank').innerHTML = renderFansRank(); return; }
   const cb = e.target.closest('#clubList button');
-  if (cb) {
-    if (F.busy || myVote) return;
-    const club = cb.dataset.club;
-    if (!confirm(L().confirm(club))) return;
-    F.busy = true;
-    try {
-      const res = await rpc('cast_vote', { club });
-      if (res === 'druk') { alert(L().busy); return; }
-      if (res !== 'ok') throw new Error(res);
-      myVote = club;
-      try { localStorage.setItem('stadionsVote', club); } catch (err) {}
-      renderFans(false);
-      loadFans();
-    } catch (err) { alert(L().voteFail); }
-    finally { F.busy = false; }
-    return;
-  }
+  if (cb) { castVote(cb.dataset.club); return; }
   const s = e.target.closest('.stars button, .adj');
   if (s) {
     const { kind, id } = s.dataset;
@@ -641,9 +681,34 @@ document.getElementById('nStadiums').textContent = stadiumItems.length;
 document.getElementById('nGoals').textContent = goals;
 document.getElementById('firstYear').textContent = Math.min(...base.map((m) => +m.date.slice(-4)));
 document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('ovlList').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-club]');
+  if (b) castVote(b.dataset.club);
+});
+document.getElementById('ovlSearch').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#ovlList button').forEach((b) => (b.hidden = q && !b.dataset.club.toLowerCase().includes(q)));
+});
+document.getElementById('ovlSkip').addEventListener('click', () => {
+  try { sessionStorage.setItem('stadionsSkip', '1'); } catch (e) {}
+  closeOverlay();
+});
+document.getElementById('ovlLang').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem('stadionsLang', lang); } catch (err) {}
+  applyLang(); render(); fillOverlay();
+});
+
 applyLang();
 render();
 loadRatings();
+(() => {
+  let skipped = false;
+  try { skipped = sessionStorage.getItem('stadionsSkip') === '1'; } catch (e) {}
+  if (!myVote && !pin && !skipped) openOverlay();
+})();
 </script>
 </body>
 </html>
