@@ -208,7 +208,6 @@ DUITSEVOETBALBELEVING
 <footer><div class="wrap">
 <span>© <span id="year"></span> Duitse Voetbalbeleving</span>
 <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a>
-<button type="button" class="linkbtn" id="editOn">✎</button>
 </div></footer>
 
 <script>
@@ -639,7 +638,8 @@ document.querySelector('.tabs').addEventListener('click', (e) => {
   tab = b.dataset.tab; open = null; render();
 });
 
-document.getElementById('editOn').addEventListener('click', async () => {
+// Verborgen beoordeelmodus: open de site met #beoordelen achter het adres
+async function askPin() {
   const p = prompt(L().pin);
   if (!p) return;
   try {
@@ -648,7 +648,13 @@ document.getElementById('editOn').addEventListener('click', async () => {
     try { localStorage.setItem('stadionsPin', pin); } catch (e) {}
     render();
   } catch (e) { alert(L().offline); }
-});
+}
+function checkEditHash() {
+  if (location.hash !== '#beoordelen') return;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (!pin) setTimeout(askPin, 300);
+}
+window.addEventListener('hashchange', checkEditHash);
 document.getElementById('vbGo').addEventListener('click', () => {
   tab = 'fans'; open = null; render();
   document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -707,7 +713,8 @@ loadRatings();
 (() => {
   let skipped = false;
   try { skipped = sessionStorage.getItem('stadionsSkip') === '1'; } catch (e) {}
-  if (!myVote && !pin && !skipped) openOverlay();
+  if (!myVote && !pin && !skipped && location.hash !== '#beoordelen') openOverlay();
+  checkEditHash();
 })();
 </script>
 </body>
