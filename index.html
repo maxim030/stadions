@@ -288,7 +288,7 @@ const T = {
     exHome: 'per wedstrijd: de sfeer van de thuisfans.', exAway: 'per wedstrijd: de sfeer van de uitfans.',
     exT: 'gemiddelde van de stadion-sterren en de gemiddelde sfeer van de thuisfans in dat stadion.',
     exFan: 'gemiddelde van alle sfeersterren die de fans van een club kregen, thuis én uit.',
-    exFix: 'Met weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer wedstrijden, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
+    exFix: 'Met weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer wedstrijden, hoe minder die correctie meetelt. Oefenmatchen tellen niet mee.', fix: 'Eerlijke correctie',
     home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
     ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
@@ -308,7 +308,7 @@ const T = {
     exHome: 'per match: the atmosphere of the home fans.', exAway: 'per match: the atmosphere of the away fans.',
     exT: 'average of the stadium stars and the average atmosphere of the home fans at that stadium.',
     exFan: 'average of all atmosphere stars a club\'s fans received, home and away.',
-    exFix: 'With only a few matches, the atmosphere is pulled slightly towards the average, so one lucky night doesn\'t decide everything. The more matches, the smaller this correction.', fix: 'Fair correction',
+    exFix: 'With only a few matches, the atmosphere is pulled slightly towards the average, so one lucky night doesn\'t decide everything. The more matches, the smaller this correction. Friendlies don\'t count.', fix: 'Fair correction',
     home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
@@ -329,7 +329,7 @@ const T = {
     exHome: 'pro Spiel: die Stimmung der Heimfans.', exAway: 'pro Spiel: die Stimmung der Gästefans.',
     exT: 'Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung der Heimfans in diesem Stadion.',
     exFan: 'Durchschnitt aller Stimmungssterne, die die Fans eines Vereins bekommen haben, daheim und auswärts.',
-    exFix: 'Bei wenigen Spielen wird die Stimmung leicht zum Durchschnitt gezogen, damit nicht ein einzelnes Spiel alles entscheidet. Je mehr Spiele, desto kleiner die Korrektur.', fix: 'Faire Korrektur',
+    exFix: 'Bei wenigen Spielen wird die Stimmung leicht zum Durchschnitt gezogen, damit nicht ein einzelnes Spiel alles entscheidet. Je mehr Spiele, desto kleiner die Korrektur. Testspiele zählen nicht.', fix: 'Faire Korrektur',
     home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
@@ -387,11 +387,12 @@ const starsHtml = (kind, id, val) => {
   return `<span class="stars" aria-label="${fmt(val)} ${L().of5}">${[1, 2, 3, 4, 5].map((n) => `<span class="p" style="${fillStyle(n, val)}">★</span>`).join('')}</span><span class="val">${fmt(val)}</span>`;
 };
 // Slimme correctie: bij weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
+const isFriendly = (m) => /oefenmatch/i.test(m.crowd);
 const mean = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
 const shrink = (l, m) => (l.length ? (l.reduce((x, y) => x + y, 0) + m) / (l.length + 1) : 0);
 function stadiumScore(k) {
   const st = R.stadium[k] || 0;
-  const sf = base.filter((m) => m.key === k).map((m) => R.match[mid(m)]).filter(Boolean);
+  const sf = base.filter((m) => m.key === k && !isFriendly(m)).map((m) => R.match[mid(m)]).filter(Boolean);
   const avg = mean(sf);
   const parts = [st, shrink(sf, mean(Object.values(R.match)))].filter(Boolean);
   return { st, avg, nSf: sf.length, total: parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 0 };
@@ -452,7 +453,7 @@ let rankView = 'stad';
 function fanScores() {
   const c = {};
   const add = (club, side, v) => { if (!v || BUITENLAND.includes(club)) return; (c[club] = c[club] || { h: [], a: [] })[side].push(v); };
-  base.forEach((m) => { add(m.home, 'h', R.match[mid(m)]); add(m.away, 'a', R.away[mid(m)]); });
+  base.filter((m) => !isFriendly(m)).forEach((m) => { add(m.home, 'h', R.match[mid(m)]); add(m.away, 'a', R.away[mid(m)]); });
   const all = Object.values(c).flatMap((x) => x.h.concat(x.a));
   const m = mean(all);
   return Object.keys(c).map((club) => ({ club, h: c[club].h, a: c[club].a, hAvg: mean(c[club].h), aAvg: mean(c[club].a), total: shrink(c[club].h.concat(c[club].a), m) }))
