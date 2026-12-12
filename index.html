@@ -269,7 +269,7 @@ const T = {
     exFix: 'Met weinig matchen wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer matchen, hoe minder die correctie meetelt.', fix: 'Eerlijke correctie',
     home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
-    ttBtn: 'Bekijk op TikTok', vbH: 'Voor wie supporter jij?', vbP: 'Stem mee in het fanklassement',
+    ttBtn: 'Bekijk op TikTok', vbH: 'Voor wie supporter jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
     voteH: 'Voor wie supporter jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden',
     shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor wie supporter jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
@@ -290,7 +290,7 @@ const T = {
     home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
-    ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking',
+    ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking', close: 'Close',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with your mates',
     shareTxt: (c) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽ Who do you support?`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
@@ -303,18 +303,18 @@ const T = {
     match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion, um die Spiele zu sehen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
-    exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Bauwerk, Sicht aufs Spielfeld und Ausstrahlung, aber auch Parken und der Service bei Essen und Trinken. Eine Wertung pro Stadion.', personal: 'Alle Wertungen sind meine persönliche Erfahrung und Meinung.',
+    exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Architektur, Sicht aufs Spielfeld und Ausstrahlung, aber auch Parken und der Service bei Essen und Trinken. Eine Wertung pro Stadion.', personal: 'Alle Wertungen sind meine persönliche Erfahrung und Meinung.',
     exHome: 'pro Spiel: die Stimmung der Heimfans.', exAway: 'pro Spiel: die Stimmung der Gästefans.',
     exT: 'Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung der Heimfans in diesem Stadion.',
     exFan: 'Durchschnitt aller Stimmungssterne, die die Fans eines Vereins bekommen haben, daheim und auswärts.',
-    exFix: 'Bei wenigen Spielen wird die Stimmung leicht zum Durchschnitt gezogen, damit nicht ein einzelner Glückstag alles entscheidet. Je mehr Spiele, desto kleiner die Korrektur.', fix: 'Faire Korrektur',
+    exFix: 'Bei wenigen Spielen wird die Stimmung leicht zum Durchschnitt gezogen, damit nicht ein einzelnes Spiel alles entscheidet. Je mehr Spiele, desto kleiner die Korrektur.', fix: 'Faire Korrektur',
     home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
-    ttBtn: 'Auf TikTok ansehen', vbH: 'Für wen bist du?', vbP: 'Stimm mit in der Fan-Tabelle ab',
-    voteH: 'Für wen bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
+    ttBtn: 'Auf TikTok ansehen', vbH: 'Für welchen Verein bist du?', vbP: 'Jetzt in der Fan-Tabelle abstimmen', close: 'Schließen',
+    voteH: 'Für welchen Verein bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen',
-    shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für wen bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
+    shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für welchen Verein bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
     rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
@@ -331,6 +331,8 @@ const tr = (s) => {
 };
 function applyLang() {
   document.documentElement.lang = lang;
+  document.title = L().title + ' · Duitse Voetbalbeleving';
+  document.getElementById('vbX').setAttribute('aria-label', L().close);
   document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = L()[el.dataset.t]));
   document.querySelectorAll('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
 }
