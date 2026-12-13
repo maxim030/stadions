@@ -99,9 +99,8 @@ T = {
     meta=lambda p, dt: f'Platz {p} von {N} in meinem Stadion-Ranking',
     b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)', b4='Gästefans ★ (Ø)', howH='Wie bewerte ich?',
     lead=lambda nm, c, city, cp, n, first, last, p: (
-        f'{A[0]} {nm} in {city} ({cp}): Hier spielt {c}. '
-        + (f'Ich war bisher <b>einmal</b> dort. ' if n == 1 else f'Ich war bisher <b>{n}-mal</b> dort. ')
-        + f'In meinem persönlichen Ranking aller {N} deutschen Stadien, die ich besucht habe, steht es auf <b>Platz {p}</b>.'),
+        f'{A[0]} {nm} bietet Platz für {cp} Zuschauer. '
+        + (f'Ich war bisher <b>einmal</b> dort.' if n == 1 else f'Ich war bisher <b>{n}-mal</b> dort.')),
     note=lambda t: f' Hinweis: {t}.',
     how=lambda aw: ('Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). '
         'Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans'
@@ -123,9 +122,8 @@ T = {
     meta=lambda p, dt: f'Plaats {p} van {N} in mijn stadionranking',
     b1='Totaal (op 5)', b2='Stadion ★', b3='Thuisfans ★ (gem.)', b4='Uitfans ★ (gem.)', howH='Hoe beoordeel ik?',
     lead=lambda nm, c, city, cp, n, first, last, p: (
-        f'{nm} is het stadion van {c} in {city} ({cp}). '
-        + (f'Ik was er tot nu toe <b>één keer</b>. ' if n == 1 else f'Ik was er tot nu toe <b>{n} keer</b>. ')
-        + f'In mijn persoonlijke ranking van alle {N} Duitse stadions die ik bezocht, staat het op <b>plaats {p}</b>.'),
+        f'{nm} biedt plaats aan {cp} toeschouwers. '
+        + (f'Ik was er tot nu toe <b>één keer</b>.' if n == 1 else f'Ik was er tot nu toe <b>{n} keer</b>.')),
     note=lambda t: f' Let op: {t[0].lower() + t[1:]}.',
     how=lambda aw: ('Bij het stadion let ik op het zicht, het comfort, eten en drinken en het parkeren (als ik met de auto kom). '
         'Bij de fans beoordeel ik de sfeer bij elke wedstrijd, apart voor thuis- en uitfans'
@@ -147,9 +145,8 @@ T = {
     meta=lambda p, dt: f'#{p} of {N} in my stadium ranking',
     b1='Overall (out of 5)', b2='Stadium ★', b3='Home fans ★ (avg)', b4='Away fans ★ (avg)', howH='How do I rate?',
     lead=lambda nm, c, city, cp, n, first, last, p: (
-        f'{nm} is the home of {c} in {city} ({cp}). '
-        + (f'I’ve been there <b>once</b> so far. ' if n == 1 else f'I’ve been there <b>{n} times</b> so far. ')
-        + f'In my personal ranking of all {N} German stadiums I’ve visited, it’s <b>#{p}</b>.'),
+        f'{nm} holds {cp} spectators. '
+        + (f'I’ve been there <b>once</b> so far.' if n == 1 else f'I’ve been there <b>{n} times</b> so far.')),
     note=lambda t: f' Note: {t[0].lower() + t[1:]}.',
     how=lambda aw: ('For the stadium I look at the view, comfort, food and drinks, and parking (when I go by car). '
         'For the fans I rate the atmosphere at every match, separately for home and away supporters'
@@ -251,7 +248,9 @@ def page(k, lang):
     star = lambda x: f'{num(x, 1, lang)}★' if x else '–'
     today = longdate(TODAY, lang)
     mmyy = f'{MONTHS[lang][TODAY.month - 1]} {TODAY.year}'
-    lead = L['lead'](e(nm), e(c), e(city), e(cap(st['capacity'], lang)), n,
+    capn = st['capacity'].replace(' plaatsen', '')
+    capn = capn.replace('.', ',') if lang == 'en' else capn
+    lead = L['lead'](e(nm), e(c), e(city), e(capn), n,
                      longdate(pdate(ms[0][0]), lang), longdate(pdate(ms[-1][0]), lang), P)
     if st.get('note'):
         lead += {'nl': ' Tijdens mijn bezoek was het stadion in verbouwing.', 'de': ' Während meines Besuchs wurde das Stadion umgebaut.', 'en': ' The stadium was being renovated during my visit.'}[lang]
