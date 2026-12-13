@@ -115,7 +115,7 @@ T = {
     voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
     km=lambda n: f'±{n} km hin und zurück ab Antwerpen.',
     open='Anzeigen', showAll=lambda n: f'Alle {n} Spiele anzeigen', back2='Zurück',
-    own='Mein Eindruck', ownBy='Maxim, @duitsevoetbalbeleving',
+    tipH='Tipp', own='Mein Eindruck', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='Deutsch'),
  'nl': dict(
     title=lambda nm, c: f'{nm} ({c}) – bereikbaarheid, sfeer en beoordeling',
@@ -139,7 +139,7 @@ T = {
     voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
     km=lambda n: f'±{n} km heen en terug vanaf Antwerpen.',
     open='Toon', showAll=lambda n: f'Toon alle {n} wedstrijden', back2='Terug',
-    own='Mijn ervaring', ownBy='Maxim, @duitsevoetbalbeleving',
+    tipH='Tip', own='Mijn ervaring', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='Nederlands'),
  'en': dict(
     title=lambda nm, c: f'{nm} ({c}) – getting there, atmosphere & rating',
@@ -163,7 +163,7 @@ T = {
     voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
     km=lambda n: f'±{n} km round trip from Antwerp.',
     open='Show', showAll=lambda n: f'Show all {n} matches', back2='Back',
-    own='My experience', ownBy='Maxim, @duitsevoetbalbeleving',
+    tipH='Tip', own='My experience', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='English'),
 }
 ARR = {'de': A_DE, 'nl': A_NL, 'en': A_EN}
@@ -194,7 +194,8 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .warn{margin:12px 0 0;padding:13px 15px;border-radius:14px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.35);font-size:14px;line-height:1.55}
 .warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
-.own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
+.own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own .tip{margin:14px 0 12px;padding:14px 16px;border-radius:12px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.35)}.own .tip b{display:block;color:#F5C542;font-size:14px;letter-spacing:.4px;text-transform:uppercase;margin-bottom:4px}.own .tip p{margin:0;font-size:16px}
+.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
 .how{margin:-10px 0 22px;color:#9AA4B2;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::before{content:'▸ '}.how[open] summary::before{content:'▾ '}.how p{margin:8px 0 0;line-height:1.6}
 .back{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#161B22;border:1px solid #262D38;color:#E9ECF1;font-weight:700;font-size:15px;text-decoration:none}
 .sec{margin:34px 0 0}.sec summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:14px 16px;border-radius:16px;background:#161B22;border:1px solid #262D38}
@@ -255,7 +256,9 @@ def page(k, lang):
     if st.get('note'):
         lead += {'nl': ' Tijdens mijn bezoek was het stadion in verbouwing.', 'de': ' Während meines Besuchs wurde das Stadion umgebaut.', 'en': ' The stadium was being renovated during my visit.'}[lang]
     ot = EIGEN.get(k, {}).get(lang)
-    own = f'<h2>{L["own"]}</h2><blockquote class="own">{"".join("<p>" + e(x) + "</p>" for x in ot.split(chr(10) * 2))}<cite>– {L["ownBy"]}</cite></blockquote>' if ot else ''
+    tt_ = EIGEN.get(k, {}).get('tip', {}).get(lang)
+    tipbox = f'<div class="tip"><b>💡 {L["tipH"]}</b><p>{e(tt_)}</p></div>' if tt_ else ''
+    own = f'<h2>{L["own"]}</h2><blockquote class="own">{"".join("<p>" + e(x) + "</p>" for x in ot.split(chr(10) * 2))}' + tipbox + f'<cite>– {L["ownBy"]}</cite></blockquote>' if ot else ''
     ar = ARR[lang].get(k)
     anreise = ''
     if ar:
