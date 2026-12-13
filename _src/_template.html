@@ -300,6 +300,7 @@ const T = {
 };
 let lang = 'nl';
 try { lang = localStorage.getItem('stadionsLang') || ''; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'); if (q && ['nl', 'en', 'de'].includes(q)) { lang = q; localStorage.setItem('stadionsLang', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 if (!T[lang]) { const n = (navigator.language || 'nl').slice(0, 2); lang = T[n] ? n : n === 'fr' ? 'nl' : 'en'; }
 const L = () => T[lang];
 const tr = (s) => {
@@ -437,7 +438,7 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
     ? stad.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title)).replace(/([a-zäöü])([A-Z])/g, '$1<wbr>$2')}</h3>
-<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}${PAGES[i.key] ? `<a class="pg" href="/stadion/${PAGES[i.key].slug}/">${L().stadPage}</a>` : ''}</div>
+<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}${PAGES[i.key] ? `<a class="pg" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/">${L().stadPage}</a>` : ''}</div>
 <div class="tot">${fmt2(s.total)}<small>${L().of5}</small></div>
 </div>`).join('')
     : fans.map((f, n) => `<div class="rank">

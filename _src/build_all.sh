@@ -10,7 +10,7 @@ import json,sys,html
 sl=json.load(open('/tmp/slugs.json'));d=json.load(open('/tmp/sm.json'))
 t=open('_template.html').read()
 data=open('_data.js').read()+'\nconst PAGES = '+json.dumps(sl,ensure_ascii=False)+';\n'
-links=''.join(f'<a href="/stadion/{v["slug"]}/">{html.escape(d["S"][k]["name"])}</a>' for k,v in sl.items())
+links=''.join(f'<a href="/nl/stadion/{v["slug"]}/">{html.escape(d["S"][k]["name"])}</a>' for k,v in sl.items())
 out=t.replace('/*DATA*/',data).replace('<!--STADLINKS-->',links)
 open('out/index.html','w').write(out); open(sys.argv[1]+'/index.html','w').write(out)
 PY

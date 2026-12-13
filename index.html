@@ -222,7 +222,7 @@ DUITSEVOETBALBELEVING
 <footer><div class="wrap">
 <span>© <span id="year"></span> Duitse Voetbalbeleving</span>
 <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a>
-</div><nav class="wrap stadlinks" aria-label="Stadien"><a href="/stadion/tivoli-alemannia-aachen/">Tivoli</a><a href="/stadion/rheinenergiestadion-1-fc-koeln/">RheinEnergieStadion</a><a href="/stadion/veltins-arena-fc-schalke-04/">Veltins-Arena</a><a href="/stadion/bbbank-wildpark-karlsruher-sc/">BBBank Wildpark</a><a href="/stadion/merkur-spiel-arena-fortuna-duesseldorf/">Merkur Spiel-Arena</a><a href="/stadion/signal-iduna-park-borussia-dortmund/">Signal Iduna Park</a><a href="/stadion/mewa-arena-1-fsv-mainz-05/">MEWA ARENA</a><a href="/stadion/fritz-walter-stadion-1-fc-kaiserslautern/">Fritz-Walter-Stadion</a><a href="/stadion/borussia-park-borussia-moenchengladbach/">Borussia-Park</a><a href="/stadion/ludwigsparkstadion-1-fc-saarbruecken/">Ludwigsparkstadion</a><a href="/stadion/msv-arena-msv-duisburg/">MSV-Arena</a><a href="/stadion/prezero-arena-tsg-hoffenheim/">PreZero Arena</a><a href="/stadion/vonovia-ruhrstadion-vfl-bochum/">Vonovia Ruhrstadion</a></nav></footer>
+</div><nav class="wrap stadlinks" aria-label="Stadien"><a href="/nl/stadion/tivoli-alemannia-aachen/">Tivoli</a><a href="/nl/stadion/rheinenergiestadion-1-fc-koeln/">RheinEnergieStadion</a><a href="/nl/stadion/veltins-arena-fc-schalke-04/">Veltins-Arena</a><a href="/nl/stadion/bbbank-wildpark-karlsruher-sc/">BBBank Wildpark</a><a href="/nl/stadion/merkur-spiel-arena-fortuna-duesseldorf/">Merkur Spiel-Arena</a><a href="/nl/stadion/signal-iduna-park-borussia-dortmund/">Signal Iduna Park</a><a href="/nl/stadion/mewa-arena-1-fsv-mainz-05/">MEWA ARENA</a><a href="/nl/stadion/fritz-walter-stadion-1-fc-kaiserslautern/">Fritz-Walter-Stadion</a><a href="/nl/stadion/borussia-park-borussia-moenchengladbach/">Borussia-Park</a><a href="/nl/stadion/ludwigsparkstadion-1-fc-saarbruecken/">Ludwigsparkstadion</a><a href="/nl/stadion/msv-arena-msv-duisburg/">MSV-Arena</a><a href="/nl/stadion/prezero-arena-tsg-hoffenheim/">PreZero Arena</a><a href="/nl/stadion/vonovia-ruhrstadion-vfl-bochum/">Vonovia Ruhrstadion</a></nav></footer>
 
 <script>
 /* ============================================================
@@ -358,6 +358,7 @@ const T = {
 };
 let lang = 'nl';
 try { lang = localStorage.getItem('stadionsLang') || ''; } catch (e) {}
+try { const q = new URLSearchParams(location.search).get('lang'); if (q && ['nl', 'en', 'de'].includes(q)) { lang = q; localStorage.setItem('stadionsLang', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 if (!T[lang]) { const n = (navigator.language || 'nl').slice(0, 2); lang = T[n] ? n : n === 'fr' ? 'nl' : 'en'; }
 const L = () => T[lang];
 const tr = (s) => {
@@ -495,7 +496,7 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
     ? stad.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title)).replace(/([a-zäöü])([A-Z])/g, '$1<wbr>$2')}</h3>
-<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}${PAGES[i.key] ? `<a class="pg" href="/stadion/${PAGES[i.key].slug}/">${L().stadPage}</a>` : ''}</div>
+<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}${PAGES[i.key] ? `<a class="pg" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/">${L().stadPage}</a>` : ''}</div>
 <div class="tot">${fmt2(s.total)}<small>${L().of5}</small></div>
 </div>`).join('')
     : fans.map((f, n) => `<div class="rank">

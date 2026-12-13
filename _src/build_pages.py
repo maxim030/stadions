@@ -1,41 +1,73 @@
-"""Genereert per stadion een Duitstalige pagina + sitemap.xml + robots.txt.
+"""Genereert per stadion een pagina in DE (/stadion/), NL (/nl/stadion/) en EN (/en/stadion/),
+plus sitemap.xml (met hreflang) en robots.txt.
 Gebruik: python3 build_pages.py <repo-map>
 Leest /tmp/sm.json (S en M uit _data.js) en _ratings.json (momentopname Supabase).
 """
 import json, sys, os, re, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _anreise import A as ANREISE, LINKS
+from _anreise import A as A_DE, LINKS
+from _anreise_i18n import NL as A_NL, EN as A_EN
 
 REPO = sys.argv[1]
 BASE = 'https://duitsevoetbalbeleving.be'
 d = json.load(open('/tmp/sm.json'))
 S, M = d['S'], d['M']
-R = json.load(open(os.path.join(os.path.dirname(__file__), '_ratings.json')))
+R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_ratings.json')))
 RS = {r['stadium']: float(r['stars']) for r in R['s']}
 RM = {r['match_id']: float(r['stars']) for r in R['m']}
 RA = {r['match_id']: float(r['stars']) for r in R['a']}
 TODAY = datetime.date.today()
+LANGS = ['de', 'nl', 'en']
+PREFIX = {'de': '', 'nl': '/nl', 'en': '/en'}
 
-CITY = {'Keulen': 'Köln', 'Aken': 'Aachen'}
-DAYS = {'Ma': 'Mo', 'Di': 'Di', 'Wo': 'Mi', 'Do': 'Do', 'Vr': 'Fr', 'Za': 'Sa', 'Zo': 'So'}
-CLUB = {  # nette schrijfwijze i.p.v. HOOFDLETTERS
+CLUB = {
     'sip': 'Borussia Dortmund', 'msa': 'Fortuna Düsseldorf', 'vel': 'FC Schalke 04', 'msv': 'MSV Duisburg',
     'bpk': 'Borussia Mönchengladbach', 'rhe': '1. FC Köln', 'boc': 'VfL Bochum', 'mew': '1. FSV Mainz 05',
     'lps': '1. FC Saarbrücken', 'fws': '1. FC Kaiserslautern', 'ksc': 'Karlsruher SC', 'tsg': 'TSG Hoffenheim',
     'tiv': 'Alemannia Aachen'}
+GEN = {'sip': 'm', 'msa': 'f', 'vel': 'f', 'msv': 'f', 'bpk': 'm', 'rhe': 'n', 'boc': 'n', 'mew': 'f', 'lps': 'n', 'fws': 'n', 'ksc': 'm', 'tsg': 'f', 'tiv': 'm'}
+ART = {'m': ('Der', 'im', 'zum'), 'f': ('Die', 'in der', 'zur'), 'n': ('Das', 'im', 'zum')}
+CITY = {'de': {'Keulen': 'Köln', 'Aken': 'Aachen'}, 'nl': {}, 'en': {'Keulen': 'Cologne', 'Aken': 'Aachen'}}
+MONTHS = {
+    'de': ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    'nl': ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'],
+    'en': ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']}
+WDAYS = {'de': ['Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.', 'So.'], 'nl': ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'],
+         'en': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
 
 e = lambda s: html.escape(str(s), quote=True)
-de1 = lambda x: f'{x:.1f}'.replace('.', ',')
-de2 = lambda x: f'{x:.2f}'.replace('.', ',')
 mean = lambda l: sum(l) / len(l) if l else 0
 shrink = lambda l, m: (sum(l) + m) / (len(l) + 1) if l else 0
 mid = lambda m: m[0] + '|' + m[6]
 friendly = lambda m: 'oefenmatch' in m[7].lower()
+soft = lambda s: re.sub(r'([a-zäöü])([A-Z])', r'\1<wbr>\2', e(s))
+pdate = lambda s: datetime.date(int(s[6:]), int(s[3:5]), int(s[:2]))
 
 
-def crowd(s):
-    s = s.replace('Uitverkocht', 'Ausverkauft').replace('oefenmatch', 'Testspiel').replace('coronamaatregelen', 'Corona-Maßnahmen')
-    return re.sub(r'(\d[\d.]*) fans', r'\1 Zuschauer', s)
+def num(x, dec, lang):
+    s = f'{x:.{dec}f}'
+    return s if lang == 'en' else s.replace('.', ',')
+
+
+def longdate(dt, lang):
+    m = MONTHS[lang][dt.month - 1]
+    return f'{dt.day}. {m} {dt.year}' if lang == 'de' else f'{dt.day} {m} {dt.year}'
+
+
+def crowd(s, lang):
+    if lang == 'de':
+        s = s.replace('Uitverkocht', 'Ausverkauft').replace('oefenmatch', 'Testspiel').replace('coronamaatregelen', 'Corona-Maßnahmen')
+        return re.sub(r'(\d[\d.]*) fans', r'\1 Zuschauer', s)
+    if lang == 'en':
+        s = s.replace('Uitverkocht', 'Sold out').replace('oefenmatch', 'friendly').replace('coronamaatregelen', 'COVID restrictions')
+        s = re.sub(r'(\d+)\.(\d{3})', r'\1,\2', s)
+        return re.sub(r'(\d[\d,]*) fans', r'\1 spectators', s)
+    return re.sub(r'(\d[\d.]*) fans', r'\1 toeschouwers', s)
+
+
+def cap(s, lang):
+    n = s.replace(' plaatsen', '')
+    return {'de': f'{n} Plätze', 'nl': f'{n} plaatsen', 'en': n.replace('.', ',') + ' seats'}[lang]
 
 
 def slug(k):
@@ -45,6 +77,9 @@ def slug(k):
     return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
 
 
+url = lambda k, lang: f'{BASE}{PREFIX[lang]}/stadion/{slug(k)}/'
+path = lambda k, lang: f'{PREFIX[lang]}/stadion/{slug(k)}/'
+
 allHome = mean(list(RM.values()))
 score = {}
 for k in S:
@@ -53,87 +88,178 @@ for k in S:
     score[k] = dict(st=RS.get(k, 0), avg=mean(sf), n=len(sf), total=sum(parts) / len(parts) if parts else 0)
 order = sorted([k for k in S if score[k]['total']], key=lambda k: -score[k]['total'])
 pos = {k: i + 1 for i, k in enumerate(order)}
+N = len(order)
 
-CSS = """*{box-sizing:border-box}body{margin:0;background:#0D1117;color:#E9ECF1;font-family:'Archivo',system-ui,sans-serif;line-height:1.55}
-a{color:#F5C542}.wrap{max-width:720px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
-.brand{font-family:'Archivo Black',sans-serif;color:#fff;text-decoration:none;font-size:15px;letter-spacing:.5px}
-.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none;white-space:nowrap}
-.k{margin:24px 0 6px;color:#FF6B61;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
-h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1.05;margin:0 0 10px}
-h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;margin:36px 0 12px}
-.meta{color:#9AA4B2;margin:0 0 22px}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+T = {
+ 'de': dict(
+    title=lambda nm, c: f'{nm} ({c}) – Anreise, Stimmung & Bewertung',
+    desc=lambda nm, city, p, sc, n: f'Meine persönliche Bewertung von {nm} in {city}: Platz {p} von {N} in meinem Stadion-Ranking ({sc}/5) nach {n} {"Spiel" if n == 1 else "Spielen"}. Stimmung, Anreise mit Bus & Bahn, Parken und Essen.',
+    meta=lambda p, dt: f'Platz {p} von {N} in meinem Stadion-Ranking · Stand: {dt}',
+    b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)',
+    lead=lambda nm, c, city, cp, n, first, last, p: (
+        f'{A[0]} {nm} in {city} ({cp}): Hier spielt {c}. '
+        + (f'Ich war bisher <b>einmal</b> dort, am {first}. ' if n == 1 else f'Ich war bisher <b>{n}-mal</b> dort – zum ersten Mal am {first}, zuletzt am {last}. ')
+        + f'In meinem persönlichen Ranking aller {N} deutschen Stadien, die ich besucht habe, steht es auf <b>Platz {p}</b>.'),
+    note=lambda t: f' Hinweis: {t}.',
+    how=lambda aw: ('Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). '
+        'Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans'
+        + (f'. Die Gästefans kamen bei mir hier im Schnitt auf {aw}' if aw else '')
+        + '. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.'),
+    arrH=lambda nm: f'Anreise {A[2]} {nm}', lab=['Lage', 'Mit Bus & Bahn', 'Gilt das Ticket als Fahrkarte?', 'Mit dem Auto'],
+    warn=lambda dt: f'<b>Vor dem Besuch bitte immer selbst prüfen.</b> Linien, Shuttles und Ticketregeln ändern sich regelmäßig (Stand: {dt}, ohne Gewähr). Maßgeblich sind die aktuellen Infos des Vereins und der Aufdruck auf deinem Ticket.',
+    warnLink='Offizielle Anreise-Infos →',
+    games=lambda nm, n: f'Meine {"Spiele" if n > 1 else "Spiel"} {A[1]} {nm}', clock='Uhr',
+    home='Heimfans', away='Gästefans', goals='Tore', tt='TikTok-Video',
+    vote=lambda c: f'<b>Fan von {c}?</b> Stimm in der Fan-Tabelle für deinen Verein ab – anonym, eine Stimme pro Gerät.',
+    voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
+    langName='Deutsch'),
+ 'nl': dict(
+    title=lambda nm, c: f'{nm} ({c}) – bereikbaarheid, sfeer en beoordeling',
+    desc=lambda nm, city, p, sc, n: f'Mijn persoonlijke beoordeling van {nm} in {city}: plaats {p} van {N} in mijn stadionranking ({sc}/5) na {n} {"wedstrijd" if n == 1 else "wedstrijden"}. Sfeer, bereikbaarheid met het openbaar vervoer, parkeren en eten.',
+    meta=lambda p, dt: f'Plaats {p} van {N} in mijn stadionranking · stand: {dt}',
+    b1='Totaal (op 5)', b2='Stadion ★', b3='Thuisfans ★ (gem.)',
+    lead=lambda nm, c, city, cp, n, first, last, p: (
+        f'{nm} is het stadion van {c} in {city} ({cp}). '
+        + (f'Ik was er tot nu toe <b>één keer</b>, op {first}. ' if n == 1 else f'Ik was er tot nu toe <b>{n} keer</b>: de eerste keer op {first}, de laatste keer op {last}. ')
+        + f'In mijn persoonlijke ranking van alle {N} Duitse stadions die ik bezocht, staat het op <b>plaats {p}</b>.'),
+    note=lambda t: f' Let op: {t[0].lower() + t[1:]}.',
+    how=lambda aw: ('Bij het stadion let ik op het zicht, het comfort, eten en drinken en het parkeren (als ik met de auto kom). '
+        'Bij de fans beoordeel ik de sfeer bij elke wedstrijd, apart voor thuis- en uitfans'
+        + (f'. De uitfans kregen hier van mij gemiddeld {aw}' if aw else '')
+        + '. Alles is mijn persoonlijke ervaring en een momentopname.'),
+    arrH=lambda nm: f'Zo kom je naar {nm}', lab=['Ligging', 'Met bus en trein', 'Geldt je ticket als vervoersbewijs?', 'Met de auto'],
+    warn=lambda dt: f'<b>Kijk dit voor je bezoek altijd zelf na.</b> Lijnen, shuttles en ticketregels veranderen regelmatig (stand: {dt}, zonder garantie). Wat de club meldt en wat op je ticket staat, is altijd doorslaggevend.',
+    warnLink='Officiële info over de bereikbaarheid →',
+    games=lambda nm, n: f'Mijn {"wedstrijden" if n > 1 else "wedstrijd"} in {nm}', clock='',
+    home='Thuisfans', away='Uitfans', goals='Doelpunten', tt='TikTok-video',
+    vote=lambda c: f'<b>Supporter van {c}?</b> Stem in het fanklassement voor je club – anoniem, één stem per toestel.',
+    voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
+    langName='Nederlands'),
+ 'en': dict(
+    title=lambda nm, c: f'{nm} ({c}) – getting there, atmosphere & rating',
+    desc=lambda nm, city, p, sc, n: f'My personal review of {nm} in {city}: #{p} of {N} in my stadium ranking ({sc}/5) after {n} {"match" if n == 1 else "matches"}. Atmosphere, public transport, parking and food.',
+    meta=lambda p, dt: f'#{p} of {N} in my stadium ranking · as of {dt}',
+    b1='Overall (out of 5)', b2='Stadium ★', b3='Home fans ★ (avg)',
+    lead=lambda nm, c, city, cp, n, first, last, p: (
+        f'{nm} is the home of {c} in {city} ({cp}). '
+        + (f'I’ve been there <b>once</b> so far, on {first}. ' if n == 1 else f'I’ve been there <b>{n} times</b> so far: first on {first}, most recently on {last}. ')
+        + f'In my personal ranking of all {N} German stadiums I’ve visited, it’s <b>#{p}</b>.'),
+    note=lambda t: f' Note: {t[0].lower() + t[1:]}.',
+    how=lambda aw: ('For the stadium I look at the view, comfort, food and drinks, and parking (when I go by car). '
+        'For the fans I rate the atmosphere at every match, separately for home and away supporters'
+        + (f'. The away fans averaged {aw} in my ratings here' if aw else '')
+        + '. It’s all my personal experience and a snapshot in time.'),
+    arrH=lambda nm: f'Getting to {nm}', lab=['Location', 'By public transport', 'Does your ticket include transport?', 'By car'],
+    warn=lambda dt: f'<b>Always double-check before you go.</b> Lines, shuttles and ticket rules change regularly (as of {dt}, no guarantee). The club’s latest information and what’s printed on your ticket always take precedence.',
+    warnLink='Official travel info →',
+    games=lambda nm, n: f'My {"matches" if n > 1 else "match"} at {nm}', clock='',
+    home='Home fans', away='Away fans', goals='Goals', tt='TikTok video',
+    vote=lambda c: f'<b>Do you support {c}?</b> Vote for your club in the fan table – anonymous, one vote per device.',
+    voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
+    langName='English'),
+}
+ARR = {'de': A_DE, 'nl': A_NL, 'en': A_EN}
+
+CSS = """*{box-sizing:border-box}body{margin:0;background:#0D1117;color:#E9ECF1;font-family:'Archivo',system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 6px}
+.brand{font-family:'Archivo Black',sans-serif;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.5px}
+.langs{display:flex;gap:4px;background:#161B22;border:1px solid #262D38;border-radius:999px;padding:3px}
+.langs a{min-width:40px;text-align:center;padding:6px 10px;border-radius:999px;text-decoration:none;color:#9AA4B2;font-weight:700;font-size:13px}
+.langs a[aria-current]{background:#262D38;color:#F5C542}
+.k{margin:26px 0 6px;color:#FF6B61;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+h1{overflow-wrap:break-word;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
+h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:40px 0 14px}
+.meta{color:#9AA4B2;margin:0 0 22px;font-size:15px}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
 .box{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:14px}
-.box b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:26px;color:#F5C542}
+.box b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:28px;color:#F5C542;line-height:1.2}
 .box span{font-size:13px;color:#9AA4B2}
+.lead{font-size:17px;color:#D5DBE3;margin:0 0 16px}
 .m{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:14px 16px;margin:0 0 10px}
-.m .d{font-size:13px;color:#9AA4B2}.m .t{font-weight:700;font-size:17px;margin:2px 0}
-.m .s{font-size:14px;color:#C9D1D9}.m a{font-size:14px;margin-right:12px}
-.lead{font-size:17px;color:#C9D1D9}
+.m .d{font-size:13px;color:#9AA4B2}.m .t{font-weight:700;font-size:17px;margin:4px 0}
+.m .s{font-size:14px;color:#C9D1D9}.m .v{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px}.m .v a{font-size:14px;font-weight:700;text-decoration:none}
+.arr{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:4px 16px}
+.arr div{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #262D38}.arr div:last-child{border:0}
+.arr .i{font-size:20px;line-height:1.4}.arr b{display:block;font-size:12px;color:#9AA4B2;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.arr p{margin:3px 0 0;font-size:16px}
+.warn{margin:12px 0 0;padding:13px 15px;border-radius:14px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.35);font-size:14px;line-height:1.55}
+.warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
-.arr{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:6px 16px}.arr div{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #262D38}.arr div:last-child{border:0}.arr .i{font-size:20px;line-height:1.4}.arr b{display:block;font-size:13px;color:#9AA4B2;font-weight:700;letter-spacing:.5px;text-transform:uppercase}.arr p{margin:2px 0 0}.small{font-size:13px;color:#9AA4B2}.warn{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.35);font-size:14px;color:#E9ECF1}.warn a{font-weight:700;white-space:nowrap}
-.vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:32px 0}
-.vote p{margin:0 0 12px}
+.vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
+.vote p{margin:0 0 14px}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9AA4B2;font-size:14px}
-@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.score .box:first-child{grid-column:1/-1}}"""
+@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.score .box:first-child{grid-column:1/-1}.brand{font-size:12px}}"""
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">'
 
 
-def stars(x):
-    return f'{de1(x)}★' if x else '–'
+A = ART['n']
 
 
-def page(k):
+def page(k, lang):
+    global A
+    A = ART[GEN[k]]
+    L = T[lang]
     st, c, sc = S[k], CLUB[k], score[k]
-    city = CITY.get(st['city'], st['city'])
-    cap = st['capacity'].replace(' plaatsen', ' Plätze')
-    ms = [m for m in M if m[6] == k]
-    ms_sorted = sorted(ms, key=lambda m: m[0][6:] + m[0][3:5] + m[0][:2])
-    first, last = ms_sorted[0][0], ms_sorted[-1][0]
+    nm = st['name']
+    city = CITY[lang].get(st['city'], st['city'])
+    ms = sorted([m for m in M if m[6] == k], key=lambda m: pdate(m[0]))
     n = len(ms)
-    p = pos.get(k)
+    p = pos[k]
     aw = [RA[mid(m)] for m in ms if mid(m) in RA]
-    url = f'{BASE}/stadion/{slug(k)}/'
-    title = f"{st['name']} ({c}) – Anreise, Stimmung & Bewertung"
-    desc = (f"Meine persönliche Bewertung von {st['name']} in {city}: Platz {p} von {len(order)} in meinem Stadion-Ranking "
-            f"({de2(sc['total'])}/5) nach {n} {'Spiel' if n == 1 else 'Spielen'}. Stimmung, Anreise mit Bus & Bahn, Parken & Essen.")
-    note = st.get('note', {}).get('de')
-    visits = (f"Ich war bisher <b>{'einmal' if n == 1 else str(n) + '-mal'}</b> im {e(st['name'])} – " + ('am' if n == 1 else 'zum ersten Mal am') + f" {first.replace('/', '.')}" + (f", zuletzt am {last.replace('/', '.')}" if n > 1 else '') + '.')
-    lead = (f"{e(st['name'])} ist das Stadion von {e(c)} in {e(city)} ({e(cap)}). {visits} "
-            f"In meinem persönlichen Ranking aller {len(order)} deutschen Stadien, die ich besucht habe, liegt es auf <b>Platz {p}</b>.")
+    star = lambda x: f'{num(x, 1, lang)}★' if x else '–'
+    today = longdate(TODAY, lang)
+    mmyy = f'{MONTHS[lang][TODAY.month - 1]} {TODAY.year}'
+    lead = L['lead'](e(nm), e(c), e(city), e(cap(st['capacity'], lang)), n,
+                     longdate(pdate(ms[0][0]), lang), longdate(pdate(ms[-1][0]), lang), p)
+    note = st.get('note', {}).get(lang)
     if note:
-        lead += f" Hinweis: {e(note)}."
-    ar = ANREISE.get(k)
+        lead += L['note'](e(note))
+    ar = ARR[lang].get(k)
     anreise = ''
     if ar:
-        items = [('📍', 'Lage', ar['lage']), ('🚆', 'Mit Bus & Bahn', ar['oepnv']), ('🎟️', 'Ticket = Fahrkarte?', ar['ticket'])] + ([('🚗', 'Mit dem Auto', ar['auto'])] if ar['auto'] else [])
-        anreise = f'<h2>Anreise zum {e(st["name"])}</h2><div class="arr">' + ''.join(f'<div><span class="i">{i}</span><span><b>{h}</b><p>{e(x)}</p></span></div>' for i, h, x in items) + f'</div><div class="warn">⚠️ <b>Vor dem Besuch bitte immer selbst prüfen.</b> Linien, Shuttles und Ticketregeln ändern sich regelmäßig (Stand {TODAY.strftime("%m/%Y")}, ohne Gewähr). Maßgeblich sind die aktuellen Infos des Vereins und der Aufdruck auf deinem Ticket.' + (f' <a href="{LINKS[k]}" rel="noopener">Offizielle Anreise-Infos →</a>' if k in LINKS else '') + '</div>'
+        items = [('📍', L['lab'][0], ar['lage']), ('🚆', L['lab'][1], ar['oepnv']), ('🎟️', L['lab'][2], ar['ticket'])]
+        if ar['auto']:
+            items.append(('🚗', L['lab'][3], ar['auto']))
+        anreise = (f'<h2>{L["arrH"](soft(nm))}</h2><div class="arr">'
+                   + ''.join(f'<div><span class="i" aria-hidden="true">{i}</span><span><b>{h}</b><p>{e(x)}</p></span></div>' for i, h, x in items)
+                   + f'</div><div class="warn">⚠️ {L["warn"](mmyy)}'
+                   + (f' <a href="{LINKS[k]}" rel="noopener">{L["warnLink"]}</a>' if k in LINKS else '') + '</div>')
     rows = []
-    for m in sorted(ms, key=lambda m: m[0][6:] + m[0][3:5] + m[0][:2], reverse=True):
+    for m in reversed(ms):
+        dt = pdate(m[0])
         tt = m[10] if len(m) > 10 and m[10] else []
         tt = [tt] if isinstance(tt, str) else tt
-        sc_l = ' · '.join(x for x in (m[8], m[9]) if x)
-        rows.append(f"""<div class="m"><div class="d">{DAYS.get(m[1], m[1])}, {m[0].replace('/', '.')} · {m[2]} Uhr · {e(crowd(m[7]))}</div>
-<div class="t">{e(m[3])} {e(m[4])} {e(m[5])}</div>
-<div class="s">Heimfans {stars(RM.get(mid(m), 0))} · Gästefans {stars(RA.get(mid(m), 0))}{(' · Tore: ' + e(sc_l)) if sc_l else ''}</div>
-{''.join(f'<a href="{e(u)}" rel="noopener">▶ TikTok-Video {i + 1 if len(tt) > 1 else ""}</a>'.replace(' </a>', '</a>') for i, u in enumerate(tt))}</div>""")
-    others = ''.join(f'<a href="/stadion/{slug(o)}/">{pos[o]}. {e(S[o]["name"])}</a>' for o in order if o != k)
-    ld = json.dumps({"@context": "https://schema.org", "@type": "StadiumOrArena", "name": st['name'],
-                     "address": {"@type": "PostalAddress", "addressLocality": city, "addressCountry": "DE"},
-                     "url": url}, ensure_ascii=False)
+        goals = ' · '.join(x for x in (m[8], m[9]) if x)
+        when = f'{WDAYS[lang][dt.weekday()]} {longdate(dt, lang)} · {m[2]}' + (f' {L["clock"]}' if L['clock'] else '')
+        vids = ''.join(f'<a href="{e(u)}" rel="noopener">▶ {L["tt"]}{" " + str(i + 1) if len(tt) > 1 else ""}</a>' for i, u in enumerate(tt))
+        rows.append(f'<div class="m"><div class="d">{e(when)} · {e(crowd(m[7], lang))}</div>'
+                    f'<div class="t">{e(m[3])} {e(m[4])} {e(m[5])}</div>'
+                    f'<div class="s">{L["home"]} {star(RM.get(mid(m), 0))} · {L["away"]} {star(RA.get(mid(m), 0))}'
+                    + (f' · {L["goals"]}: {e(goals)}' if goals else '') + '</div>'
+                    + (f'<div class="v">{vids}</div>' if vids else '') + '</div>')
+    others = ''.join(f'<a href="{path(o, lang)}">{pos[o]}. {e(S[o]["name"])}</a>' for o in order if o != k)
+    langs = ''.join(f'<a href="{path(k, l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else '') + f' title="{T[l]["langName"]}">{l.upper()}</a>' for l in LANGS)
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{url(k, l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{url(k, "en")}">'
+    title = L['title'](nm, c)
+    desc = L['desc'](nm, city, p, num(sc['total'], 2, lang), n)
+    ld = json.dumps({"@context": "https://schema.org", "@type": "StadiumOrArena", "name": nm,
+                     "address": {"@type": "PostalAddress", "addressLocality": CITY['de'].get(st['city'], st['city']), "addressCountry": "DE"},
+                     "url": url(k, lang)}, ensure_ascii=False)
     return f"""<!doctype html>
-<html lang="de">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url(k, lang)}">
+{alt}
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{url(k, lang)}">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#0D1117">
 <link rel="icon" type="image/png" href="/icon-192.png">
@@ -143,24 +269,24 @@ def page(k):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="brand" href="/">DUITSEVOETBALBELEVING</a><a class="cta" href="https://www.tiktok.com/@duitsevoetbalbeleving">TikTok</a></div>
+<div class="top"><a class="brand" href="/?lang={lang}">DUITSEVOETBALBELEVING</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
-<h1>{e(st['name'])}</h1>
-<p class="meta">Platz {p} von {len(order)} in meinem Stadion-Ranking · Stand {TODAY.strftime('%d.%m.%Y')}</p>
+<h1>{soft(nm)}</h1>
+<p class="meta">{L['meta'](p, today)}</p>
 <div class="score">
-<div class="box"><b>{de2(sc['total'])}</b><span>Gesamt (von 5)</span></div>
-<div class="box"><b>{de1(sc['st']) if sc['st'] else '–'}</b><span>Stadion ★</span></div>
-<div class="box"><b>{de1(sc['avg']) if sc['avg'] else '–'}</b><span>Heimfans ★ (Ø)</span></div>
+<div class="box"><b>{num(sc['total'], 2, lang)}</b><span>{L['b1']}</span></div>
+<div class="box"><b>{num(sc['st'], 1, lang) if sc['st'] else '–'}</b><span>{L['b2']}</span></div>
+<div class="box"><b>{num(sc['avg'], 1, lang) if sc['avg'] else '–'}</b><span>{L['b3']}</span></div>
 </div>
 <p class="lead">{lead}</p>
-<p class="lead">Beim Stadion zählen für mich Sicht, Komfort, Essen &amp; Trinken und das Parken (falls ich mit dem Auto da bin). Bei den Fans bewerte ich die Stimmung bei jedem Spiel – getrennt für Heim- und Gästefans{(', die Gästefans kamen bei mir im Schnitt auf ' + stars(mean(aw))) if aw else ''}. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p>
+<p class="lead">{L['how'](star(mean(aw)) if aw else '')}</p>
 {anreise}
-<h2>Meine {'Spiele' if n > 1 else 'Spiel'} im {e(st['name'])}</h2>
+<h2>{L['games'](soft(nm), n)}</h2>
 {''.join(rows)}
-<div class="vote"><p><b>Bist du Fan von {e(c)}?</b> Stimm in der Fan-Tabelle für deinen Verein ab – anonym, eine Stimme pro Gerät.</p><a class="cta" href="/#fans">Jetzt abstimmen</a></div>
-<h2>Weitere Stadien in meinem Ranking</h2>
+<div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="/?lang={lang}#fans">{L['voteBtn']}</a></div>
+<h2>{L['others']}</h2>
 <div class="others">{others}</div>
-<p style="margin-top:24px"><a href="/">← Komplettes Ranking &amp; alle Spiele</a></p>
+<p style="margin-top:24px"><a href="/?lang={lang}#ranking">{L['back']}</a></p>
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
 </body>
@@ -168,19 +294,17 @@ def page(k):
 """
 
 
-os.makedirs(os.path.join(REPO, 'stadion'), exist_ok=True)
-urls = [BASE + '/']
-for k in S:
-    if k not in pos:
-        continue
-    dd = os.path.join(REPO, 'stadion', slug(k))
-    os.makedirs(dd, exist_ok=True)
-    open(os.path.join(dd, 'index.html'), 'w').write(page(k))
-    urls.append(f'{BASE}/stadion/{slug(k)}/')
+entries = [f'<url><loc>{BASE}/</loc><lastmod>{TODAY.isoformat()}</lastmod></url>']
+for lang in LANGS:
+    for k in order:
+        dd = os.path.join(REPO, PREFIX[lang].strip('/'), 'stadion', slug(k))
+        os.makedirs(dd, exist_ok=True)
+        open(os.path.join(dd, 'index.html'), 'w').write(page(k, lang))
+        alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(k, l)}"/>' for l in LANGS)
+        entries.append(f'<url><loc>{url(k, lang)}</loc><lastmod>{TODAY.isoformat()}</lastmod>{alts}</url>')
 open(os.path.join(REPO, 'sitemap.xml'), 'w').write(
-    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+    + '\n'.join(entries) + '\n</urlset>\n')
 open(os.path.join(REPO, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n')
-# lijst voor de hoofdsite (footer-links + link per stadion)
 json.dump({k: {'slug': slug(k), 'pos': pos[k]} for k in order}, open('/tmp/slugs.json', 'w'), ensure_ascii=False)
-print(len(urls) - 1, 'pagina\'s')
+print(len(entries) - 1, 'pagina\'s')
