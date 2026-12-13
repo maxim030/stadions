@@ -249,7 +249,7 @@ def page(k, lang):
     if note:
         lead += L['note'](e(note))
     ot = EIGEN.get(k, {}).get(lang)
-    own = f'<h2>{L["own"]}</h2><blockquote class="own"><p>{e(ot)}</p><cite>– {L["ownBy"]}</cite></blockquote>' if ot else ''
+    own = f'<h2>{L["own"]}</h2><blockquote class="own">{"".join("<p>" + e(x) + "</p>" for x in ot.split(chr(10) * 2))}<cite>– {L["ownBy"]}</cite></blockquote>' if ot else ''
     ar = ARR[lang].get(k)
     anreise = ''
     if ar:
