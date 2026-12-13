@@ -12,9 +12,9 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                        'genieß die Stimmung.',
                  'en': 'If you’re coming by car, make sure you’re near Dortmund at least three hours before kick-off. Parking here can be a real nightmare, so take your time and enjoy the '
                        'atmosphere.'}},
- 'msa': {'nl': 'Vanbuiten lijkt het een grote grijze doos, maar binnen is het een schitterende arena. Hypermodern en met een eigen tramhalte pal ernaast. Eigenlijk is ze een maatje te groot voor '
+ 'msa': {'nl': 'Vanbuiten lijkt het een grote grijze doos, maar binnen is het een schitterende arena. Hypermodern en met een eigen tramhalte vlak ernaast. Eigenlijk is ze een maatje te groot voor '
                'Fortuna, toch kom ik hier telkens graag terug. De ultras van Düsseldorf zorgen altijd voor lawaai en kleur, en het uitvak vind ik geweldig. Het ligt in een hoek en er passen zo’n '
-               '5.000 bezoekers in. Zit dat vak vol, dan zie je daar één massief blok staan. Kijk maar eens naar mijn TikToks van Hertha BSC, Preußen Münster en Magdeburg.',
+               '5.000 supporters in. Zit dat vak vol, dan zie je daar één massief blok staan. Kijk maar eens naar mijn TikToks van Hertha BSC, Preußen Münster en Magdeburg.',
          'de': 'Von außen sieht sie aus wie eine große graue Kiste, aber drinnen ist es eine richtig schöne Arena. Hochmodern und mit einer eigenen Straßenbahnhaltestelle direkt nebenan. Eigentlich '
                'ist sie eine Nummer zu groß für Fortuna, trotzdem komme ich jedes Mal gerne wieder. Die Düsseldorfer Ultras sorgen immer für Lärm und Farbe, und den Gästeblock finde ich großartig. '
                'Er liegt in einer Ecke und es passen rund 5.000 Gäste hinein. Ist der voll, steht da ein einziger massiver Block. Schau dir mal meine TikToks von Hertha BSC, Preußen Münster und '
@@ -23,8 +23,8 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'I always love coming back here. The Düsseldorf ultras always bring noise and colour, and I think the away end is great. It’s in a corner and holds around 5,000 fans. When it’s full '
                'you see one massive block of people. Just check out my TikToks of Hertha BSC, Preußen Münster and Magdeburg.',
          'tip': {'nl': 'Er zit een hotel in het stadion zelf. Ik heb er één keer geslapen en vond het fantastisch. Rustig aankomen, parkeren onder de tribunes, inchecken en meteen naar de bar 😉 '
-                       'Genieten! En dat allemaal met zicht op het veld, zelfs bij het ontbijt. Tijdens de wedstrijd heb je vanuit het hotel geen zicht, dus dan zoek je gewoon je plek op de tribune '
-                       'op.',
+                       'Zalig! En dat allemaal met zicht op het veld, zelfs bij het ontbijt. Tijdens de wedstrijd heb je vanuit het hotel geen zicht, dus dan ga je gewoon naar je plaats in de '
+                       'tribune.',
                  'de': 'Im Stadion selbst gibt es ein Hotel. Ich habe da einmal übernachtet und fand es fantastisch. Entspannt ankommen, unter den Tribünen parken, einchecken und ab an die Bar 😉 '
                        'Herrlich! Und das alles mit Blick aufs Spielfeld, sogar beim Frühstück. Während des Spiels hast du vom Hotel aus keine Sicht, also such dir dann einfach deinen Platz auf der '
                        'Tribüne.',
@@ -32,17 +32,17 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                        'Brilliant! And all of that with a view of the pitch, even at breakfast. During the match you can’t see anything from the hotel, so just go and find your seat in the stands.'}},
  'msv': {'nl': 'Duisburg voelt rauw aan, en dat bedoel ik als compliment. Je merkt aan de stad dat ze het niet makkelijk heeft, maar net die strijdlust vind je terug op de tribunes. Een sober '
                'betonnen stadion vol echte voetbalfans die hun club luid en zonder ophouden steunen. Voetbal is hier meer dan een spelletje, het is iets waar een hele stad zich aan optrekt. Een '
-               'parkeerplek in de buurt vinden lukte me trouwens altijd vlot.',
+               'parkeerplaats vinden in de buurt lukte me trouwens altijd vlot.',
          'de': 'Duisburg wirkt rau, und das meine ich als Kompliment. Man merkt der Stadt an, dass sie es nicht leicht hat, aber genau diesen Kampfgeist findest du auf den Tribünen wieder. Ein '
                'schlichtes Betonstadion voller echter Fußballfans, die ihren Verein laut und ohne Pause unterstützen. Fußball ist hier mehr als ein Spiel, es ist etwas, woran sich eine ganze Stadt '
                'aufrichtet. Einen Parkplatz in der Nähe habe ich übrigens immer problemlos gefunden.',
          'en': 'Duisburg feels raw, and I mean that as a compliment. You can tell the city is going through tough times, but you find that same fighting spirit back in the stands. A no-frills '
                'concrete stadium full of real football fans who back their club loudly and nonstop. Football here is more than a game, it’s something a whole city draws strength from. By the way, I '
                'always found a parking spot nearby without any trouble.'},
- 'tiv': {'nl': 'Voetbal zoals het hoort. Een gezellig stadion dat bij topwedstrijden vrijwel tot de nok gevuld is met trouwe Alemannia-fans, en tribunes die je meteen meeslepen. Je raakt er '
-               'makkelijk en na afloop sta je ook zo weer buiten. In de buurt heb je verschillende opties om te overnachten, en de stad zelf is zeker een bezoek waard. Aken ademt nog glorie en '
-               'geschiedenis, iets wat je in de grote Ruhrsteden vaak minder vindt. Parkeren is voor mij nog nooit een probleem geweest. Ik stond wel telkens zo’n twintig minuten te voet van het '
-               'stadion, maar dat neem je er graag bij. Elke keer vertrek ik met hetzelfde gevoel. Hier kom ik zeker nog terug!',
+ 'tiv': {'nl': 'Voetbal zoals het hoort. Een gezellig stadion dat bij topwedstrijden bijna helemaal volzit met trouwe Alemannia-fans, en tribunes die je meteen meeslepen. Je geraakt er gemakkelijk '
+               'en na afloop sta je ook zo weer buiten. In de buurt heb je verschillende opties om te overnachten, en de stad zelf is zeker een bezoek waard. Aken ademt nog glorie en geschiedenis, '
+               'iets wat je in de grote Ruhrsteden vaak minder vindt. Parkeren is voor mij nog nooit een probleem geweest. Ik stond wel telkens zo’n twintig minuten te voet van het stadion, maar dat '
+               'neem je er graag bij. Elke keer vertrek ik met hetzelfde gevoel. Hier kom ik zeker nog terug!',
          'de': 'Fußball, wie er sein soll. Ein gemütliches Stadion, das bei Topspielen fast bis auf den letzten Platz mit treuen Alemannia-Fans gefüllt ist, und Tribünen, die dich sofort mitreißen. '
                'Du kommst leicht hin und bist nach dem Spiel auch schnell wieder draußen. In der Nähe gibt es mehrere Möglichkeiten zum Übernachten, und die Stadt selbst ist auf jeden Fall einen '
                'Besuch wert. Aachen atmet noch Glanz und Geschichte, was man in den großen Ruhrgebietsstädten oft weniger findet. Parken war für mich noch nie ein Problem. Ich stand zwar jedes Mal '
@@ -51,14 +51,14 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'easy to get to and you’re out again quickly after the match. There are several places to stay nearby, and the city itself is well worth a visit. Aachen still breathes glory and '
                'history, something you often find less of in the big Ruhr cities. Parking has never been a problem for me. I did always end up about twenty minutes’ walk from the stadium, but that’s '
                'a small price to pay. Every time I leave with the same feeling. I’ll definitely be back here!',
-         'tip': {'nl': 'Op een winderige dag kan het bovenaan het stadion stevig tochten door een opening in de tribune. Een extra laag kleding is daar zeker welkom 😉',
+         'tip': {'nl': 'Op een winderige dag kan het bovenaan het stadion stevig tochten door een opening in de tribune. Een extra truitje aantrekken is daar geen slecht idee 😉',
                  'de': 'An windigen Tagen kann es oben im Stadion durch eine Öffnung in der Tribüne ordentlich ziehen. Eine extra Schicht Kleidung ist da sicher willkommen 😉',
                  'en': 'On a windy day it can get really draughty at the top of the stadium because of an opening in the stand. An extra layer is definitely welcome up there 😉'}},
- 'ksc': {'nl': 'Een gloednieuw stadion, slim ontworpen en vanbinnen strak en modern. Ik logeerde in het centrum en van daar is het een fijne wandeling naar het stadion, dat midden in het groen van '
-               'een park ligt. Ik zag er Karlsruhe tegen Fortuna Düsseldorf. Twee traditieclubs op een zaterdagavond onder de lichten, volle tribunes en een spektakel dat eindigde op 2-2. Een '
-               'herinnering die blijft!\n'
+ 'ksc': {'nl': 'Een gloednieuw stadion, slim ontworpen en vanbinnen strak en modern. Ik sliep in een hotel in het centrum en van daar is het een fijne wandeling naar het stadion, dat midden in het '
+               'groen van een park ligt. Ik zag er Karlsruhe tegen Fortuna Düsseldorf. Twee traditieclubs op een zaterdagavond onder de lichten, volle tribunes en een spektakel dat eindigde op 2-2. '
+               'Een herinnering die blijft!\n'
                '\n'
-               'Wat me wel verraste was dat de stad na de wedstrijd uitgestorven leek. We hadden nog zin in een goede pint, maar het voelde alsof heel Karlsruhe al lang in bed lag 😅',
+               'Wat me wel verraste was dat de stad na de wedstrijd uitgestorven leek. We hadden nog zin in een goede pint, maar het voelde alsof heel Karlsruhe al in zijn bed lag 😅',
          'de': 'Ein brandneues Stadion, clever gebaut und innen schlicht und modern. Ich hatte ein Hotel in der Innenstadt, und von dort ist es ein schöner Spaziergang zum Stadion, das mitten im '
                'Grünen in einem Park liegt. Ich habe dort Karlsruhe gegen Fortuna Düsseldorf gesehen. Zwei Traditionsvereine an einem Samstagabend unter Flutlicht, volle Tribünen und ein Spektakel, '
                'das 2:2 endete. Eine Erinnerung, die bleibt!\n'
@@ -79,7 +79,7 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'fans van Dresden verdienen een pluim. Ze verloren met 8-1 en stonden een half uur na het laatste fluitsignaal nog altijd hun ploeg toe te zingen. In België was het uitvak '
                'waarschijnlijk in de 70e minuut al half leeg geweest.\n'
                '\n'
-               'Sindsdien is het me niet meer gelukt om tickets voor FC Köln te bemachtigen. Dat zegt genoeg over hoe gegeerd ze zijn.',
+               'Sindsdien is het me niet meer gelukt om nog tickets voor FC Köln vast te krijgen. Dat zegt genoeg.',
          'de': 'Was für ein Stadion. An den vier Ecken stehen Türme, die das ganze Dach tragen, und abends leuchten sie wie ein Wahrzeichen über Köln. Sobald du die Treppen hochgehst und das '
                'Spielfeld siehst, fällt sofort auf, wie kompakt und geschlossen alles gebaut ist. Vier steile Tribünen umschließen das Feld komplett, der Lärm kann also nirgendwo hin. Und dann kommt '
                'dieser eine Moment kurz vor Anpfiff. Das ganze Stadion steht auf, überall gehen die Schals in die Luft und 50.000 Kehlen singen aus voller Brust „Mer stonn zo dir, FC Kölle“. '
@@ -121,14 +121,14 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'You can feel that typical Ruhr mentality here. Down to earth, warm-hearted and full of passion. Just before kick-off the lights dim, scarves go up everywhere and the whole stadium '
                'sings the club anthem and the old miners’ song. It sends shivers down your spine. Then the Nordkurve takes over, for 90 minutes straight. Nobody claps politely here, people fight and '
                'cheer with all their heart.',
-         'tip': {'nl': 'Kom je met de auto, hou dan rekening met lastige parkeeromstandigheden.',
+         'tip': {'nl': 'Kom je met de auto, reken er dan op dat parkeren daar niet simpel is.',
                  'de': 'Wenn du mit dem Auto kommst, stell dich auf eine schwierige Parkplatzsituation ein.',
                  'en': 'If you’re coming by car, be prepared for difficult parking.'}},
  'mew': {'nl': 'Ik verbleef in Wiesbaden, net aan de overkant van de Rijn en officieel zelfs in een andere deelstaat. Toch stond ik verbazend snel aan het stadion. Een korte rit met de trein en '
-               'daarna een stukje met de tram, alles netjes op elkaar afgestemd. En dat zat allemaal inbegrepen in mijn wedstrijdticket van amper twintig euro.\n'
+               'daarna een stukje met de tram, alles netjes op elkaar afgestemd. En dat zat allemaal inbegrepen in mijn ticket van amper twintig euro.\n'
                '\n'
                'De MEWA ARENA ligt wat afgelegen tussen de velden aan de rand van de stad, maar je ziet meteen hoe doordacht alles is aangelegd. Rond het stadion was alles tiptop geregeld. Het '
-               'voelde bijna als een druk terras, met bier dat rijkelijk vloeide en een heel ontspannen stemming. Binnen is het een echt, puur voetbalstadion. Overzichtelijk en zonder franjes. De '
+               'voelde bijna als een druk terras, met bier dat rijkelijk vloeide en een heel ontspannen stemming. Binnen is het een echt, puur voetbalstadion. Overzichtelijk en gewoon goed. De '
                'wedstrijd was niet om aan te zien, maar dat maakte niets uit.\n'
                '\n'
                'Na het eindsignaal wachtte er buiten nog een verrassing. Een feesttent met een dj, waar de fans gewoon bleven plakken. Geen idee of dat na elke wedstrijd zo is, maar voor mij maakte '
@@ -157,13 +157,13 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                  'de': 'Der Fahrschein ist im Ticket enthalten, aber denk daran, ihn vorher online zu aktivieren!',
                  'en': 'Your travel pass is included in your ticket, but remember to activate it online beforehand!'}},
  'tsg': {'nl': 'Het is een bijzonder gezicht als je richting Sinsheim rijdt. Je rijdt door glooiend platteland, tussen heuvels en velden, en plots staat daar die glanzende PreZero Arena voor je. Het '
-               'contrast met de rustige dorpen eromheen is enorm. Parkeren ging zonder moeite, vlak naast het stadion.\n'
+               'contrast met de rustige dorpen eromheen is enorm. Parkeren was geen probleem, vlak naast het stadion.\n'
                '\n'
                'Rond en in het stadion valt meteen op hoe comfortabel en verzorgd alles is. Tegelijk voel je aan alles dat Hoffenheim geen traditieclub is. Het was gewoon een Bundesliga-affiche, '
                'maar het stadion was bijlange na niet uitverkocht en heel wat vakken bleven behoorlijk leeg.\n'
                '\n'
                'Dat hoorde je ook. Bij de thuisfans bleef het eerder rustig en gemoedelijk, al is dat ergens te begrijpen. Hoffenheim is uiteindelijk gewoon een klein dorp. Gelukkig zorgden de '
-               'meegereisde fans van Union Berlin voor de nodige animo. Zij trakteerden het stadion op een echte show, met luide steun en een vol, bruisend uitvak.',
+               'meegereisde fans van Union Berlin voor wat leven. Zij trakteerden het stadion op een echte show, met luide steun en een vol, bruisend uitvak.',
          'de': 'Es ist ein besonderer Anblick, wenn man Richtung Sinsheim fährt. Du fährst durch hügeliges Land, zwischen Feldern und Wiesen, und plötzlich steht da diese glänzende PreZero Arena vor '
                'dir. Der Kontrast zu den ruhigen Dörfern drumherum ist riesig. Parken ging problemlos, direkt neben dem Stadion.\n'
                '\n'
@@ -180,12 +180,12 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                '\n'
                'You could hear that too. The home fans stayed rather calm and laid-back, which is understandable in a way. Hoffenheim is really just a small village. Luckily the travelling Union '
                'Berlin fans livened things up. They treated the stadium to a proper show, with loud support and a packed, buzzing away end.'},
- 'bpk': {'nl': 'Pal naast het stadion ligt een hotel dat helemaal in het teken van Borussia Mönchengladbach staat. Themakamers in de clubkleuren, een ontbijt in dezelfde stijl en zelfs echte '
+ 'bpk': {'nl': 'Juist naast het stadion ligt een hotel dat helemaal in het teken van Borussia Mönchengladbach staat. Themakamers in de clubkleuren, een ontbijt in dezelfde stijl en zelfs echte '
                'trofeeën om je heen. Echt leuk gedaan! Je moet er wel minstens twee nachten boeken, maar dat is meteen de ideale gelegenheid om er nog een andere wedstrijd bij te pakken 😉 Verblijf '
-               'je daar, dan is parkeren een makkie. Kom je gewoon voor de wedstrijd, dan wordt het lastiger. Soms stond ik zonder problemen op mijn plek, maar ik heb ook al eens 1 uur en 45 minuten '
-               'staan aanschuiven.\n'
+               'je daar, dan is parkeren heel gemakkelijk. Kom je gewoon voor de wedstrijd, dan wordt het lastiger. Soms stond ik zonder problemen op mijn plek, maar ik heb ook al eens 1 uur en 45 '
+               'minuten staan aanschuiven.\n'
                '\n'
-               'Gelukkig ligt vlak voor het stadion een grote biergarten. Ook bij frisser weer is het daar aangenaam toeven tussen de supporters in groen, wit en zwart, met een goed glas bier in de '
+               'Gelukkig ligt vlak voor het stadion een grote biergarten. Ook bij frisser weer is het daar goed vertoeven tussen de supporters in groen, wit en zwart, met een goed glas bier in de '
                'hand. Binnen merk je pas hoe groot het Borussia-Park eigenlijk is. Een echt Duits voetbalstadion met een massale Nordkurve en een publiek dat er vanaf de eerste minuut volledig voor '
                'gaat. Hotel naast de deur, biergarten vooraf en een kolkende tribune. Wat wil je nog meer?',
          'de': 'Direkt neben dem Stadion liegt ein Hotel, das komplett im Zeichen von Borussia Mönchengladbach steht. Themenzimmer in den Vereinsfarben, ein Frühstück im selben Stil und sogar echte '
@@ -203,7 +203,7 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'Luckily there’s a big beer garden right in front of the stadium. Even when it’s chilly it’s a nice place to hang out among the fans in green, white and black, with a good beer in '
                'your hand. Once inside you realise how big Borussia-Park really is. A proper German football stadium with a massive Nordkurve and a crowd that goes all in from the first minute. '
                'Hotel next door, beer garden before kick-off and a roaring stand. What more could you want?',
-         'tip': {'nl': 'Logeer je in het hotel op een koude dag, reken er dan niet op dat je voor of na de wedstrijd kan opwarmen met een drankje in de hotellounge. Die wordt rond de wedstrijd '
+         'tip': {'nl': 'Slaap je in het hotel op een koude dag, reken er dan niet op dat je voor of na de wedstrijd kan opwarmen met een drankje in de hotellounge. Die wordt rond de wedstrijd '
                        'volledig afgehuurd voor VIP-gasten.',
                  'de': 'Übernachtest du an einem kalten Tag im Hotel, rechne nicht damit, dass du dich vor oder nach dem Spiel mit einem Getränk in der Hotellounge aufwärmen kannst. Die ist rund ums '
                        'Spiel komplett für VIP-Gäste reserviert.',
@@ -269,17 +269,17 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                  'de': 'Nimm etwas Bargeld mit. Draußen vor dem Stadion konnte ich Getränke und Bratwurst nur bar bezahlen. Drinnen geht es auch mit Karte. Einen Fanshop gibt es im Stadion selbst '
                        'nicht.',
                  'en': 'Bring some cash. Outside the stadium I could only pay for my drinks and bratwurst in cash. Inside you can pay by card. There’s no club shop in the stadium itself.'}},
- 'boc': {'nl': 'Het stadion zelf heeft wel iets. Het is knus, je zit kort op het veld en aan de catering was iedereen supervriendelijk. Toen ik er was, werd de hoofdtribune verbouwd. Enkel bovenaan '
-               'zat er wat volk, de rest bleef leeg. Eerlijk gezegd had ik meer verwacht van de thuisfans. Van een club die overal door duizenden supporters gevolgd wordt, dacht ik oprecht dat er '
-               'meer vuur in zou zitten. Maar goed, het was maar één wedstrijd, dus ik geef ze graag nog een kans.',
+ 'boc': {'nl': 'Het stadion zelf heeft wel iets. Het is eerder klein en je zit kort op het veld en aan de catering was iedereen supervriendelijk. Toen ik er was, werd de hoofdtribune verbouwd. Enkel '
+               'bovenaan zat er wat volk, de rest bleef leeg. Eerlijk gezegd had ik meer verwacht van de thuisfans. Van een club die overal door duizenden supporters gevolgd wordt, dacht ik oprecht '
+               'dat er meer vuur in zou zitten. Maar goed, het was maar één wedstrijd, dus ik geef ze graag nog een kans.',
          'de': 'Das Stadion selbst hat schon was. Es ist kuschelig, du sitzt nah am Rasen und am Catering waren alle super freundlich. Als ich da war, wurde die Haupttribüne umgebaut. Nur oben saßen '
                'ein paar Leute, der Rest blieb leer. Ehrlich gesagt hatte ich von den Heimfans mehr erwartet. Bei einem Verein, der überall von Tausenden begleitet wird, dachte ich wirklich, da wäre '
                'mehr Feuer drin. Aber gut, es war nur ein Spiel, also gebe ich ihnen gerne noch eine Chance.',
          'en': 'The stadium itself definitely has something. It’s cosy, you’re right on top of the pitch and everyone at the catering was super friendly. When I was there, the main stand was being '
                'rebuilt. Only the top part had some people in it, the rest stayed empty. Honestly, I expected more from the home fans. For a club that’s followed by thousands everywhere, I really '
                'thought there’d be more fire in the stands. But hey, it was just one match, so I’m happy to give them another chance.',
-         'tip': {'nl': 'Ik verbleef in een hotel op een steenworp van het stadion, met een eigen parking. Een aanrader! Na de wedstrijd kan je er nog iets drinken om de kou eruit te krijgen, voor je '
-                       'doorgaat naar het Bermuda3eck, de bekende uitgaansbuurt van Bochum.',
+         'tip': {'nl': 'Ik verbleef in een hotel op een paar stappen van het stadion, met een eigen parking. Een aanrader! Na de wedstrijd kan je er nog iets drinken om de kou eruit te krijgen, voor '
+                       'je doorgaat naar het Bermuda3eck, de bekende uitgaansbuurt van Bochum.',
                  'de': 'Ich habe in einem Hotel direkt am Stadion übernachtet, mit eigenem Parkplatz. Sehr zu empfehlen! Nach dem Spiel kannst du dort noch etwas trinken und dich aufwärmen, bevor du '
                        'weiter ins Bermuda3eck ziehst, das bekannte Kneipenviertel von Bochum.',
                  'en': 'I stayed at a hotel a stone’s throw from the stadium, with its own car park. Highly recommended! After the match you can have a drink there to shake off the cold before '
