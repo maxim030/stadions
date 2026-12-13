@@ -96,7 +96,7 @@ T = {
     title=lambda nm, c: f'{nm} ({c}) – Anreise, Stimmung & Bewertung',
     desc=lambda nm, city, p, sc, n: f'Meine persönliche Bewertung von {nm} in {city}: Platz {p} von {N} in meinem Stadion-Ranking ({sc}/5) nach {n} {"Spiel" if n == 1 else "Spielen"}. Stimmung, Anreise mit Bus & Bahn, Parken und Essen.',
     meta=lambda p, dt: f'Platz {p} von {N} in meinem Stadion-Ranking',
-    b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)',
+    b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)', b4='Gästefans ★ (Ø)', howH='Wie bewerte ich?',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{A[0]} {nm} in {city} ({cp}): Hier spielt {c}. '
         + (f'Ich war bisher <b>einmal</b> dort. ' if n == 1 else f'Ich war bisher <b>{n}-mal</b> dort. ')
@@ -104,7 +104,6 @@ T = {
     note=lambda t: f' Hinweis: {t}.',
     how=lambda aw: ('Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). '
         'Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans'
-        + (f'. Die Gästefans kamen bei mir hier im Schnitt auf {aw}' if aw else '')
         + '. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.'),
     arrH=lambda nm: f'Anreise {A[2]} {nm}', lab=['Lage', 'Mit Bus & Bahn', 'Gilt das Ticket als Fahrkarte?', 'Mit dem Auto'],
     warn=lambda dt: f'<b>Vor dem Besuch bitte immer selbst prüfen.</b> Linien, Shuttles und Ticketregeln ändern sich regelmäßig (Stand: {dt}, ohne Gewähr). Maßgeblich sind die aktuellen Infos des Vereins und der Aufdruck auf deinem Ticket.',
@@ -120,7 +119,7 @@ T = {
     title=lambda nm, c: f'{nm} ({c}) – bereikbaarheid, sfeer en beoordeling',
     desc=lambda nm, city, p, sc, n: f'Mijn persoonlijke beoordeling van {nm} in {city}: plaats {p} van {N} in mijn stadionranking ({sc}/5) na {n} {"wedstrijd" if n == 1 else "wedstrijden"}. Sfeer, bereikbaarheid met het openbaar vervoer, parkeren en eten.',
     meta=lambda p, dt: f'Plaats {p} van {N} in mijn stadionranking',
-    b1='Totaal (op 5)', b2='Stadion ★', b3='Thuisfans ★ (gem.)',
+    b1='Totaal (op 5)', b2='Stadion ★', b3='Thuisfans ★ (gem.)', b4='Uitfans ★ (gem.)', howH='Hoe beoordeel ik?',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{nm} is het stadion van {c} in {city} ({cp}). '
         + (f'Ik was er tot nu toe <b>één keer</b>. ' if n == 1 else f'Ik was er tot nu toe <b>{n} keer</b>. ')
@@ -128,7 +127,6 @@ T = {
     note=lambda t: f' Let op: {t[0].lower() + t[1:]}.',
     how=lambda aw: ('Bij het stadion let ik op het zicht, het comfort, eten en drinken en het parkeren (als ik met de auto kom). '
         'Bij de fans beoordeel ik de sfeer bij elke wedstrijd, apart voor thuis- en uitfans'
-        + (f'. De uitfans kregen hier van mij gemiddeld {aw}' if aw else '')
         + '. Alles is mijn persoonlijke ervaring en een momentopname.'),
     arrH=lambda nm: f'Zo kom je naar {nm}', lab=['Ligging', 'Met bus en trein', 'Geldt je ticket als vervoersbewijs?', 'Met de auto'],
     warn=lambda dt: f'<b>Kijk dit voor je bezoek altijd zelf na.</b> Lijnen, shuttles en ticketregels veranderen regelmatig (stand: {dt}, zonder garantie). Wat de club meldt en wat op je ticket staat, is altijd doorslaggevend.',
@@ -144,7 +142,7 @@ T = {
     title=lambda nm, c: f'{nm} ({c}) – getting there, atmosphere & rating',
     desc=lambda nm, city, p, sc, n: f'My personal review of {nm} in {city}: #{p} of {N} in my stadium ranking ({sc}/5) after {n} {"match" if n == 1 else "matches"}. Atmosphere, public transport, parking and food.',
     meta=lambda p, dt: f'#{p} of {N} in my stadium ranking',
-    b1='Overall (out of 5)', b2='Stadium ★', b3='Home fans ★ (avg)',
+    b1='Overall (out of 5)', b2='Stadium ★', b3='Home fans ★ (avg)', b4='Away fans ★ (avg)', howH='How do I rate?',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{nm} is the home of {c} in {city} ({cp}). '
         + (f'I’ve been there <b>once</b> so far. ' if n == 1 else f'I’ve been there <b>{n} times</b> so far. ')
@@ -152,7 +150,6 @@ T = {
     note=lambda t: f' Note: {t[0].lower() + t[1:]}.',
     how=lambda aw: ('For the stadium I look at the view, comfort, food and drinks, and parking (when I go by car). '
         'For the fans I rate the atmosphere at every match, separately for home and away supporters'
-        + (f'. The away fans averaged {aw} in my ratings here' if aw else '')
         + '. It’s all my personal experience and a snapshot in time.'),
     arrH=lambda nm: f'Getting to {nm}', lab=['Location', 'By public transport', 'Does your ticket include transport?', 'By car'],
     warn=lambda dt: f'<b>Always double-check before you go.</b> Lines, shuttles and ticket rules change regularly (as of {dt}, no guarantee). The club’s latest information and what’s printed on your ticket always take precedence.',
@@ -178,7 +175,7 @@ a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
 h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:40px 0 14px}
 .meta{color:#9AA4B2;margin:0 0 22px;font-size:15px}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
 .box{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:14px}
 .box b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:28px;color:#F5C542;line-height:1.2}
 .box span{font-size:13px;color:#9AA4B2}
@@ -194,11 +191,12 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
 .own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
+.how{margin:-10px 0 22px;color:#9AA4B2;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::before{content:'▸ '}.how[open] summary::before{content:'▾ '}.how p{margin:8px 0 0;line-height:1.6}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
 .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9AA4B2;font-size:14px}
-@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.score .box:first-child{grid-column:1/-1}.brand{font-size:12px}}"""
+@media (max-width:560px){.score{grid-template-columns:1fr 1fr}}@media (max-width:420px){.brand{font-size:12px}}"""
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">'
 
@@ -215,7 +213,7 @@ const order=Object.keys(sc).filter(k=>sc[k].total).sort((x,y)=>sc[y].total-sc[x]
 set('vTot',f(me.total,2));set('vSt',me.st?f(me.st,1):'\\u2013');set('vAvg',me.avg?f(me.avg,1):'\\u2013');
 document.querySelectorAll('.vPos').forEach(e=>e.textContent=order.indexOf(D.k)+1);
 document.querySelectorAll('[data-h]').forEach(e=>e.textContent=star(RM[e.dataset.h]));document.querySelectorAll('[data-a]').forEach(e=>e.textContent=star(RA[e.dataset.a]));
-const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',star(mean(aw)));
+const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',f(mean(aw),1));
 const o=document.getElementById('others');if(o){o.textContent='';order.filter(k=>k!==D.k).forEach(k=>{const x=document.createElement('a');x.href=D.paths[k];x.textContent=(order.indexOf(k)+1)+'. '+D.names[k];o.appendChild(x)})}
 }).catch(()=>{})})();"""
 
@@ -312,10 +310,11 @@ def page(k, lang):
 <div class="box"><b id="vTot">{num(sc['total'], 2, lang)}</b><span>{L['b1']}</span></div>
 <div class="box"><b id="vSt">{num(sc['st'], 1, lang) if sc['st'] else '–'}</b><span>{L['b2']}</span></div>
 <div class="box"><b id="vAvg">{num(sc['avg'], 1, lang) if sc['avg'] else '–'}</b><span>{L['b3']}</span></div>
+<div class="box"><b id="vAw">{num(mean(aw), 1, lang) if aw else '–'}</b><span>{L['b4']}</span></div>
 </div>
+<details class="how"><summary>{L['howH']}</summary><p>{L['how']('')}</p></details>
 <p class="lead">{lead}</p>
 {own}
-<p class="lead">{L['how'](('<span id="vAw">' + star(mean(aw)) + '</span>') if aw else '')}</p>
 {anreise}
 <h2>{L['games'](soft(nm), n)}</h2>
 {''.join(rows)}

@@ -25,7 +25,7 @@ a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
 h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:40px 0 14px}
 .meta{color:#9AA4B2;margin:0 0 22px;font-size:15px}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
 .box{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:14px}
 .box b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:28px;color:#F5C542;line-height:1.2}
 .box span{font-size:13px;color:#9AA4B2}
@@ -41,11 +41,12 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
 .own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
+.how{margin:-10px 0 22px;color:#9AA4B2;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::before{content:'▸ '}.how[open] summary::before{content:'▾ '}.how p{margin:8px 0 0;line-height:1.6}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
 .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9AA4B2;font-size:14px}
-@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.score .box:first-child{grid-column:1/-1}.brand{font-size:12px}}</style>
+@media (max-width:560px){.score{grid-template-columns:1fr 1fr}}@media (max-width:420px){.brand{font-size:12px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "StadiumOrArena", "name": "MSV-Arena", "address": {"@type": "PostalAddress", "addressLocality": "Duisburg", "addressCountry": "DE"}, "url": "https://duitsevoetbalbeleving.be/stadion/msv-arena-msv-duisburg/"}</script>
 </head>
 <body>
@@ -58,10 +59,11 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9
 <div class="box"><b id="vTot">4,10</b><span>Gesamt (von 5)</span></div>
 <div class="box"><b id="vSt">4,0</b><span>Stadion ★</span></div>
 <div class="box"><b id="vAvg">4,2</b><span>Heimfans ★ (Ø)</span></div>
+<div class="box"><b id="vAw">3,9</b><span>Gästefans ★ (Ø)</span></div>
 </div>
+<details class="how"><summary>Wie bewerte ich?</summary><p>Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p></details>
 <p class="lead">Die MSV-Arena in Duisburg (31.500 Plätze): Hier spielt MSV Duisburg. Ich war bisher <b>4-mal</b> dort. In meinem persönlichen Ranking aller 13 deutschen Stadien, die ich besucht habe, steht es auf <b>Platz <span class="vPos">11</span></b>.</p>
 <h2>Mein Eindruck</h2><blockquote class="own"><p>Duisburg wirkt rau, und das meine ich als Kompliment. Man merkt der Stadt an, dass sie es nicht leicht hat, aber genau diesen Kampfgeist findest du auf den Tribünen wieder. Ein schlichtes Betonstadion voller echter Fußballfans, die ihren Verein laut und ohne Pause unterstützen. Fußball ist hier mehr als ein Spiel, es ist etwas, woran sich eine ganze Stadt aufrichtet. Einen Parkplatz in der Nähe habe ich übrigens immer problemlos gefunden.</p><cite>– Maxim, @duitsevoetbalbeleving</cite></blockquote>
-<p class="lead">Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans. Die Gästefans kamen bei mir hier im Schnitt auf <span id="vAw">3,9★</span>. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p>
 <h2>Anreise zur MSV-Arena</h2><div class="arr"><div><span class="i" aria-hidden="true">📍</span><span><b>Lage</b><p>Im Sportpark Wedau im Süden Duisburgs, gut 3 km vom Zentrum und Hauptbahnhof.</p></span></div><div><span class="i" aria-hidden="true">🚆</span><span><b>Mit Bus & Bahn</b><p>Bus 923 oder 934 ab Hauptbahnhof bis „Schauinsland-Reisen-Arena“, oder Straßenbahn bis „Grunewald“ und ca. 10 Minuten zu Fuß. Zu manchen Spielen Shuttle ab Hbf-Ostausgang.</p></span></div><div><span class="i" aria-hidden="true">🎟️</span><span><b>Gilt das Ticket als Fahrkarte?</b><p>Bitte auf dem Ticket prüfen, ob es als Fahrschein gilt.</p></span></div><div><span class="i" aria-hidden="true">🚗</span><span><b>Mit dem Auto</b><p>±370 km hin und zurück ab Antwerpen.</p></span></div></div><div class="warn">⚠️ <b>Vor dem Besuch bitte immer selbst prüfen.</b> Linien, Shuttles und Ticketregeln ändern sich regelmäßig (Stand: Dezember 2026, ohne Gewähr). Maßgeblich sind die aktuellen Infos des Vereins und der Aufdruck auf deinem Ticket. <a href="https://www.dfb.de/maenner/ligen/3-liga/reisefuehrer/msv-duisburg" rel="noopener">Offizielle Anreise-Infos →</a></div>
 <h2>Meine Spiele in der MSV-Arena</h2>
 <div class="m"><div class="d">So. 22. März 2026 · 16:30 Uhr · 24.394 Zuschauer</div><div class="t">MSV Duisburg 2 - 1 TSV 1860 München</div><div class="s">Heimfans <span data-h="22/03/2026|msv">4,8★</span> · Gästefans <span data-a="22/03/2026|msv">5,0★</span> · Tore: Bitter 60&#x27; · Töpken 90&#x27; · Jacobsen 69&#x27; (pen.)</div><div class="v"><a href="https://vm.tiktok.com/ZGd449cAC/" rel="noopener">▶ TikTok-Video 1</a><a href="https://vm.tiktok.com/ZGd44gwSL/" rel="noopener">▶ TikTok-Video 2</a></div></div><div class="m"><div class="d">Sa. 11. November 2023 · 14:00 Uhr · 8.800 Zuschauer</div><div class="t">MSV Duisburg 1 - 2 FC Ingolstadt</div><div class="s">Heimfans <span data-h="11/11/2023|msv">3,5★</span> · Gästefans <span data-a="11/11/2023|msv">2,0★</span> · Tore: Esswein 80&#x27; (pen.) · Kopacz 56&#x27; · Fröde 70&#x27;</div></div><div class="m"><div class="d">Sa. 28. Januar 2023 · 14:00 Uhr · 11.400 Zuschauer</div><div class="t">MSV Duisburg 1 - 2 VfL Osnabrück</div><div class="s">Heimfans <span data-h="28/01/2023|msv">4,0★</span> · Gästefans <span data-a="28/01/2023|msv">4,0★</span> · Tore: Stoppelkamp 50&#x27; · Kleinhansl 18&#x27; · Tesche 36&#x27;</div></div><div class="m"><div class="d">So. 11. September 2022 · 13:00 Uhr · 13.500 Zuschauer</div><div class="t">MSV Duisburg 0 - 1 Dynamo Dresden</div><div class="s">Heimfans <span data-h="11/09/2022|msv">4,5★</span> · Gästefans <span data-a="11/09/2022|msv">4,6★</span> · Tore: Kutschke 72&#x27; (pen.)</div><div class="v"><a href="https://vm.tiktok.com/ZGd4bGpBe/" rel="noopener">▶ TikTok-Video</a></div></div>
@@ -82,7 +84,7 @@ const order=Object.keys(sc).filter(k=>sc[k].total).sort((x,y)=>sc[y].total-sc[x]
 set('vTot',f(me.total,2));set('vSt',me.st?f(me.st,1):'\u2013');set('vAvg',me.avg?f(me.avg,1):'\u2013');
 document.querySelectorAll('.vPos').forEach(e=>e.textContent=order.indexOf(D.k)+1);
 document.querySelectorAll('[data-h]').forEach(e=>e.textContent=star(RM[e.dataset.h]));document.querySelectorAll('[data-a]').forEach(e=>e.textContent=star(RA[e.dataset.a]));
-const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',star(mean(aw)));
+const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',f(mean(aw),1));
 const o=document.getElementById('others');if(o){o.textContent='';order.filter(k=>k!==D.k).forEach(k=>{const x=document.createElement('a');x.href=D.paths[k];x.textContent=(order.indexOf(k)+1)+'. '+D.names[k];o.appendChild(x)})}
 }).catch(()=>{})})();</script>
 </body>

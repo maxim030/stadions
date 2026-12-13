@@ -25,7 +25,7 @@ a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
 h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:40px 0 14px}
 .meta{color:#9AA4B2;margin:0 0 22px;font-size:15px}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
 .box{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:14px}
 .box b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:28px;color:#F5C542;line-height:1.2}
 .box span{font-size:13px;color:#9AA4B2}
@@ -41,11 +41,12 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
 .own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
+.how{margin:-10px 0 22px;color:#9AA4B2;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::before{content:'▸ '}.how[open] summary::before{content:'▾ '}.how p{margin:8px 0 0;line-height:1.6}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
 .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9AA4B2;font-size:14px}
-@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.score .box:first-child{grid-column:1/-1}.brand{font-size:12px}}</style>
+@media (max-width:560px){.score{grid-template-columns:1fr 1fr}}@media (max-width:420px){.brand{font-size:12px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "StadiumOrArena", "name": "Borussia-Park", "address": {"@type": "PostalAddress", "addressLocality": "Mönchengladbach", "addressCountry": "DE"}, "url": "https://duitsevoetbalbeleving.be/stadion/borussia-park-borussia-moenchengladbach/"}</script>
 </head>
 <body>
@@ -58,10 +59,11 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9
 <div class="box"><b id="vTot">4,15</b><span>Gesamt (von 5)</span></div>
 <div class="box"><b id="vSt">4,2</b><span>Stadion ★</span></div>
 <div class="box"><b id="vAvg">4,1</b><span>Heimfans ★ (Ø)</span></div>
+<div class="box"><b id="vAw">1,8</b><span>Gästefans ★ (Ø)</span></div>
 </div>
+<details class="how"><summary>Wie bewerte ich?</summary><p>Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p></details>
 <p class="lead">Der Borussia-Park in Mönchengladbach (54.000 Plätze): Hier spielt Borussia Mönchengladbach. Ich war bisher <b>3-mal</b> dort. In meinem persönlichen Ranking aller 13 deutschen Stadien, die ich besucht habe, steht es auf <b>Platz <span class="vPos">9</span></b>.</p>
 
-<p class="lead">Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans. Die Gästefans kamen bei mir hier im Schnitt auf <span id="vAw">1,8★</span>. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p>
 <h2>Anreise zum Borussia-Park</h2><div class="arr"><div><span class="i" aria-hidden="true">📍</span><span><b>Lage</b><p>Am südwestlichen Stadtrand, gut 4 km vom Zentrum entfernt.</p></span></div><div><span class="i" aria-hidden="true">🚆</span><span><b>Mit Bus & Bahn</b><p>Shuttle-Bus ab Mönchengladbach Hbf (Europaplatz) oder ab Rheydt Hbf, vor dem Spiel etwa alle 5 Minuten. Fahrzeit rund 20 Minuten.</p></span></div><div><span class="i" aria-hidden="true">🎟️</span><span><b>Gilt das Ticket als Fahrkarte?</b><p>Ja – die Eintrittskarte gilt in Bus und Bahn im VRR und AVV, bis 3 Uhr des Folgetags.</p></span></div><div><span class="i" aria-hidden="true">🚗</span><span><b>Mit dem Auto</b><p>±350 km hin und zurück ab Antwerpen. Großes Parkplatzgelände direkt am Stadion (Abfahrt Nordpark von der A61).</p></span></div></div><div class="warn">⚠️ <b>Vor dem Besuch bitte immer selbst prüfen.</b> Linien, Shuttles und Ticketregeln ändern sich regelmäßig (Stand: Dezember 2026, ohne Gewähr). Maßgeblich sind die aktuellen Infos des Vereins und der Aufdruck auf deinem Ticket. <a href="https://borussia.de/en/general/directions" rel="noopener">Offizielle Anreise-Infos →</a></div>
 <h2>Meine Spiele im Borussia-Park</h2>
 <div class="m"><div class="d">Fr. 28. November 2025 · 20:30 Uhr · 51.000 Zuschauer</div><div class="t">Borussia Mönchengladbach 0 - 0 RB Leipzig</div><div class="s">Heimfans <span data-h="28/11/2025|bpk">4,0★</span> · Gästefans <span data-a="28/11/2025|bpk">1,0★</span></div><div class="v"><a href="https://vm.tiktok.com/ZGd44TmMe/" rel="noopener">▶ TikTok-Video</a></div></div><div class="m"><div class="d">Sa. 14. September 2024 · 15:30 Uhr · 53.000 Zuschauer</div><div class="t">Borussia Mönchengladbach 1 - 3 VfB Stuttgart</div><div class="s">Heimfans <span data-h="14/09/2024|bpk">4,2★</span> · Gästefans <span data-a="14/09/2024|bpk">4,2★</span> · Tore: Pléa 27&#x27; · Undav 21&#x27; · Demirović 57&#x27;, 61&#x27;</div><div class="v"><a href="https://vm.tiktok.com/ZGd44tdp1/" rel="noopener">▶ TikTok-Video 1</a><a href="https://vm.tiktok.com/ZGd44bsLt/" rel="noopener">▶ TikTok-Video 2</a></div></div><div class="m"><div class="d">Sa. 3. Februar 2018 · 18:30 Uhr · 49.000 Zuschauer</div><div class="t">Borussia Mönchengladbach 0 - 1 RB Leipzig</div><div class="s">Heimfans <span data-h="03/02/2018|bpk">4,0★</span> · Gästefans <span data-a="03/02/2018|bpk">0,3★</span> · Tore: Lookman 89&#x27;</div></div>
@@ -82,7 +84,7 @@ const order=Object.keys(sc).filter(k=>sc[k].total).sort((x,y)=>sc[y].total-sc[x]
 set('vTot',f(me.total,2));set('vSt',me.st?f(me.st,1):'\u2013');set('vAvg',me.avg?f(me.avg,1):'\u2013');
 document.querySelectorAll('.vPos').forEach(e=>e.textContent=order.indexOf(D.k)+1);
 document.querySelectorAll('[data-h]').forEach(e=>e.textContent=star(RM[e.dataset.h]));document.querySelectorAll('[data-a]').forEach(e=>e.textContent=star(RA[e.dataset.a]));
-const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',star(mean(aw)));
+const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',f(mean(aw),1));
 const o=document.getElementById('others');if(o){o.textContent='';order.filter(k=>k!==D.k).forEach(k=>{const x=document.createElement('a');x.href=D.paths[k];x.textContent=(order.indexOf(k)+1)+'. '+D.names[k];o.appendChild(x)})}
 }).catch(()=>{})})();</script>
 </body>

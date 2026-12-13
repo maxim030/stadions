@@ -25,7 +25,7 @@ a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
 h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:40px 0 14px}
 .meta{color:#9AA4B2;margin:0 0 22px;font-size:15px}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:24px}
 .box{background:#161B22;border:1px solid #262D38;border-radius:16px;padding:14px}
 .box b{display:block;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:28px;color:#F5C542;line-height:1.2}
 .box span{font-size:13px;color:#9AA4B2}
@@ -41,11 +41,12 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
 .own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
+.how{margin:-10px 0 22px;color:#9AA4B2;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::before{content:'▸ '}.how[open] summary::before{content:'▾ '}.how p{margin:8px 0 0;line-height:1.6}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
 .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9AA4B2;font-size:14px}
-@media (max-width:420px){.score{grid-template-columns:1fr 1fr}.score .box:first-child{grid-column:1/-1}.brand{font-size:12px}}</style>
+@media (max-width:560px){.score{grid-template-columns:1fr 1fr}}@media (max-width:420px){.brand{font-size:12px}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "StadiumOrArena", "name": "Tivoli", "address": {"@type": "PostalAddress", "addressLocality": "Aachen", "addressCountry": "DE"}, "url": "https://duitsevoetbalbeleving.be/stadion/tivoli-alemannia-aachen/"}</script>
 </head>
 <body>
@@ -58,10 +59,11 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9
 <div class="box"><b id="vTot">4,56</b><span>Gesamt (von 5)</span></div>
 <div class="box"><b id="vSt">4,6</b><span>Stadion ★</span></div>
 <div class="box"><b id="vAvg">4,6</b><span>Heimfans ★ (Ø)</span></div>
+<div class="box"><b id="vAw">4,8</b><span>Gästefans ★ (Ø)</span></div>
 </div>
+<details class="how"><summary>Wie bewerte ich?</summary><p>Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p></details>
 <p class="lead">Der Tivoli in Aachen (32.960 Plätze): Hier spielt Alemannia Aachen. Ich war bisher <b>3-mal</b> dort. In meinem persönlichen Ranking aller 13 deutschen Stadien, die ich besucht habe, steht es auf <b>Platz <span class="vPos">1</span></b>.</p>
 <h2>Mein Eindruck</h2><blockquote class="own"><p>Fußball, wie er sein soll. Ein gemütliches Stadion, das bei Topspielen fast bis auf den letzten Platz mit treuen Alemannia-Fans gefüllt ist, und Tribünen, die dich sofort mitreißen. Du kommst leicht hin und bist nach dem Spiel auch schnell wieder draußen. In der Nähe gibt es mehrere Möglichkeiten zum Übernachten, und die Stadt selbst ist auf jeden Fall einen Besuch wert. Aachen atmet noch Glanz und Geschichte, was man in den großen Ruhrgebietsstädten oft weniger findet. Parken war für mich noch nie ein Problem. Ich stand zwar jedes Mal etwa zwanzig Minuten zu Fuß vom Stadion entfernt, aber das nimmt man gerne in Kauf. Ich fahre jedes Mal mit demselben Gefühl nach Hause. Hier komme ich bestimmt wieder!</p><p>An windigen Tagen kann es oben im Stadion durch eine Öffnung in der Tribüne ordentlich ziehen. Eine extra Schicht Kleidung ist da sicher willkommen 😉</p><cite>– Maxim, @duitsevoetbalbeleving</cite></blockquote>
-<p class="lead">Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). Bei den Fans bewerte ich die Stimmung bei jedem Spiel, getrennt für Heim- und Gästefans. Die Gästefans kamen bei mir hier im Schnitt auf <span id="vAw">4,8★</span>. Alles ist meine persönliche Erfahrung und eine Momentaufnahme.</p>
 <h2>Anreise zum Tivoli</h2><div class="arr"><div><span class="i" aria-hidden="true">📍</span><span><b>Lage</b><p>Im Norden Aachens am Sportpark Soers, gut 15–20 Minuten mit dem Bus vom Hauptbahnhof.</p></span></div><div><span class="i" aria-hidden="true">🚆</span><span><b>Mit Bus & Bahn</b><p>Bus 51 oder C-Shuttle ab Hauptbahnhof bzw. Bushof bis „Alter Tivoli“, dann ca. 5 Minuten zu Fuß. An Spieltagen fahren zusätzliche Busse.</p></span></div><div><span class="i" aria-hidden="true">🎟️</span><span><b>Gilt das Ticket als Fahrkarte?</b><p>Zuletzt galt die Eintrittskarte in der StädteRegion Aachen als Fahrschein (Saison 2024/25) – bitte die aktuelle Regel auf dem Ticket prüfen.</p></span></div><div><span class="i" aria-hidden="true">🚗</span><span><b>Mit dem Auto</b><p>±290 km hin und zurück ab Antwerpen. Das Parkhaus Tivoli ist an Heimspieltagen nicht als Park &amp; Ride nutzbar.</p></span></div></div><div class="warn">⚠️ <b>Vor dem Besuch bitte immer selbst prüfen.</b> Linien, Shuttles und Ticketregeln ändern sich regelmäßig (Stand: Dezember 2026, ohne Gewähr). Maßgeblich sind die aktuellen Infos des Vereins und der Aufdruck auf deinem Ticket. <a href="https://www.aseag.de/fahrplan/sonderfahrten/zu-den-heimspielen-der-alemannia" rel="noopener">Offizielle Anreise-Infos →</a></div>
 <h2>Meine Spiele im Tivoli</h2>
 <div class="m"><div class="d">Sa. 19. September 2026 · 14:00 Uhr · 30.083 Zuschauer</div><div class="t">Alemannia Aachen 1 - 0 Fortuna Düsseldorf</div><div class="s">Heimfans <span data-h="19/09/2026|tiv">5,0★</span> · Gästefans <span data-a="19/09/2026|tiv">5,0★</span> · Tore: Scepanik 10&#x27;</div><div class="v"><a href="https://vm.tiktok.com/ZGd44bd82/" rel="noopener">▶ TikTok-Video 1</a><a href="https://vm.tiktok.com/ZGd44gDSE/" rel="noopener">▶ TikTok-Video 2</a><a href="https://vm.tiktok.com/ZGd44TJdR/" rel="noopener">▶ TikTok-Video 3</a><a href="https://vm.tiktok.com/ZGd44qTqc/" rel="noopener">▶ TikTok-Video 4</a></div></div><div class="m"><div class="d">Sa. 10. Mai 2025 · 14:00 Uhr · 28.000 Zuschauer</div><div class="t">Alemannia Aachen 4 - 2 1. FC Saarbrücken</div><div class="s">Heimfans <span data-h="10/05/2025|tiv">4,4★</span> · Gästefans <span data-a="10/05/2025|tiv">4,5★</span> · Tore: Wiebe 33&#x27; · Gaudino 52&#x27; · Bahn 69&#x27; (pen.) · Heinz 85&#x27; · Krüger 75&#x27; · Rabihić 90+4&#x27;</div><div class="v"><a href="https://vm.tiktok.com/ZGd44EBD9/" rel="noopener">▶ TikTok-Video</a></div></div><div class="m"><div class="d">Sa. 8. März 2025 · 14:00 Uhr · 30.700 Zuschauer</div><div class="t">Alemannia Aachen 0 - 1 Dynamo Dresden</div><div class="s">Heimfans <span data-h="08/03/2025|tiv">4,5★</span> · Gästefans <span data-a="08/03/2025|tiv">5,0★</span> · Tore: Hauptmann 47&#x27;</div><div class="v"><a href="https://vm.tiktok.com/ZGd443Bep/" rel="noopener">▶ TikTok-Video</a></div></div>
@@ -82,7 +84,7 @@ const order=Object.keys(sc).filter(k=>sc[k].total).sort((x,y)=>sc[y].total-sc[x]
 set('vTot',f(me.total,2));set('vSt',me.st?f(me.st,1):'\u2013');set('vAvg',me.avg?f(me.avg,1):'\u2013');
 document.querySelectorAll('.vPos').forEach(e=>e.textContent=order.indexOf(D.k)+1);
 document.querySelectorAll('[data-h]').forEach(e=>e.textContent=star(RM[e.dataset.h]));document.querySelectorAll('[data-a]').forEach(e=>e.textContent=star(RA[e.dataset.a]));
-const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',star(mean(aw)));
+const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',f(mean(aw),1));
 const o=document.getElementById('others');if(o){o.textContent='';order.filter(k=>k!==D.k).forEach(k=>{const x=document.createElement('a');x.href=D.paths[k];x.textContent=(order.indexOf(k)+1)+'. '+D.names[k];o.appendChild(x)})}
 }).catch(()=>{})})();</script>
 </body>
