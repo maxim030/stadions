@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Duitse Voetbalbeleving · Stadionlijst</title>
-<meta name="description" content="Alle Duitse stadions en wedstrijden van @duitsevoetbalbeleving.">
+<title>Duitse Voetbalbeleving · Stadion-Ranking Deutschland</title>
+<meta name="description" content="13 deutsche Stadien nach 40 Spielen bewertet: Stadion, Stimmung der Heim- und Gästefans. Persönliches Ranking + Fan-Tabelle von @duitsevoetbalbeleving.">
+<link rel="canonical" href="https://duitsevoetbalbeleving.be/">
 <meta name="theme-color" content="#0D1117">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -113,6 +114,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .clubs button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #252D3A;background:#1B2230;color:#E9ECF1;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
 .clubs button:active{background:#F5C542;color:#0D1117}
 .voted{margin:0 0 14px;font-size:16px;font-weight:700;color:#F5C542}
+.sharerow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.share.wa{background:#25D366;color:#06140B}.share.alt{background:transparent;color:#E9ECF1;border:1px solid #39424F}.pg{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;text-decoration:none}
 .share{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#F5C542;color:#0D1117;font:inherit;font-weight:700;cursor:pointer}
 .seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:12px;border-radius:999px;background:#0D1117;border:1px solid #252D3A}
 .seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:#A9B1BD;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -150,8 +152,10 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .lead-link{padding:0;border:0;background:none;color:#F5C542;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .lead-link:hover{text-decoration:underline}
 .note-tag{display:inline-flex;align-items:flex-start;gap:6px;margin:8px 0 0;padding:5px 10px;border-radius:10px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.35);color:#F5C542;font-size:13px;font-weight:600;line-height:1.3}
+footer .stadlinks a{color:#9AA4B2;text-decoration:none}
 footer{border-top:1px solid #1F2733}
 footer .wrap{padding-top:32px;padding-bottom:max(32px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#6E7885}
+footer .wrap.stadlinks{padding-top:0;gap:6px 14px;justify-content:flex-start;font-size:13px}
 </style>
 </head>
 <body>
@@ -217,7 +221,7 @@ DUITSEVOETBALBELEVING
 <footer><div class="wrap">
 <span>© <span id="year"></span> Duitse Voetbalbeleving</span>
 <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a>
-</div></footer>
+</div><nav class="wrap stadlinks" aria-label="Stadien"><a href="/stadion/tivoli-alemannia-aachen/">Tivoli</a><a href="/stadion/rheinenergiestadion-1-fc-koeln/">RheinEnergieStadion</a><a href="/stadion/veltins-arena-fc-schalke-04/">Veltins-Arena</a><a href="/stadion/bbbank-wildpark-karlsruher-sc/">BBBank Wildpark</a><a href="/stadion/merkur-spiel-arena-fortuna-duesseldorf/">Merkur Spiel-Arena</a><a href="/stadion/signal-iduna-park-borussia-dortmund/">Signal Iduna Park</a><a href="/stadion/mewa-arena-1-fsv-mainz-05/">MEWA ARENA</a><a href="/stadion/fritz-walter-stadion-1-fc-kaiserslautern/">Fritz-Walter-Stadion</a><a href="/stadion/borussia-park-borussia-moenchengladbach/">Borussia-Park</a><a href="/stadion/ludwigsparkstadion-1-fc-saarbruecken/">Ludwigsparkstadion</a><a href="/stadion/msv-arena-msv-duisburg/">MSV-Arena</a><a href="/stadion/prezero-arena-tsg-hoffenheim/">PreZero Arena</a><a href="/stadion/vonovia-ruhrstadion-vfl-bochum/">Vonovia Ruhrstadion</a></nav></footer>
 
 <script>
 /* ============================================================
@@ -283,6 +287,8 @@ const M = [
   ['21/04/2017', 'Vr', '18:30', 'Fortuna Düsseldorf', '1 - 3', 'FC St. Pauli', 'msa', '28.429 fans', "Hoffmann 72'", "Ziereis 78' · Buchtmann 83' · Bouhaddouz 90+3'"],
   ['05/11/2015', 'Do', '19:00', 'Borussia Dortmund', '4 - 0', 'FK Qäbälä', 'sip', '57.000 fans · Europa League', "Reus 28' · Aubameyang 45' · Zenjov 67' (e.d.) · Mkhitaryan 70'", '']
 ];
+const PAGES = {"tiv": {"slug": "tivoli-alemannia-aachen", "pos": 1}, "rhe": {"slug": "rheinenergiestadion-1-fc-koeln", "pos": 2}, "vel": {"slug": "veltins-arena-fc-schalke-04", "pos": 3}, "ksc": {"slug": "bbbank-wildpark-karlsruher-sc", "pos": 4}, "msa": {"slug": "merkur-spiel-arena-fortuna-duesseldorf", "pos": 5}, "sip": {"slug": "signal-iduna-park-borussia-dortmund", "pos": 6}, "mew": {"slug": "mewa-arena-1-fsv-mainz-05", "pos": 7}, "fws": {"slug": "fritz-walter-stadion-1-fc-kaiserslautern", "pos": 8}, "bpk": {"slug": "borussia-park-borussia-moenchengladbach", "pos": 9}, "lps": {"slug": "ludwigsparkstadion-1-fc-saarbruecken", "pos": 10}, "msv": {"slug": "msv-arena-msv-duisburg", "pos": 11}, "tsg": {"slug": "prezero-arena-tsg-hoffenheim", "pos": 12}, "boc": {"slug": "vonovia-ruhrstadion-vfl-bochum", "pos": 13}};
+
 
 // ---------- Talen ----------
 const T = {
@@ -302,7 +308,7 @@ const T = {
     ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
     voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden', skip: 'Eerst rondkijken', ovlP: 'Kies je club en zie waar jullie fans staan. Anoniem, één stem per toestel.',
-    shareTxt: (c) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽ Voor welke club ben jij?`, confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
+    shareTxt: (c, p) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽${p ? ` We staan op plaats ${p}.` : ''} Help mee naar nummer 1!`, pushH: 'Help je club naar boven! 🚀', pushP: (c, p) => `${p ? `${c} staat nu op plaats ${p}. ` : ''}Stuur dit naar je vrienden en je fangroepen: elke stem telt.`, waBtn: 'Deel via WhatsApp', moreBtn: 'Andere app', stadPage: 'Meer info →', confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
@@ -323,7 +329,7 @@ const T = {
     ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking', close: 'Close',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with friends', skip: 'Look around first', ovlP: 'Pick your club and see how your fans rank. Anonymous, one vote per device.',
-    shareTxt: (c) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽ Who do you support?`, confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
+    shareTxt: (c, p) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽${p ? ` We're in position ${p}.` : ''} Help us reach number 1!`, pushH: 'Push your club to the top! 🚀', pushP: (c, p) => `${p ? `${c} is currently in position ${p}. ` : ''}Send this to your friends and fan groups: every vote counts.`, waBtn: 'Share via WhatsApp', moreBtn: 'Other app', stadPage: 'More info →', confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
     rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
@@ -344,7 +350,7 @@ const T = {
     ttBtn: 'Auf TikTok ansehen', vbH: 'Für welchen Verein bist du?', vbP: 'Jetzt in der Fan-Tabelle abstimmen', close: 'Schließen',
     voteH: 'Für welchen Verein bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen', skip: 'Erst umschauen', ovlP: 'Wähle deinen Verein und sieh, wo eure Fans stehen. Anonym, eine Stimme pro Gerät.',
-    shareTxt: (c) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽ Für welchen Verein bist du?`, confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
+    shareTxt: (c, p) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽${p ? ` Wir stehen auf Platz ${p}.` : ''} Hilf uns auf Platz 1!`, pushH: 'Bring deinen Verein nach oben! 🚀', pushP: (c, p) => `${p ? `${c} steht gerade auf Platz ${p}. ` : ''}Schick das an deine Freunde und Fan-Gruppen: jede Stimme zählt.`, waBtn: 'Per WhatsApp teilen', moreBtn: 'Andere App', stadPage: 'Mehr Infos →', confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
     rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
@@ -488,7 +494,7 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
     ? stad.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title)).replace(/([a-zäöü])([A-Z])/g, '$1<wbr>$2')}</h3>
-<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}</div>
+<p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}${PAGES[i.key] ? `<a class="pg" href="/stadion/${PAGES[i.key].slug}/">${L().stadPage}</a>` : ''}</div>
 <div class="tot">${fmt2(s.total)}<small>${L().of5}</small></div>
 </div>`).join('')
     : fans.map((f, n) => `<div class="rank">
@@ -513,6 +519,10 @@ async function loadFans() {
     if (clubs) F.clubs = clubs.map((c) => c.name).sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'de'));
     if (tab === 'fans') renderFans(true);
   } catch (e) { /* geen verbinding */ }
+}
+function clubPos(c) {
+  const r = F.rank.find((x) => x.club === c);
+  return r ? F.rank.filter((x) => x.votes > r.votes).length + 1 : 0;
 }
 async function castVote(club) {
   if (F.busy || myVote) return false;
@@ -564,7 +574,8 @@ function renderFans(onlyRank) {
     return;
   }
   const voteBox = myVote
-    ? `<p class="voted">${esc(L().voted(myVote))}</p><button type="button" class="share" id="shareVote"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>${L().shareBtn}</button>`
+    ? `<p class="voted">${esc(L().voted(myVote))}</p><h3>${L().pushH}</h3><p class="sub">${esc(L().pushP(myVote, clubPos(myVote)))}</p>
+<div class="sharerow"><button type="button" class="share wa" id="waVote"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>${L().waBtn}</button><button type="button" class="share alt" id="shareVote">${L().moreBtn}</button></div>`
     : `<h3>${L().voteH}</h3><p class="sub">${L().voteP}</p>
 ${F.clubs ? `<input class="search" id="clubSearch" type="search" placeholder="${L().searchPh}" autocomplete="off" aria-label="${L().searchPh}">
 <div class="clubs" id="clubList">${F.clubs.map((c) => `<button type="button" data-club="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : `<p class="sub">${L().loading}</p>`}`;
@@ -606,9 +617,14 @@ listEl.addEventListener('input', (e) => {
   document.querySelectorAll('#clubList button').forEach((b) => (b.hidden = q && !b.dataset.club.toLowerCase().includes(q)));
 });
 listEl.addEventListener('click', async (e) => {
+  if (e.target.closest('#waVote')) {
+    const url = location.origin + '/';
+    window.open('https://wa.me/?text=' + encodeURIComponent(L().shareTxt(myVote, clubPos(myVote)) + ' ' + url), '_blank', 'noopener');
+    return;
+  }
   if (e.target.closest('#shareVote')) {
-    const url = location.origin + location.pathname;
-    const text = L().shareTxt(myVote);
+    const url = location.origin + '/';
+    const text = L().shareTxt(myVote, clubPos(myVote));
     if (navigator.share) { try { await navigator.share({ text, url }); } catch (err) {} }
     else window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener');
     return;
@@ -724,7 +740,10 @@ document.getElementById('ovlLang').addEventListener('click', (e) => {
 });
 
 applyLang();
+if (location.hash === '#fans') tab = 'fans';
+else if (location.hash === '#ranking') tab = 'ranking';
 render();
+if (tab !== 'stadions') setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 50);
 loadRatings();
 // Bezoekersteller (GoatCounter, zonder cookies). Telt jouw eigen toestel niet mee zodra de beoordeelcode erop staat.
 (() => {
