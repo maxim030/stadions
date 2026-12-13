@@ -383,6 +383,7 @@ ${m.hs ? `<p class="sc">${esc(tr(m.hs))}</p>` : ''}
 ${m.as ? `<p class="sc">${esc(tr(m.as))}</p>` : ''}
 ${where ? `<p class="where">${esc(where)}</p>` : ''}
 ${m.tt.length ? `<div class="tts">${m.tt.map((u, i) => `<a class="tt" href="${esc(u)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${m.tt.length > 1 ? 'TikTok ' + (i + 1) : L().ttBtn}</a>`).join('')}</div>` : ''}
+${typeof MNOTE !== 'undefined' && MNOTE[mid(m)] ? `<p class="note-tag"><span aria-hidden="true">ℹ️</span> ${esc(MNOTE[mid(m)][lang] || MNOTE[mid(m)].nl)}</p>` : ''}
 <div class="rate"><span class="rl">${L().home}</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
 <div class="rate"><span class="rl">${L().away}</span>${starsHtml('away', mid(m), R.away[mid(m)] || 0)}</div>
 </div>`;

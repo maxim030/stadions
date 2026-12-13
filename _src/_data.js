@@ -57,3 +57,8 @@ const M = [
 ];
 // Afstand met de auto, heen en terug vanaf Antwerpen-centrum (OSRM, afgerond op 10 km)
 const KM = { tiv: 290, rhe: 410, vel: 440, ksc: 980, msa: 400, sip: 470, bpk: 350, mew: 750, tsg: 950, boc: 440, msv: 370, fws: 800, lps: 700 };
+
+// Opmerking bij een specifieke wedstrijd (key = 'dd/mm/jjjj|stadion')
+const MNOTE = {
+  '06/10/2024|msa': { nl: 'De HSV-ultras waren er niet bij. Hun trein werd tegengehouden en ze keerden terug naar huis.', en: 'The HSV ultras weren’t there. Their train was stopped and they went back home.', de: 'Die HSV-Ultras waren nicht dabei. Ihr Zug wurde gestoppt und sie sind wieder nach Hause gefahren.' }
+};

@@ -293,6 +293,11 @@ const M = [
 // Afstand met de auto, heen en terug vanaf Antwerpen-centrum (OSRM, afgerond op 10 km)
 const KM = { tiv: 290, rhe: 410, vel: 440, ksc: 980, msa: 400, sip: 470, bpk: 350, mew: 750, tsg: 950, boc: 440, msv: 370, fws: 800, lps: 700 };
 
+// Opmerking bij een specifieke wedstrijd (key = 'dd/mm/jjjj|stadion')
+const MNOTE = {
+  '06/10/2024|msa': { nl: 'De HSV-ultras waren er niet bij. Hun trein werd tegengehouden en ze keerden terug naar huis.', en: 'The HSV ultras weren’t there. Their train was stopped and they went back home.', de: 'Die HSV-Ultras waren nicht dabei. Ihr Zug wurde gestoppt und sie sind wieder nach Hause gefahren.' }
+};
+
 const PAGES = {"tiv": {"slug": "tivoli-alemannia-aachen", "pos": 1}, "rhe": {"slug": "rheinenergiestadion-1-fc-koeln", "pos": 2}, "vel": {"slug": "veltins-arena-fc-schalke-04", "pos": 3}, "ksc": {"slug": "bbbank-wildpark-karlsruher-sc", "pos": 4}, "msa": {"slug": "merkur-spiel-arena-fortuna-duesseldorf", "pos": 5}, "sip": {"slug": "signal-iduna-park-borussia-dortmund", "pos": 6}, "mew": {"slug": "mewa-arena-1-fsv-mainz-05", "pos": 7}, "fws": {"slug": "fritz-walter-stadion-1-fc-kaiserslautern", "pos": 8}, "bpk": {"slug": "borussia-park-borussia-moenchengladbach", "pos": 9}, "lps": {"slug": "ludwigsparkstadion-1-fc-saarbruecken", "pos": 10}, "msv": {"slug": "msv-arena-msv-duisburg", "pos": 11}, "tsg": {"slug": "prezero-arena-tsg-hoffenheim", "pos": 12}, "boc": {"slug": "vonovia-ruhrstadion-vfl-bochum", "pos": 13}};
 
 
@@ -444,6 +449,7 @@ ${m.hs ? `<p class="sc">${esc(tr(m.hs))}</p>` : ''}
 ${m.as ? `<p class="sc">${esc(tr(m.as))}</p>` : ''}
 ${where ? `<p class="where">${esc(where)}</p>` : ''}
 ${m.tt.length ? `<div class="tts">${m.tt.map((u, i) => `<a class="tt" href="${esc(u)}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>${m.tt.length > 1 ? 'TikTok ' + (i + 1) : L().ttBtn}</a>`).join('')}</div>` : ''}
+${typeof MNOTE !== 'undefined' && MNOTE[mid(m)] ? `<p class="note-tag"><span aria-hidden="true">ℹ️</span> ${esc(MNOTE[mid(m)][lang] || MNOTE[mid(m)].nl)}</p>` : ''}
 <div class="rate"><span class="rl">${L().home}</span>${starsHtml('match', mid(m), R.match[mid(m)] || 0)}</div>
 <div class="rate"><span class="rl">${L().away}</span>${starsHtml('away', mid(m), R.away[mid(m)] || 0)}</div>
 </div>`;

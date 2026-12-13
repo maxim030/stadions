@@ -13,6 +13,7 @@ REPO = sys.argv[1]
 BASE = 'https://duitsevoetbalbeleving.be'
 d = json.load(open('/tmp/sm.json'))
 S, M, KM = d['S'], d['M'], d.get('KM', {})
+MNOTE = d.get('MNOTE', {})
 R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_ratings.json')))
 RS = {r['stadium']: float(r['stars']) for r in R['s']}
 RM = {r['match_id']: float(r['stars']) for r in R['m']}
@@ -198,6 +199,7 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .back{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#161B22;border:1px solid #262D38;color:#E9ECF1;font-weight:700;font-size:15px;text-decoration:none}
 .sec{margin:34px 0 0}.sec summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:14px 16px;border-radius:16px;background:#161B22;border:1px solid #262D38}
 .sec summary::-webkit-details-marker{display:none}.sec summary h2{margin:0;font-size:19px}.sec .tap{flex:none;font-size:13px;font-weight:700;color:#F5C542}.sec .tap::after{content:' ▾'}.sec[open] .tap{visibility:hidden}.sec[open] summary{margin-bottom:12px}
+.m .mn{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(245,197,66,.10);color:#F5C542;font-size:14px}
 .more summary{cursor:pointer;list-style:none;text-align:center;padding:12px;border-radius:14px;border:1px dashed #39424F;color:#F5C542;font-weight:700;font-size:15px;margin:4px 0 10px}.more summary::-webkit-details-marker{display:none}.more[open] summary{display:none}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
@@ -279,6 +281,7 @@ def page(k, lang):
                     f'<div class="t">{e(m[3])} {e(m[4])} {e(m[5])}</div>'
                     f'<div class="s">{L["home"]} <span data-h="{e(mid(m))}">{star(RM.get(mid(m), 0))}</span> · {L["away"]} <span data-a="{e(mid(m))}">{star(RA.get(mid(m), 0))}</span>'
                     + (f' · {L["goals"]}: {e(goals)}' if goals else '') + '</div>'
+                    + (f'<div class="mn">ℹ️ {e(MNOTE[mid(m)][lang])}</div>' if mid(m) in MNOTE else '')
                     + (f'<div class="v">{vids}</div>' if vids else '') + '</div>')
     others = ''.join(f'<a href="{path(o, lang)}">{pos[o]}. {e(S[o]["name"])}</a>' for o in order if o != k)
     langs = ''.join(f'<a href="{path(k, l)}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else '') + f' title="{T[l]["langName"]}">{l.upper()}</a>' for l in LANGS)
