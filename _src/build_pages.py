@@ -94,7 +94,7 @@ T = {
  'de': dict(
     title=lambda nm, c: f'{nm} ({c}) – Anreise, Stimmung & Bewertung',
     desc=lambda nm, city, p, sc, n: f'Meine persönliche Bewertung von {nm} in {city}: Platz {p} von {N} in meinem Stadion-Ranking ({sc}/5) nach {n} {"Spiel" if n == 1 else "Spielen"}. Stimmung, Anreise mit Bus & Bahn, Parken und Essen.',
-    meta=lambda p, dt: f'Platz {p} von {N} in meinem Stadion-Ranking · Stand: {dt}',
+    meta=lambda p, dt: f'Platz {p} von {N} in meinem Stadion-Ranking',
     b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{A[0]} {nm} in {city} ({cp}): Hier spielt {c}. '
@@ -116,7 +116,7 @@ T = {
  'nl': dict(
     title=lambda nm, c: f'{nm} ({c}) – bereikbaarheid, sfeer en beoordeling',
     desc=lambda nm, city, p, sc, n: f'Mijn persoonlijke beoordeling van {nm} in {city}: plaats {p} van {N} in mijn stadionranking ({sc}/5) na {n} {"wedstrijd" if n == 1 else "wedstrijden"}. Sfeer, bereikbaarheid met het openbaar vervoer, parkeren en eten.',
-    meta=lambda p, dt: f'Plaats {p} van {N} in mijn stadionranking · stand: {dt}',
+    meta=lambda p, dt: f'Plaats {p} van {N} in mijn stadionranking',
     b1='Totaal (op 5)', b2='Stadion ★', b3='Thuisfans ★ (gem.)',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{nm} is het stadion van {c} in {city} ({cp}). '
@@ -138,7 +138,7 @@ T = {
  'en': dict(
     title=lambda nm, c: f'{nm} ({c}) – getting there, atmosphere & rating',
     desc=lambda nm, city, p, sc, n: f'My personal review of {nm} in {city}: #{p} of {N} in my stadium ranking ({sc}/5) after {n} {"match" if n == 1 else "matches"}. Atmosphere, public transport, parking and food.',
-    meta=lambda p, dt: f'#{p} of {N} in my stadium ranking · as of {dt}',
+    meta=lambda p, dt: f'#{p} of {N} in my stadium ranking',
     b1='Overall (out of 5)', b2='Stadium ★', b3='Home fans ★ (avg)',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{nm} is the home of {c} in {city} ({cp}). '
@@ -195,6 +195,28 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">'
 
 
+
+LIVE_JS = """(()=>{const D=__D__;const SB='https://orciotkstclbqgahyozi.supabase.co',K='sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
+const h={apikey:K,Authorization:'Bearer '+K};const f=(n,d)=>{const s=n.toFixed(d);return D.lang==='en'?s:s.replace('.',',')};
+const mean=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:0;const shrink=(l,m)=>l.length?(l.reduce((a,b)=>a+b,0)+m)/(l.length+1):0;
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};const star=x=>x?f(x,1)+'\\u2605':'\\u2013';
+Promise.all(['stadium_ratings','match_ratings','away_ratings'].map(t=>fetch(SB+'/rest/v1/'+t+'?select=*',{headers:h}).then(r=>r.ok?r.json():Promise.reject()))).then(([a,b,c])=>{
+if(!a.length)return;const RS={},RM={},RA={};a.forEach(r=>RS[r.stadium]=+r.stars);b.forEach(r=>RM[r.match_id]=+r.stars);c.forEach(r=>RA[r.match_id]=+r.stars);
+const all=mean(Object.values(RM)),sc={};Object.keys(D.names).forEach(k=>{const sf=D.mids.filter(m=>m[1]===k&&!m[2]).map(m=>RM[m[0]]).filter(Boolean);const st=RS[k]||0;const p=[st,shrink(sf,all)].filter(Boolean);sc[k]={st,avg:mean(sf),total:p.length?p.reduce((x,y)=>x+y,0)/p.length:0}});
+const order=Object.keys(sc).filter(k=>sc[k].total).sort((x,y)=>sc[y].total-sc[x].total);const me=sc[D.k];if(!me||!me.total)return;
+set('vTot',f(me.total,2));set('vSt',me.st?f(me.st,1):'\\u2013');set('vAvg',me.avg?f(me.avg,1):'\\u2013');
+document.querySelectorAll('.vPos').forEach(e=>e.textContent=order.indexOf(D.k)+1);
+document.querySelectorAll('[data-h]').forEach(e=>e.textContent=star(RM[e.dataset.h]));document.querySelectorAll('[data-a]').forEach(e=>e.textContent=star(RA[e.dataset.a]));
+const aw=D.mids.filter(m=>m[1]===D.k).map(m=>RA[m[0]]).filter(Boolean);if(aw.length)set('vAw',star(mean(aw)));
+const o=document.getElementById('others');if(o){o.textContent='';order.filter(k=>k!==D.k).forEach(k=>{const x=document.createElement('a');x.href=D.paths[k];x.textContent=(order.indexOf(k)+1)+'. '+D.names[k];o.appendChild(x)})}
+}).catch(()=>{})})();"""
+
+
+def live(k, lang):
+    D = {'k': k, 'lang': lang, 'mids': [[mid(m), m[6], friendly(m)] for m in M],
+         'names': {o: S[o]['name'] for o in S}, 'paths': {o: path(o, lang) for o in S}}
+    return LIVE_JS.replace('__D__', json.dumps(D, ensure_ascii=False).replace('</', '<\\/'))
+
 A = ART['n']
 
 
@@ -208,12 +230,13 @@ def page(k, lang):
     ms = sorted([m for m in M if m[6] == k], key=lambda m: pdate(m[0]))
     n = len(ms)
     p = pos[k]
+    P = f'<span class="vPos">{p}</span>'
     aw = [RA[mid(m)] for m in ms if mid(m) in RA]
     star = lambda x: f'{num(x, 1, lang)}★' if x else '–'
     today = longdate(TODAY, lang)
     mmyy = f'{MONTHS[lang][TODAY.month - 1]} {TODAY.year}'
     lead = L['lead'](e(nm), e(c), e(city), e(cap(st['capacity'], lang)), n,
-                     longdate(pdate(ms[0][0]), lang), longdate(pdate(ms[-1][0]), lang), p)
+                     longdate(pdate(ms[0][0]), lang), longdate(pdate(ms[-1][0]), lang), P)
     note = st.get('note', {}).get(lang)
     if note:
         lead += L['note'](e(note))
@@ -237,7 +260,7 @@ def page(k, lang):
         vids = ''.join(f'<a href="{e(u)}" rel="noopener">▶ {L["tt"]}{" " + str(i + 1) if len(tt) > 1 else ""}</a>' for i, u in enumerate(tt))
         rows.append(f'<div class="m"><div class="d">{e(when)} · {e(crowd(m[7], lang))}</div>'
                     f'<div class="t">{e(m[3])} {e(m[4])} {e(m[5])}</div>'
-                    f'<div class="s">{L["home"]} {star(RM.get(mid(m), 0))} · {L["away"]} {star(RA.get(mid(m), 0))}'
+                    f'<div class="s">{L["home"]} <span data-h="{e(mid(m))}">{star(RM.get(mid(m), 0))}</span> · {L["away"]} <span data-a="{e(mid(m))}">{star(RA.get(mid(m), 0))}</span>'
                     + (f' · {L["goals"]}: {e(goals)}' if goals else '') + '</div>'
                     + (f'<div class="v">{vids}</div>' if vids else '') + '</div>')
     others = ''.join(f'<a href="{path(o, lang)}">{pos[o]}. {e(S[o]["name"])}</a>' for o in order if o != k)
@@ -272,23 +295,24 @@ def page(k, lang):
 <div class="top"><a class="brand" href="/?lang={lang}">DUITSEVOETBALBELEVING</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
 <h1>{soft(nm)}</h1>
-<p class="meta">{L['meta'](p, today)}</p>
+<p class="meta">{L['meta'](P, today)}</p>
 <div class="score">
-<div class="box"><b>{num(sc['total'], 2, lang)}</b><span>{L['b1']}</span></div>
-<div class="box"><b>{num(sc['st'], 1, lang) if sc['st'] else '–'}</b><span>{L['b2']}</span></div>
-<div class="box"><b>{num(sc['avg'], 1, lang) if sc['avg'] else '–'}</b><span>{L['b3']}</span></div>
+<div class="box"><b id="vTot">{num(sc['total'], 2, lang)}</b><span>{L['b1']}</span></div>
+<div class="box"><b id="vSt">{num(sc['st'], 1, lang) if sc['st'] else '–'}</b><span>{L['b2']}</span></div>
+<div class="box"><b id="vAvg">{num(sc['avg'], 1, lang) if sc['avg'] else '–'}</b><span>{L['b3']}</span></div>
 </div>
 <p class="lead">{lead}</p>
-<p class="lead">{L['how'](star(mean(aw)) if aw else '')}</p>
+<p class="lead">{L['how'](('<span id="vAw">' + star(mean(aw)) + '</span>') if aw else '')}</p>
 {anreise}
 <h2>{L['games'](soft(nm), n)}</h2>
 {''.join(rows)}
 <div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="/?lang={lang}#fans">{L['voteBtn']}</a></div>
 <h2>{L['others']}</h2>
-<div class="others">{others}</div>
+<div class="others" id="others">{others}</div>
 <p style="margin-top:24px"><a href="/?lang={lang}#ranking">{L['back']}</a></p>
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
+<script>{live(k, lang)}</script>
 </body>
 </html>
 """
