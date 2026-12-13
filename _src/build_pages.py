@@ -252,9 +252,8 @@ def page(k, lang):
     mmyy = f'{MONTHS[lang][TODAY.month - 1]} {TODAY.year}'
     lead = L['lead'](e(nm), e(c), e(city), e(cap(st['capacity'], lang)), n,
                      longdate(pdate(ms[0][0]), lang), longdate(pdate(ms[-1][0]), lang), P)
-    note = st.get('note', {}).get(lang)
-    if note:
-        lead += L['note'](e(note))
+    if st.get('note'):
+        lead += {'nl': ' Tijdens mijn bezoek was het stadion in verbouwing.', 'de': ' Während meines Besuchs wurde das Stadion umgebaut.', 'en': ' The stadium was being renovated during my visit.'}[lang]
     ot = EIGEN.get(k, {}).get(lang)
     own = f'<h2>{L["own"]}</h2><blockquote class="own">{"".join("<p>" + e(x) + "</p>" for x in ot.split(chr(10) * 2))}<cite>– {L["ownBy"]}</cite></blockquote>' if ot else ''
     ar = ARR[lang].get(k)
