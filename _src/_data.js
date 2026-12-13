@@ -55,3 +55,5 @@ const M = [
   ['21/04/2017', 'Vr', '18:30', 'Fortuna Düsseldorf', '1 - 3', 'FC St. Pauli', 'msa', '28.429 fans', "Hoffmann 72'", "Ziereis 78' · Buchtmann 83' · Bouhaddouz 90+3'"],
   ['05/11/2015', 'Do', '19:00', 'Borussia Dortmund', '4 - 0', 'FK Qäbälä', 'sip', '57.000 fans · Europa League', "Reus 28' · Aubameyang 45' · Zenjov 67' (e.d.) · Mkhitaryan 70'", '']
 ];
+// Afstand met de auto, heen en terug vanaf Antwerpen-centrum (OSRM, afgerond op 10 km)
+const KM = { tiv: 290, rhe: 410, vel: 440, ksc: 980, msa: 400, sip: 470, bpk: 350, mew: 750, tsg: 950, boc: 440, msv: 370, fws: 800, lps: 700 };

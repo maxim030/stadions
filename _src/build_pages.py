@@ -11,7 +11,7 @@ from _anreise_i18n import NL as A_NL, EN as A_EN
 REPO = sys.argv[1]
 BASE = 'https://duitsevoetbalbeleving.be'
 d = json.load(open('/tmp/sm.json'))
-S, M = d['S'], d['M']
+S, M, KM = d['S'], d['M'], d.get('KM', {})
 R = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_ratings.json')))
 RS = {r['stadium']: float(r['stars']) for r in R['s']}
 RM = {r['match_id']: float(r['stars']) for r in R['m']}
@@ -112,6 +112,7 @@ T = {
     home='Heimfans', away='Gästefans', goals='Tore', tt='TikTok-Video',
     vote=lambda c: f'<b>Fan von {c}?</b> Stimm in der Fan-Tabelle für deinen Verein ab – anonym, eine Stimme pro Gerät.',
     voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
+    km=lambda n: f'±{n} km hin und zurück ab Antwerpen.',
     langName='Deutsch'),
  'nl': dict(
     title=lambda nm, c: f'{nm} ({c}) – bereikbaarheid, sfeer en beoordeling',
@@ -134,6 +135,7 @@ T = {
     home='Thuisfans', away='Uitfans', goals='Doelpunten', tt='TikTok-video',
     vote=lambda c: f'<b>Supporter van {c}?</b> Stem in het fanklassement voor je club – anoniem, één stem per toestel.',
     voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
+    km=lambda n: f'±{n} km heen en terug vanaf Antwerpen.',
     langName='Nederlands'),
  'en': dict(
     title=lambda nm, c: f'{nm} ({c}) – getting there, atmosphere & rating',
@@ -156,6 +158,7 @@ T = {
     home='Home fans', away='Away fans', goals='Goals', tt='TikTok video',
     vote=lambda c: f'<b>Do you support {c}?</b> Vote for your club in the fan table – anonymous, one vote per device.',
     voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
+    km=lambda n: f'±{n} km round trip from Antwerp.',
     langName='English'),
 }
 ARR = {'de': A_DE, 'nl': A_NL, 'en': A_EN}
@@ -244,8 +247,10 @@ def page(k, lang):
     anreise = ''
     if ar:
         items = [('📍', L['lab'][0], ar['lage']), ('🚆', L['lab'][1], ar['oepnv']), ('🎟️', L['lab'][2], ar['ticket'])]
-        if ar['auto']:
-            items.append(('🚗', L['lab'][3], ar['auto']))
+        kmline = L['km'](KM[k]) if k in KM else ''
+        autotxt = ' '.join(x for x in (kmline, ar['auto']) if x)
+        if autotxt:
+            items.append(('🚗', L['lab'][3], autotxt))
         anreise = (f'<h2>{L["arrH"](soft(nm))}</h2><div class="arr">'
                    + ''.join(f'<div><span class="i" aria-hidden="true">{i}</span><span><b>{h}</b><p>{e(x)}</p></span></div>' for i, h, x in items)
                    + f'</div><div class="warn">⚠️ {L["warn"](mmyy)}'

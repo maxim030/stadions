@@ -3,7 +3,7 @@
 set -e
 cd /home/claude/site
 REPO=${1:-/home/claude/stadions-repo}
-node -e "eval(require('fs').readFileSync('_data.js','utf8').replace(/^const /gm,'global.'));require('fs').writeFileSync('/tmp/sm.json',JSON.stringify({S,M}))"
+node -e "eval(require('fs').readFileSync('_data.js','utf8').replace(/^const /gm,'global.'));require('fs').writeFileSync('/tmp/sm.json',JSON.stringify({S,M,KM}))"
 python3 build_pages.py "$REPO"
 python3 - "$REPO" <<'PY'
 import json,sys,html
