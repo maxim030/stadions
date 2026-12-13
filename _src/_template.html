@@ -349,6 +349,11 @@ const starsHtml = (kind, id, val) => {
 };
 // Slimme correctie: bij weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken (alsof er 1 gemiddelde match bij komt)
 const noteHtml = (k) => (k && S[k] && S[k].note ? `<p class="note-tag"><span aria-hidden="true">🚧</span> ${esc(S[k].note[lang] || S[k].note.nl)}</p>` : '');
+const fanNotes = (club) => {
+  const ks = [...new Set(base.filter((m) => m.home === club && S[m.key] && S[m.key].note).map((m) => m.key))];
+  const mn = typeof MNOTE !== 'undefined' ? Object.values(MNOTE).filter((n) => n.club === club) : [];
+  return ks.map(noteHtml).join('') + mn.map((n) => `<p class="note-tag"><span aria-hidden="true">ℹ️</span> ${esc(n[lang] || n.nl)}</p>`).join('');
+};
 const isFriendly = (m) => /oefenmatch/i.test(m.crowd);
 const mean = (l) => (l.length ? l.reduce((x, y) => x + y, 0) / l.length : 0);
 const shrink = (l, m) => (l.length ? (l.reduce((x, y) => x + y, 0) + m) / (l.length + 1) : 0);
@@ -448,7 +453,7 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
     : fans.map((f, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
 <div class="info"><h3>${esc(f.club)}</h3>
-<p class="sub">${[f.h.length ? `${L().homeS} ${fmt(f.hAvg)}★ (${n1(f.h.length)})` : '', f.a.length ? `${L().awayS} ${fmt(f.aAvg)}★ (${n1(f.a.length)})` : ''].filter(Boolean).join(' · ')}</p></div>
+<p class="sub">${[f.h.length ? `${L().homeS} ${fmt(f.hAvg)}★ (${n1(f.h.length)})` : '', f.a.length ? `${L().awayS} ${fmt(f.aAvg)}★ (${n1(f.a.length)})` : ''].filter(Boolean).join(' · ')}</p>${fanNotes(f.club)}</div>
 <div class="tot">${fmt2(f.total)}<small>${L().of5}</small></div>
 </div>`).join('');
 }

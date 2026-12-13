@@ -60,5 +60,5 @@ const KM = { tiv: 290, rhe: 410, vel: 440, ksc: 980, msa: 400, sip: 470, bpk: 35
 
 // Opmerking bij een specifieke wedstrijd (key = 'dd/mm/jjjj|stadion')
 const MNOTE = {
-  '06/10/2024|msa': { nl: 'De HSV-ultras waren er niet bij. Hun trein werd tegengehouden en ze keerden terug naar huis.', en: 'The HSV ultras weren’t there. Their train was stopped and they went back home.', de: 'Die HSV-Ultras waren nicht dabei. Ihr Zug wurde gestoppt und sie sind wieder nach Hause gefahren.' }
+  '06/10/2024|msa': { club: 'Hamburger SV', nl: 'De HSV-ultras waren er niet bij. Hun trein werd tegengehouden en ze keerden terug naar huis.', en: 'The HSV ultras weren’t there. Their train was stopped and they went back home.', de: 'Die HSV-Ultras waren nicht dabei. Ihr Zug wurde gestoppt und sie sind wieder nach Hause gefahren.' }
 };
