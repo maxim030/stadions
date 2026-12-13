@@ -7,6 +7,7 @@ import json, sys, os, re, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _anreise import A as A_DE, LINKS
 from _anreise_i18n import NL as A_NL, EN as A_EN
+from _eigen import E as EIGEN
 
 REPO = sys.argv[1]
 BASE = 'https://duitsevoetbalbeleving.be'
@@ -113,6 +114,7 @@ T = {
     vote=lambda c: f'<b>Fan von {c}?</b> Stimm in der Fan-Tabelle für deinen Verein ab – anonym, eine Stimme pro Gerät.',
     voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
     km=lambda n: f'±{n} km hin und zurück ab Antwerpen.',
+    own='Mein Eindruck', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='Deutsch'),
  'nl': dict(
     title=lambda nm, c: f'{nm} ({c}) – bereikbaarheid, sfeer en beoordeling',
@@ -136,6 +138,7 @@ T = {
     vote=lambda c: f'<b>Supporter van {c}?</b> Stem in het fanklassement voor je club – anoniem, één stem per toestel.',
     voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
     km=lambda n: f'±{n} km heen en terug vanaf Antwerpen.',
+    own='Mijn ervaring', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='Nederlands'),
  'en': dict(
     title=lambda nm, c: f'{nm} ({c}) – getting there, atmosphere & rating',
@@ -159,6 +162,7 @@ T = {
     vote=lambda c: f'<b>Do you support {c}?</b> Vote for your club in the fan table – anonymous, one vote per device.',
     voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
     km=lambda n: f'±{n} km round trip from Antwerp.',
+    own='My experience', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='English'),
 }
 ARR = {'de': A_DE, 'nl': A_NL, 'en': A_EN}
@@ -189,6 +193,7 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .warn{margin:12px 0 0;padding:13px 15px;border-radius:14px;background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.35);font-size:14px;line-height:1.55}
 .warn a{font-weight:700}
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+.own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
 .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
@@ -243,6 +248,8 @@ def page(k, lang):
     note = st.get('note', {}).get(lang)
     if note:
         lead += L['note'](e(note))
+    ot = EIGEN.get(k, {}).get(lang)
+    own = f'<h2>{L["own"]}</h2><blockquote class="own"><p>{e(ot)}</p><cite>– {L["ownBy"]}</cite></blockquote>' if ot else ''
     ar = ARR[lang].get(k)
     anreise = ''
     if ar:
@@ -307,6 +314,7 @@ def page(k, lang):
 <div class="box"><b id="vAvg">{num(sc['avg'], 1, lang) if sc['avg'] else '–'}</b><span>{L['b3']}</span></div>
 </div>
 <p class="lead">{lead}</p>
+{own}
 <p class="lead">{L['how'](('<span id="vAw">' + star(mean(aw)) + '</span>') if aw else '')}</p>
 {anreise}
 <h2>{L['games'](soft(nm), n)}</h2>
