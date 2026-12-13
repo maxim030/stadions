@@ -255,7 +255,7 @@ const T = {
     exT: 'gemiddelde van de stadion-sterren en de gemiddelde sfeer van de thuisfans in dat stadion.',
     exFan: 'gemiddelde van alle sfeersterren die de fans van een club kregen, thuis én uit.',
     exFix: 'Met weinig wedstrijden wordt de sfeer licht naar het gemiddelde getrokken, zodat één toevallige topavond niet alles beslist. Hoe meer wedstrijden, hoe minder die correctie meetelt. Oefenmatchen tellen niet mee.', fix: 'Eerlijke correctie',
-    home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
+    home: 'Thuisfans', away: 'Uitfans', homeS: 'Thuis', awayS: 'Uit', rkStad: 'Stadions', sortV: 'Meeste bezoeken', sortS: 'Hoogste score', rkFans: 'Beste fans', stadScore: 'Stadionscore', fanScore: 'Fanscore',
     pin: 'Code om te beoordelen:', wrong: 'Verkeerde code.', offline: 'Geen verbinding. Probeer later opnieuw.', saveFail: 'Opslaan mislukt. Controleer je internet of code.',
     ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
     voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
@@ -275,7 +275,7 @@ const T = {
     exT: 'average of the stadium stars and the average atmosphere of the home fans at that stadium.',
     exFan: 'average of all atmosphere stars a club\'s fans received, home and away.',
     exFix: 'With only a few matches, the atmosphere is pulled slightly towards the average, so one lucky night doesn\'t decide everything. The more matches, the smaller this correction. Friendlies don\'t count.', fix: 'Fair correction',
-    home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
+    home: 'Home fans', away: 'Away fans', homeS: 'Home', awayS: 'Away', rkStad: 'Stadiums', sortV: 'Most visits', sortS: 'Highest score', rkFans: 'Best fans', stadScore: 'Stadium score', fanScore: 'Fan score',
     pin: 'Code to rate:', wrong: 'Wrong code.', offline: 'No connection. Please try again later.', saveFail: 'Saving failed. Check your internet or code.',
     days: { Ma: 'Mon', Di: 'Tue', Wo: 'Wed', Do: 'Thu', Vr: 'Fri', Za: 'Sat', Zo: 'Sun' },
     ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking', close: 'Close',
@@ -296,7 +296,7 @@ const T = {
     exT: 'Durchschnitt aus den Stadion-Sternen und der durchschnittlichen Stimmung der Heimfans in diesem Stadion.',
     exFan: 'Durchschnitt aller Stimmungssterne, die die Fans eines Vereins bekommen haben, daheim und auswärts.',
     exFix: 'Bei wenigen Spielen wird die Stimmung leicht zum Durchschnitt gezogen, damit nicht ein einzelnes Spiel alles entscheidet. Je mehr Spiele, desto kleiner die Korrektur. Testspiele zählen nicht.', fix: 'Faire Korrektur',
-    home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
+    home: 'Heimfans', away: 'Gästefans', homeS: 'Heim', awayS: 'Auswärts', rkStad: 'Stadien', sortV: 'Meiste Besuche', sortS: 'Beste Wertung', rkFans: 'Beste Fans', stadScore: 'Stadionwertung', fanScore: 'Fanwertung',
     pin: 'Code zum Bewerten:', wrong: 'Falscher Code.', offline: 'Keine Verbindung. Bitte später erneut versuchen.', saveFail: 'Speichern fehlgeschlagen. Prüfe Internet oder Code.',
     days: { Ma: 'Mo', Di: 'Di', Wo: 'Mi', Do: 'Do', Vr: 'Fr', Za: 'Sa', Zo: 'So' },
     ttBtn: 'Auf TikTok ansehen', vbH: 'Für welchen Verein bist du?', vbP: 'Jetzt in der Fan-Tabelle abstimmen', close: 'Schließen',
@@ -550,9 +550,10 @@ function updateBanner() {
   try { off = localStorage.getItem('stadionsBannerOff') === '1'; } catch (e) {}
   document.getElementById('vbanner').hidden = !!myVote || off || tab === 'fans';
 }
-let mapSel = null;
+let mapSel = null, stadSort = 'v';
+try { if (localStorage.getItem('stadionsSort') === 's') stadSort = 's'; } catch (e) {}
 function guideBar() {
-  return `<a class="gbar" href="${lang === 'de' ? '' : '/' + lang}/stadion/"><span aria-hidden="true">📖</span><span>${L().gbT}<small>${L().gbS}</small></span><span aria-hidden="true">→</span></a><p class="small">${esc(L().hStad2)}</p>`;
+  return `<a class="gbar" href="${lang === 'de' ? '' : '/' + lang}/stadion/"><span aria-hidden="true">📖</span><span>${L().gbT}<small>${L().gbS}</small></span><span aria-hidden="true">→</span></a><div class="seg" id="stadSeg"><button type="button" data-v="v" aria-pressed="${stadSort === 'v'}">${L().sortV}</button><button type="button" data-v="s" aria-pressed="${stadSort === 's'}">${L().sortS}</button></div><p class="small">${esc(L().hStad2)}</p>`;
 }
 function mapHtml() {
   const home = new Set(base.map((m) => m.home));
@@ -577,7 +578,7 @@ function render() {
   clearInterval(F.timer);
   if (tab === 'ranking') return renderRanking();
   if (tab === 'fans') { renderFans(false); loadFans(); F.timer = setInterval(loadFans, 30000); return; }
-  const items = tab === 'stadions' ? stadiumItems : teamItems;
+  const items = tab === 'stadions' ? (stadSort === 's' ? stadiumItems.slice().sort((a, b) => stadiumScore(b.key).total - stadiumScore(a.key).total) : stadiumItems) : teamItems;
   document.getElementById('hint').innerHTML = tab === 'stadions' ? guideBar() : mapHtml();
   listEl.innerHTML = items.map((i) => {
     const isOpen = open === i.id;
@@ -686,6 +687,8 @@ document.getElementById('editOff').addEventListener('click', () => {
 });
 
 document.getElementById('hint').addEventListener('click', (e) => {
+  const ss = e.target.closest('#stadSeg button');
+  if (ss) { stadSort = ss.dataset.v; try { localStorage.setItem('stadionsSort', stadSort); } catch (err) {} render(); return; }
   const dot = e.target.closest('circle[data-club]');
   if (dot) { mapSel = dot.dataset.club; document.getElementById('hint').innerHTML = mapHtml(); return; }
   const go = e.target.closest('.mapsel');
