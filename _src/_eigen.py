@@ -242,7 +242,7 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'respect. Geen gezang, geen trommels. Enkel het geluid van de bal en de spelers. Een prachtig en waardig moment van herdenken.\n'
                '\n'
                'Na die negentien minuten barstten de thuisfans los en hoorde je meteen hoe goed de akoestiek hier is. De fans van Rostock bleven de hele wedstrijd zonder georganiseerde support. Op '
-               'het veld won Hansa met 2-4, maar de uitslag was die dag bijzaak. Ik ben naar huis gegaan met het gevoel dat rivaliteit soms helemaal kan wijken voor menselijkheid en solidariteit.',
+               'het veld won Hansa met 4-2, maar de uitslag was die dag bijzaak. Ik ben naar huis gegaan met het gevoel dat rivaliteit soms helemaal kan wijken voor menselijkheid en solidariteit.',
          'de': 'Das neu gebaute Ludwigsparkstadion liegt in einer Art Mulde am Stadtrand von Saarbrücken. Du sitzt überall nah am Spielfeld, und das merkt man. Aber das Spiel gegen Hansa Rostock '
                'Ende August werde ich nie vergessen.\n'
                '\n'
