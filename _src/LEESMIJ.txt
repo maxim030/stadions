@@ -1,0 +1,2 @@
+Bronbestanden van de site (niet online zichtbaar: Jekyll negeert mappen met _).
+Bouwen: kopieer naar /home/claude/site en run build_all.sh <repo-map>.
