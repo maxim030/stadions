@@ -113,6 +113,7 @@ T = {
     vote=lambda c: f'<b>Fan von {c}?</b> Stimm in der Fan-Tabelle für deinen Verein ab – anonym, eine Stimme pro Gerät.',
     voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
     km=lambda n: f'±{n} km hin und zurück ab Antwerpen.',
+    open='Anzeigen', showAll=lambda n: f'Alle {n} Spiele anzeigen', back2='Zurück',
     own='Mein Eindruck', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='Deutsch'),
  'nl': dict(
@@ -136,6 +137,7 @@ T = {
     vote=lambda c: f'<b>Supporter van {c}?</b> Stem in het fanklassement voor je club – anoniem, één stem per toestel.',
     voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
     km=lambda n: f'±{n} km heen en terug vanaf Antwerpen.',
+    open='Toon', showAll=lambda n: f'Toon alle {n} wedstrijden', back2='Terug',
     own='Mijn ervaring', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='Nederlands'),
  'en': dict(
@@ -159,6 +161,7 @@ T = {
     vote=lambda c: f'<b>Do you support {c}?</b> Vote for your club in the fan table – anonymous, one vote per device.',
     voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
     km=lambda n: f'±{n} km round trip from Antwerp.',
+    open='Show', showAll=lambda n: f'Show all {n} matches', back2='Back',
     own='My experience', ownBy='Maxim, @duitsevoetbalbeleving',
     langName='English'),
 }
@@ -192,6 +195,10 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .others{display:flex;flex-wrap:wrap;gap:8px}.others a{background:#161B22;border:1px solid #262D38;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
 .own{margin:0 0 24px;padding:18px 20px;border-left:4px solid #FF6B61;border-radius:6px 16px 16px 6px;background:#161B22}.own p{margin:0 0 10px;font-size:17px;line-height:1.65;color:#E9ECF1}.own cite{font-style:normal;font-size:13px;color:#9AA4B2;font-weight:700}
 .how{margin:-10px 0 22px;color:#9AA4B2;font-size:14px}.how summary{cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.how summary::-webkit-details-marker{display:none}.how summary::before{content:'▸ '}.how[open] summary::before{content:'▾ '}.how p{margin:8px 0 0;line-height:1.6}
+.back{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#161B22;border:1px solid #262D38;color:#E9ECF1;font-weight:700;font-size:15px;text-decoration:none}
+.sec{margin:34px 0 0}.sec summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:14px 16px;border-radius:16px;background:#161B22;border:1px solid #262D38}
+.sec summary::-webkit-details-marker{display:none}.sec summary h2{margin:0;font-size:19px}.sec .tap{flex:none;font-size:13px;font-weight:700;color:#F5C542}.sec .tap::after{content:' ▾'}.sec[open] .tap{visibility:hidden}.sec[open] summary{margin-bottom:12px}
+.more summary{cursor:pointer;list-style:none;text-align:center;padding:12px;border-radius:14px;border:1px dashed #39424F;color:#F5C542;font-weight:700;font-size:15px;margin:4px 0 10px}.more summary::-webkit-details-marker{display:none}.more[open] summary{display:none}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
 .cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
@@ -256,10 +263,10 @@ def page(k, lang):
         autotxt = ' '.join(x for x in (kmline, ar['auto']) if x)
         if autotxt:
             items.append(('🚗', L['lab'][3], autotxt))
-        anreise = (f'<h2>{L["arrH"](soft(nm))}</h2><div class="arr">'
+        anreise = (f'<details class="sec"><summary><h2>{L["arrH"](soft(nm))}</h2><span class="tap">{L["open"]}</span></summary><div class="arr">'
                    + ''.join(f'<div><span class="i" aria-hidden="true">{i}</span><span><b>{h}</b><p>{e(x)}</p></span></div>' for i, h, x in items)
                    + f'</div><div class="warn">⚠️ {L["warn"](mmyy)}'
-                   + (f' <a href="{LINKS[k]}" rel="noopener">{L["warnLink"]}</a>' if k in LINKS else '') + '</div>')
+                   + (f' <a href="{LINKS[k]}" rel="noopener">{L["warnLink"]}</a>' if k in LINKS else '') + '</div></details>')
     rows = []
     for m in reversed(ms):
         dt = pdate(m[0])
@@ -302,7 +309,7 @@ def page(k, lang):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="brand" href="/?lang={lang}">DUITSEVOETBALBELEVING</a><nav class="langs" aria-label="Language">{langs}</nav></div>
+<div class="top"><a class="back" href="/?lang={lang}" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){{history.back();return false}}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
 <h1>{soft(nm)}</h1>
 <p class="meta">{L['meta'](P, today)}</p>
@@ -317,7 +324,7 @@ def page(k, lang):
 {own}
 {anreise}
 <h2>{L['games'](soft(nm), n)}</h2>
-{''.join(rows)}
+{''.join(rows[:3])}{(f'<details class="more"><summary>{L["showAll"](n)}</summary>' + ''.join(rows[3:]) + '</details>') if n > 3 else ''}
 <div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="/?lang={lang}#fans">{L['voteBtn']}</a></div>
 <h2>{L['others']}</h2>
 <div class="others" id="others">{others}</div>
