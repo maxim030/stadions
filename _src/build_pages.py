@@ -361,21 +361,19 @@ OVT = {
             x=lambda n: f'{n}× visited', back='Back to home'),
 }
 OV_CSS = """.intro{font-size:17px;color:#D5DBE3;margin:0 0 22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.g{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#1F2733;border:1px solid #2A3340;text-decoration:none;color:#E9ECF1;transition:transform .15s}
-.g:active{transform:scale(.97)}
-.gh{position:relative;height:86px;background:repeating-linear-gradient(115deg,var(--a) 0 18px,var(--b) 18px 26px);}
-.gh::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(22,29,39,.55))}
-.gh svg{position:absolute;right:8px;bottom:6px;width:66px;opacity:.95;z-index:1}
-.rk{position:absolute;left:10px;top:8px;z-index:1;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:#161D27;color:#F5C542;font-family:'Archivo Black',sans-serif;font-size:16px;display:flex;align-items:center;justify-content:center}
-.gb{padding:11px 12px 13px;display:flex;flex-direction:column;flex:1}
-.gk{margin:0;color:#FF6B61;font-weight:700;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;line-height:1.3}
-.g h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;line-height:1.15;margin:4px 0 2px;overflow-wrap:break-word;hyphens:manual}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g{display:flex;flex-direction:column;padding:14px 14px 14px;border-radius:18px;background:#1F2733;border:1px solid #2A3340;text-decoration:none;color:#E9ECF1;transition:transform .15s}
+.g:active{transform:scale(.97)}.g:hover{border-color:#4A5668}
+.gt{display:flex;align-items:center;gap:9px;min-height:30px}
+.rk{flex:none;width:30px;height:30px;border-radius:50%;background:#F5C542;color:#161D27;font-family:'Archivo Black',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center}
+.gk{margin:0;font-weight:700;font-size:14px;line-height:1.25;color:#fff}
+.fl{display:block;height:5px;margin:12px 0 12px;border-radius:3px;background:linear-gradient(90deg,#111 0 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)}
+.g h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;line-height:1.15;margin:0 0 2px;overflow-wrap:break-word;hyphens:manual}
 .gc{margin:0;color:#9AA4B2;font-size:13px}
-.gs{margin:auto 0 0;padding-top:10px;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:#C9D1D9}
-.gs b{color:#F5C542;font-size:15px}
-.g.first{grid-column:1/-1}.g.first .gh{height:110px}.g.first h3{font-size:22px}.g.first .gh svg{width:96px}
-@media (min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}"""
+.gs{margin:auto 0 0;padding-top:12px;font-size:12.5px;color:#C9D1D9;line-height:1.5}
+.gs b{display:block;color:#F5C542;font-size:17px}
+.g.first{grid-column:1/-1}.g.first .gk{font-size:16px}.g.first h3{font-size:22px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.gs span{white-space:nowrap}"""
 BOWL = '<svg viewBox="0 0 100 52" aria-hidden="true"><ellipse cx="50" cy="30" rx="47" ry="19" fill="#161D27" stroke="#fff" stroke-width="3"/><ellipse cx="50" cy="31" rx="29" ry="10" fill="#2E7D46" stroke="#fff" stroke-width="2"/><line x1="50" y1="21" x2="50" y2="41" stroke="#fff" stroke-width="1.5"/><path d="M6 24 L12 6 M94 24 L88 6 M30 13 L32 2 M70 13 L68 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
 OV_JS = """(()=>{const D=__D__;const SB='https://orciotkstclbqgahyozi.supabase.co',K='sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
 const h={apikey:K,Authorization:'Bearer '+K};const f=(n,d)=>{const s=n.toFixed(d);return D.lang==='en'?s:s.replace('.',',')};
@@ -384,7 +382,7 @@ Promise.all(['stadium_ratings','match_ratings'].map(t=>fetch(SB+'/rest/v1/'+t+'?
 if(!a.length)return;const RS={},RM={};a.forEach(r=>RS[r.stadium]=+r.stars);b.forEach(r=>RM[r.match_id]=+r.stars);
 const all=mean(Object.values(RM)),sc={};D.keys.forEach(k=>{const sf=D.mids.filter(m=>m[1]===k&&!m[2]).map(m=>RM[m[0]]).filter(Boolean);const p=[RS[k]||0,shrink(sf,all)].filter(Boolean);sc[k]=p.length?p.reduce((x,y)=>x+y,0)/p.length:0});
 const g=document.getElementById('grid');const order=D.keys.filter(k=>sc[k]).sort((x,y)=>sc[y]-sc[x]);
-order.forEach((k,i)=>{const c=g.querySelector('[data-k="'+k+'"]');if(!c)return;c.querySelector('.rk').textContent=i+1;c.querySelector('.gs b').textContent=f(sc[k],2);c.classList.toggle('first',i===0);g.appendChild(c)});
+order.forEach((k,i)=>{const c=g.querySelector('[data-k="'+k+'"]');if(!c)return;c.querySelector('.rk').textContent=i+1;c.querySelector('.gs b').textContent=f(sc[k],2)+' \\u2605';c.classList.toggle('first',i===0);g.appendChild(c)});
 }).catch(()=>{})})();"""
 
 
@@ -395,12 +393,10 @@ def overview(lang):
         st = S[k]
         n = len([m for m in M if m[6] == k])
         city = CITY[lang].get(st['city'], st['city'])
-        a, b = COL[k]
-        cards.append(f'<a class="g{" first" if i == 0 else ""}" data-k="{k}" href="{path(k, lang)}" style="--a:{a};--b:{b}">'
-                     f'<div class="gh"><span class="rk">{i + 1}</span>{BOWL}</div>'
-                     f'<div class="gb"><p class="gk">{e(CLUB[k])}</p><h3>{soft(st["name"])}</h3><p class="gc">{e(city)}</p>'
-                     f'<p class="gs"><span><b>{num(score[k]["total"], 2, lang)}</b> ★</span><span>{O["x"](n)}</span>'
-                     + (f'<span>🚗 {KM[k]} km</span>' if k in KM else '') + '</p></div></a>')
+        cards.append(f'<a class="g{" first" if i == 0 else ""}" data-k="{k}" href="{path(k, lang)}">'
+                     f'<div class="gt"><span class="rk">{i + 1}</span><p class="gk">{e(CLUB[k]).replace("Mönchengladbach", "Mönchen&shy;gladbach").replace("Kaiserslautern", "Kaisers&shy;lautern").replace("Mainz 05", "Mainz&nbsp;05").replace("1. ", "1.&nbsp;")}</p></div><span class="fl" aria-hidden="true"></span>'
+                     f'<h3>{soft(st["name"])}</h3><p class="gc">{e(city)}</p>'
+                     f'<p class="gs"><b>{num(score[k]["total"], 2, lang)} ★</b><span>{O["x"](n)}</span>' + (f' · <span>🚗 {KM[k]} km</span>' if k in KM else '') + '</p></a>')
     ou = lambda l: f'{BASE}{PREFIX[l]}/stadion/'
     langs = ''.join(f'<a href="{PREFIX[l]}/stadion/" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else '') + f' title="{T[l]["langName"]}">{l.upper()}</a>' for l in LANGS)
     alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{ou(l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{ou("en")}">'
