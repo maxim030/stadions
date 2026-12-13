@@ -24,7 +24,7 @@ a{color:#F5C542}a:hover{color:#FFD970}
 header.wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:max(20px,env(safe-area-inset-top))}
 @media (max-width:620px){header .hright{width:100%;justify-content:space-between;flex-wrap:nowrap}}
 @media (max-width:400px){.lang button{min-width:38px}header .cta{padding:0 16px;font-size:15px;white-space:nowrap}}
-@media (max-width:420px){.vb-arrow{display:none}.vb-main{gap:12px}}
+@media (max-width:420px){.vb-arrow{display:none}.vb-main{gap:12px}.info h3{font-size:19px}}
 .brand{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:.5px}
 .cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
 .cta:hover{color:#0D1117;background:#FFD970}
@@ -51,8 +51,9 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .info{flex:1 1 auto;min-width:0}
 .info p{margin:0}
 .k{margin-bottom:4px!important;font-size:13px;font-weight:700;letter-spacing:.6px;color:#FF6B61}
-.info h3{overflow-wrap:break-word;hyphens:manual;margin:0;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:20px;line-height:1.15}
+.info h3{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;margin:0;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:20px;line-height:1.15}
 .sub{margin-top:4px!important;font-size:14px;color:#A9B1BD}
+.meta2{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0!important;font-size:14px;color:#A9B1BD}
 .chev{flex:none;transition:transform .2s}
 .open .chev{transform:rotate(180deg)}
 .matches{border-top:1px solid #252D3A}
@@ -223,7 +224,7 @@ DUITSEVOETBALBELEVING
 <footer><div class="wrap">
 <span>© <span id="year"></span> Duitse Voetbalbeleving</span>
 <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a>
-</div><nav class="wrap stadlinks" aria-label="Stadien"><span data-t="guides">Stadiongidsen</span>:<a href="/nl/stadion/tivoli-alemannia-aachen/">Tivoli</a><a href="/nl/stadion/rheinenergiestadion-1-fc-koeln/">RheinEnergieStadion</a><a href="/nl/stadion/veltins-arena-fc-schalke-04/">Veltins-Arena</a><a href="/nl/stadion/bbbank-wildpark-karlsruher-sc/">BBBank Wildpark</a><a href="/nl/stadion/merkur-spiel-arena-fortuna-duesseldorf/">Merkur Spiel-Arena</a><a href="/nl/stadion/signal-iduna-park-borussia-dortmund/">Signal Iduna Park</a><a href="/nl/stadion/mewa-arena-1-fsv-mainz-05/">MEWA ARENA</a><a href="/nl/stadion/fritz-walter-stadion-1-fc-kaiserslautern/">Fritz-Walter-Stadion</a><a href="/nl/stadion/borussia-park-borussia-moenchengladbach/">Borussia-Park</a><a href="/nl/stadion/ludwigsparkstadion-1-fc-saarbruecken/">Ludwigsparkstadion</a><a href="/nl/stadion/msv-arena-msv-duisburg/">MSV-Arena</a><a href="/nl/stadion/prezero-arena-tsg-hoffenheim/">PreZero Arena</a><a href="/nl/stadion/vonovia-ruhrstadion-vfl-bochum/">Vonovia Ruhrstadion</a></nav></footer>
+</div><nav class="wrap stadlinks" aria-label="Stadien"><span data-t="guides">Stadiongidsen:</span><a href="/nl/stadion/tivoli-alemannia-aachen/">Tivoli</a><a href="/nl/stadion/rheinenergiestadion-1-fc-koeln/">RheinEnergieStadion</a><a href="/nl/stadion/veltins-arena-fc-schalke-04/">Veltins-Arena</a><a href="/nl/stadion/bbbank-wildpark-karlsruher-sc/">BBBank Wildpark</a><a href="/nl/stadion/merkur-spiel-arena-fortuna-duesseldorf/">Merkur Spiel-Arena</a><a href="/nl/stadion/signal-iduna-park-borussia-dortmund/">Signal Iduna Park</a><a href="/nl/stadion/mewa-arena-1-fsv-mainz-05/">MEWA ARENA</a><a href="/nl/stadion/fritz-walter-stadion-1-fc-kaiserslautern/">Fritz-Walter-Stadion</a><a href="/nl/stadion/borussia-park-borussia-moenchengladbach/">Borussia-Park</a><a href="/nl/stadion/ludwigsparkstadion-1-fc-saarbruecken/">Ludwigsparkstadion</a><a href="/nl/stadion/msv-arena-msv-duisburg/">MSV-Arena</a><a href="/nl/stadion/prezero-arena-tsg-hoffenheim/">PreZero Arena</a><a href="/nl/stadion/vonovia-ruhrstadion-vfl-bochum/">Vonovia Ruhrstadion</a></nav></footer>
 
 <script>
 /* ============================================================
@@ -300,7 +301,7 @@ const T = {
   nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'Ik geef sterren aan elk stadion en aan de sfeer van de thuis- en uitfans bij elke wedstrijd.', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sFirst: 'eerste wedstrijd', tStad: 'Stadions', tTeams: 'Clubs',
     editbar: 'Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
-    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids.',
+    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
     hTeams: (n) => `${n} clubs gezien. Tik op een club om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'tijd volgt', capTbc: 'capaciteit volgt',
     exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling, maar ook parkeren (indien met de auto) en de service van eten en drinken. Eén score per stadion.', personal: 'Alle scores zijn mijn persoonlijke ervaring en mening, en een momentopname: ze kunnen veranderen na een nieuw bezoek of een verbouwing.',
@@ -313,14 +314,14 @@ const T = {
     ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
     voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden', skip: 'Eerst rondkijken', ovlP: 'Kies je club en zie waar jullie fans staan. Anoniem, één stem per toestel.',
-    shareTxt: (c, p) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽${p ? ` We staan op plaats ${p}.` : ''} Help mee naar nummer 1!`, pushH: 'Help je club naar boven! 🚀', pushP: (c, p) => `${p ? `${c} staat nu op plaats ${p}. ` : ''}Stuur dit naar je vrienden en je fangroepen: elke stem telt.`, waBtn: 'Deel via WhatsApp', moreBtn: 'Andere app', stadPage: 'Meer info →', kmTxt: 'heen en terug vanaf Antwerpen', guideBtn: 'Stadiongids: bereikbaarheid, sfeer & meer', guides: 'Stadiongidsen', confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
+    shareTxt: (c, p) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽${p ? ` We staan op plaats ${p}.` : ''} Help mee naar nummer 1!`, pushH: 'Help je club naar boven! 🚀', pushP: (c, p) => `${p ? `${c} staat nu op plaats ${p}. ` : ''}Stuur dit naar je vrienden en je fangroepen: elke stem telt.`, waBtn: 'Deel via WhatsApp', moreBtn: 'Andere app', stadPage: 'Meer info →', kmTxt: 'heen en terug vanaf Antwerpen', guideBtn: 'Stadiongids: bereikbaarheid, sfeer & meer', guides: 'Stadiongidsen:', confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
   en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'I rate every stadium and the atmosphere of the home and away fans at every match.', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sFirst: 'first match', tStad: 'Stadiums', tTeams: 'Teams',
     editbar: 'Rating mode on – tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
-    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', hStad: 'Tap a stadium for the matches and the stadium guide.',
+    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
     exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character, but also parking (if I came by car) and the food and drink service. One score per stadium.', personal: 'All scores are my personal experience and opinion, and a snapshot: they can change after a new visit or a renovation.',
@@ -334,14 +335,14 @@ const T = {
     ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking', close: 'Close',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with friends', skip: 'Look around first', ovlP: 'Pick your club and see how your fans rank. Anonymous, one vote per device.',
-    shareTxt: (c, p) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽${p ? ` We're in position ${p}.` : ''} Help us reach number 1!`, pushH: 'Push your club to the top! 🚀', pushP: (c, p) => `${p ? `${c} is currently in position ${p}. ` : ''}Send this to your friends and fan groups: every vote counts.`, waBtn: 'Share via WhatsApp', moreBtn: 'Other app', stadPage: 'More info →', kmTxt: 'round trip from Antwerp', guideBtn: 'Stadium guide: getting there, atmosphere & more', guides: 'Stadium guides', confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
+    shareTxt: (c, p) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽${p ? ` We're in position ${p}.` : ''} Help us reach number 1!`, pushH: 'Push your club to the top! 🚀', pushP: (c, p) => `${p ? `${c} is currently in position ${p}. ` : ''}Send this to your friends and fan groups: every vote counts.`, waBtn: 'Share via WhatsApp', moreBtn: 'Other app', stadPage: 'More info →', kmTxt: 'round trip from Antwerp', guideBtn: 'Stadium guide: getting there, atmosphere & more', guides: 'Stadium guides:', confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
     rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
   de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Ich bewerte jedes Stadion und die Stimmung der Heim- und Gästefans bei jedem Spiel.', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sFirst: 'erstes Spiel', tStad: 'Stadien', tTeams: 'Vereine',
     editbar: 'Bewertungsmodus an – tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
-    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer.',
+    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
     exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Architektur, Sicht aufs Spielfeld und Ausstrahlung, aber auch Parken (falls ich mit dem Auto kam) und der Service bei Essen und Trinken. Eine Wertung pro Stadion.', personal: 'Alle Wertungen sind meine persönliche Erfahrung und Meinung und eine Momentaufnahme: Sie können sich nach einem neuen Besuch oder einem Umbau ändern.',
@@ -355,7 +356,7 @@ const T = {
     ttBtn: 'Auf TikTok ansehen', vbH: 'Für welchen Verein bist du?', vbP: 'Jetzt in der Fan-Tabelle abstimmen', close: 'Schließen',
     voteH: 'Für welchen Verein bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen', skip: 'Erst umschauen', ovlP: 'Wähle deinen Verein und sieh, wo eure Fans stehen. Anonym, eine Stimme pro Gerät.',
-    shareTxt: (c, p) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽${p ? ` Wir stehen auf Platz ${p}.` : ''} Hilf uns auf Platz 1!`, pushH: 'Bring deinen Verein nach oben! 🚀', pushP: (c, p) => `${p ? `${c} steht gerade auf Platz ${p}. ` : ''}Schick das an deine Freunde und Fan-Gruppen: jede Stimme zählt.`, waBtn: 'Per WhatsApp teilen', moreBtn: 'Andere App', stadPage: 'Mehr Infos →', kmTxt: 'hin und zurück ab Antwerpen', guideBtn: 'Stadionführer: Anreise, Stimmung & mehr', guides: 'Stadionführer', confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
+    shareTxt: (c, p) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽${p ? ` Wir stehen auf Platz ${p}.` : ''} Hilf uns auf Platz 1!`, pushH: 'Bring deinen Verein nach oben! 🚀', pushP: (c, p) => `${p ? `${c} steht gerade auf Platz ${p}. ` : ''}Schick das an deine Freunde und Fan-Gruppen: jede Stimme zählt.`, waBtn: 'Per WhatsApp teilen', moreBtn: 'Andere App', stadPage: 'Mehr Infos →', kmTxt: 'hin und zurück ab Antwerpen', guideBtn: 'Stadionführer: Anreise, Stimmung & mehr', guides: 'Stadionführer:', confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
     rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
@@ -397,6 +398,7 @@ const R = { stadium: {}, match: {}, away: {} };
 let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
+const niceName = (s) => esc(s).replace(/([a-zäöü])([A-Z])/g, '$1<wbr>$2').replace(/([a-zäöü])(stadion)/g, '$1&shy;$2');
 const fmt2 = (x) => (lang === 'en' ? x.toFixed(2) : x.toFixed(2).replace('.', ','));
 const fmt = (x) => (lang === 'en' ? x.toFixed(1) : x.toFixed(1).replace('.', ','));
 const fmtS = (x) => (Math.round(x * 10) % 10 ? fmt(x) : String(Math.round(x)));
@@ -499,7 +501,7 @@ ${empty ? `<p>${L().none}</p>` : ''}`;
   listEl.innerHTML = rankView === 'stad'
     ? stad.map(({ i, s }, n) => `<div class="rank">
 <div class="pos">${n + 1}</div>
-<div class="info"><p class="k">${esc(i.kicker)}</p><h3>${esc(tr(i.title)).replace(/([a-zäöü])([A-Z])/g, '$1<wbr>$2')}</h3>
+<div class="info"><p class="k">${esc(i.kicker)}</p><h3>${niceName(tr(i.title))}</h3>
 <p class="sub">${L().stadium} ${s.st ? fmtS(s.st) + '★' : '–'} · ${L().home} ${s.nSf ? fmt(s.avg) + '★' : '–'}${s.nSf ? ` (${n1(s.nSf)})` : ''}</p>${noteHtml(i.key)}${PAGES[i.key] ? `<a class="pg" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/">${L().stadPage}</a>` : ''}</div>
 <div class="tot">${fmt2(s.total)}<small>${L().of5}</small></div>
 </div>`).join('')
@@ -609,7 +611,7 @@ function render() {
     return `<article class="card ${isOpen ? 'open' : ''}">
 <button type="button" class="head" data-id="${esc(i.id)}" aria-expanded="${isOpen}">
 <div class="badge"><b>${n}</b><small>${n === 1 ? L().match : L().matches}</small></div>
-<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${esc(i.title)}</h3><p class="sub">${esc(i.sub())}${i.key && stadiumScore(i.key).total ? ` · <span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}</p>${i.key && typeof KM !== 'undefined' && KM[i.key] ? `<p class="km">🚗 ±${KM[i.key]} km ${L().kmTxt}</p>` : ''}${noteHtml(i.key)}</div>
+<div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${i.key ? niceName(i.title) : esc(i.title)}</h3><p class="sub">${esc(i.sub())}</p>${i.key && (stadiumScore(i.key).total || KM[i.key]) ? `<p class="meta2">${stadiumScore(i.key).total ? `<span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}${KM[i.key] ? `<span>🚗 ±${KM[i.key]} km</span>` : ''}</p>` : ''}${noteHtml(i.key)}</div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
 ${isOpen ? `<div class="matches">${i.key && PAGES[i.key] ? `<a class="guide" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/"><span aria-hidden="true">📖</span><span>${L().guideBtn}</span><span aria-hidden="true">→</span></a>` : ''}${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${i.list.map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}</div>` : ''}

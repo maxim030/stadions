@@ -40,7 +40,7 @@ mean = lambda l: sum(l) / len(l) if l else 0
 shrink = lambda l, m: (sum(l) + m) / (len(l) + 1) if l else 0
 mid = lambda m: m[0] + '|' + m[6]
 friendly = lambda m: 'oefenmatch' in m[7].lower()
-soft = lambda s: re.sub(r'([a-zäöü])([A-Z])', r'\1<wbr>\2', e(s))
+soft = lambda s: re.sub(r'([a-zäöü])(stadion)', r'\1&shy;\2', re.sub(r'([a-zäöü])([A-Z])', r'\1<wbr>\2', e(s)))
 pdate = lambda s: datetime.date(int(s[6:]), int(s[3:5]), int(s[:2]))
 
 
@@ -171,7 +171,7 @@ a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 .langs a{min-width:40px;text-align:center;padding:6px 10px;border-radius:999px;text-decoration:none;color:#9AA4B2;font-weight:700;font-size:13px}
 .langs a[aria-current]{background:#262D38;color:#F5C542}
 .k{margin:26px 0 6px;color:#FF6B61;font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
-h1{overflow-wrap:break-word;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
+h1{overflow-wrap:break-word;hyphens:manual;-webkit-hyphens:manual;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,8.5vw,48px);line-height:1.05;margin:0 0 10px}
 h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-height:1.2;margin:40px 0 14px}
 .meta{color:#9AA4B2;margin:0 0 22px;font-size:15px}
 .score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
