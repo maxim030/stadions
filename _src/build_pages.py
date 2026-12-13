@@ -313,7 +313,7 @@ def page(k, lang):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="back" href="/?lang={lang}" onclick="if(document.referrer.indexOf(location.host)>-1&&history.length>1){{history.back();return false}}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
+<div class="top"><a class="back" href="/?lang={lang}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
 <h1>{soft(nm)}</h1>
 <p class="meta">{L['meta'](P, today)}</p>
