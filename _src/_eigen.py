@@ -271,50 +271,51 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'way. Hoffenheim is really just a small village. Luckily the travelling Union Berlin fans livened '
                'things up. They treated the stadium to a proper show, with loud support and a packed, buzzing away '
                'end.'},
- 'bpk': {'nl': 'Juist naast het stadion ligt een hotel dat helemaal in het teken van Borussia Mönchengladbach staat. '
-               'Themakamers in de clubkleuren, een ontbijt in dezelfde stijl en zelfs echte trofeeën om je heen. Echt '
-               'leuk gedaan! Je moet er wel minstens twee nachten boeken, maar dat is meteen de ideale gelegenheid om '
-               'er nog een andere wedstrijd bij te pakken 😉 Verblijf je daar, dan is parkeren heel gemakkelijk. Kom je '
-               'gewoon voor de wedstrijd, dan wordt het lastiger. Soms stond ik zonder problemen op mijn plek, maar ik '
-               'heb ook al eens 1 uur en 45 minuten staan aanschuiven.\n'
+ 'bpk': {'nl': 'Het Borussia-Park ligt net buiten het centrum van Mönchengladbach. Van buiten valt het nog mee, maar '
+               'eens binnen besef je pas hoe groot het is. Een echt Duits voetbalstadion met een massale Nordkurve en '
+               'een publiek dat er vanaf de eerste minuut volledig voor gaat.\n'
                '\n'
-               'Gelukkig ligt vlak voor het stadion een grote biergarten. Ook bij frisser weer is het daar goed '
-               'vertoeven tussen de supporters in groen, wit en zwart, met een goed glas bier in de hand. Binnen merk '
-               'je pas hoe groot het Borussia-Park eigenlijk is. Een echt Duits voetbalstadion met een massale '
-               'Nordkurve en een publiek dat er vanaf de eerste minuut volledig voor gaat. Hotel naast de deur, '
-               'biergarten vooraf en een kolkende tribune. Wat wil je nog meer?',
-         'de': 'Direkt neben dem Stadion liegt ein Hotel, das komplett im Zeichen von Borussia Mönchengladbach steht. '
-               'Themenzimmer in den Vereinsfarben, ein Frühstück im selben Stil und sogar echte Trophäen um dich '
-               'herum. Richtig schön gemacht! Du musst allerdings mindestens zwei Nächte buchen, aber das ist gleich '
-               'die perfekte Gelegenheit, noch ein anderes Spiel mitzunehmen 😉 Wenn du dort übernachtest, ist Parken '
-               'ein Kinderspiel. Kommst du nur zum Spiel, wird es schwieriger. Manchmal stand ich ohne Probleme auf '
-               'meinem Platz, aber ich habe auch schon mal 1 Stunde und 45 Minuten im Stau gestanden.\n'
+               'Vlak voor het stadion ligt een grote biergarten. Ook bij frisser weer is het daar goed vertoeven '
+               'tussen de supporters, met een goed glas bier in de hand. Zo kom je al helemaal in de stemming voor je '
+               'naar binnen gaat.\n'
                '\n'
-               'Zum Glück gibt es direkt vor dem Stadion einen großen Biergarten. Auch bei kühlerem Wetter lässt es '
-               'sich dort gut aushalten zwischen den Fans in Grün, Weiß und Schwarz, mit einem guten Bier in der Hand. '
-               'Drinnen merkst du erst, wie groß der Borussia-Park eigentlich ist. Ein echtes deutsches Fußballstadion '
-               'mit einer riesigen Nordkurve und einem Publikum, das ab der ersten Minute voll mitgeht. Hotel nebenan, '
-               'Biergarten vorher und eine brodelnde Kurve. Was will man mehr?',
-         'en': 'Right next to the stadium there’s a hotel that’s completely dedicated to Borussia Mönchengladbach. '
-               'Themed rooms in the club colours, a breakfast in the same style and even real trophies all around you. '
-               'Really nicely done! You do have to book at least two nights, but that’s the perfect excuse to catch '
-               'another match while you’re there 😉 If you stay there, parking is a breeze. If you’re only coming for '
-               'the match, it gets trickier. Sometimes I parked without any trouble, but I’ve also been stuck in a '
-               'queue for an hour and 45 minutes.\n'
+               'Parkeren is wel een verhaal apart. Soms stond ik zonder problemen op mijn plek, maar ik heb ook al '
+               'eens 1 uur en 45 minuten staan aanschuiven. Ik heb er ook al eens in het hotel naast het stadion '
+               'overnacht. Dan ben je van dat gedoe met de auto verlost.',
+         'de': 'Der Borussia-Park liegt etwas außerhalb des Zentrums von Mönchengladbach. Von außen wirkt er noch '
+               'harmlos, aber drinnen merkst du erst, wie groß er ist. Ein echtes deutsches Fußballstadion mit einer '
+               'riesigen Nordkurve und einem Publikum, das ab der ersten Minute voll dabei ist.\n'
                '\n'
-               'Luckily there’s a big beer garden right in front of the stadium. Even when it’s chilly it’s a nice '
-               'place to hang out among the fans in green, white and black, with a good beer in your hand. Once inside '
-               'you realise how big Borussia-Park really is. A proper German football stadium with a massive Nordkurve '
-               'and a crowd that goes all in from the first minute. Hotel next door, beer garden before kick-off and a '
-               'roaring stand. What more could you want?',
-         'tip': {'nl': 'Slaap je in het hotel op een koude dag, reken er dan niet op dat je voor of na de wedstrijd '
-                       'kan opwarmen met een drankje in de hotellounge. Die wordt rond de wedstrijd volledig afgehuurd '
-                       'voor VIP-gasten.',
-                 'de': 'Übernachtest du an einem kalten Tag im Hotel, rechne nicht damit, dass du dich vor oder nach '
-                       'dem Spiel mit einem Getränk in der Hotellounge aufwärmen kannst. Die ist rund ums Spiel '
-                       'komplett für VIP-Gäste reserviert.',
-                 'en': 'Staying at the hotel on a cold day? Don’t count on warming up with a drink in the hotel lounge '
-                       'before or after the match. Around matches it’s fully booked out for VIP guests.'}},
+               'Direkt vor dem Stadion gibt es einen großen Biergarten. Auch bei kühlerem Wetter lässt es sich dort '
+               'zwischen den Fans gut aushalten, mit einem guten Bier in der Hand. So bist du schon voll in Stimmung, '
+               'bevor du reingehst.\n'
+               '\n'
+               'Parken ist allerdings eine Geschichte für sich. Manchmal stand ich ohne Probleme auf meinem Platz, '
+               'aber ich habe auch schon mal 1 Stunde und 45 Minuten im Stau gestanden. Ich habe auch schon im Hotel '
+               'direkt neben dem Stadion übernachtet. Dann bist du den ganzen Stress mit dem Auto los.',
+         'en': "Borussia-Park sits just outside the centre of Mönchengladbach. From the outside it doesn't look that "
+               'big, but once inside you realise how huge it is. A real German football stadium with a massive '
+               'Nordkurve and a crowd that goes all in from the first minute.\n'
+               '\n'
+               "Right in front of the stadium there's a large beer garden. Even when it's chilly it's a great place to "
+               "hang out among the fans with a good beer in your hand. You're already in the mood before you even go "
+               'in.\n'
+               '\n'
+               "Parking is a different story. Sometimes I got to my spot without any trouble, but I've also queued for "
+               "1 hour and 45 minutes. I've also stayed at the hotel next to the stadium. Then you don't have any "
+               'hassle with the car.',
+         'tip': {'nl': 'Kom je met de auto, vertrek dan ruim op tijd. Maak je er liever een weekendje van, dan is het '
+                       'hotel naast het stadion een aanrader. Alles staat er in het teken van de club, echt leuk '
+                       'gedaan. Weet wel dat de bar van het hotel op wedstrijddagen voor VIP-gasten gebruikt wordt. '
+                       'Dan kan je daar zelf niet zitten.',
+                 'de': 'Wenn du mit dem Auto kommst, fahr rechtzeitig los. Machst du lieber ein Wochenende daraus, ist '
+                       'das Hotel neben dem Stadion zu empfehlen. Dort dreht sich alles um den Verein, wirklich schön '
+                       'gemacht. Aber Achtung, die Hotelbar wird an Spieltagen für VIP-Gäste genutzt. Dann kannst du '
+                       'dort selbst nicht sitzen.',
+                 'en': 'If you come by car, leave in good time. Fancy making a weekend of it? Then the hotel next to '
+                       'the stadium is well worth it. Everything there is themed around the club, really nicely done. '
+                       "Just know that the hotel bar is used for VIP guests on matchdays, so you can't sit there "
+                       'yourself then.'}},
  'fws': {'nl': 'Wat was ik blij dat ik een hotel vlak bij het Fritz-Walter-Stadion had geboekt. Vanuit mijn kamer zag '
                'ik zelfs al een stukje van het stadion. Het ligt bovenop de Betzenberg, midden in een woonwijk, en '
                'parkeren in de buurt is daar echt een ramp. Dan is het goud waard als je gewoon te voet naar het '
