@@ -232,4 +232,40 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                  'de': 'Hast du einen Platz ganz oben, hol dir vorher unten dein Essen und Trinken. Oben gibt es keine Stände oder Bars, Bier und Bratwurst bekommst du also nur unten. Nimm alles '
                        'gleich mit nach oben, dann verpasst du nichts von dem, was auf dem Betzenberg passiert.',
                  'en': 'If you’ve got a seat high up, get your food and drinks downstairs first. There are no stands or bars up top, so beer and bratwurst are only available below. Take everything '
-                       'up with you straight away, and you won’t miss a thing of what happens on the Betzenberg.'}}}
+                       'up with you straight away, and you won’t miss a thing of what happens on the Betzenberg.'}},
+ 'lps': {'nl': 'Het vernieuwde Ludwigsparkstadion ligt in een soort kom aan de rand van Saarbrücken. Je zit er overal dicht op het veld, en dat merk je. Maar de wedstrijd tegen Hansa Rostock eind '
+               'augustus vergeet ik nooit meer.\n'
+               '\n'
+               'Die middag stond volledig in het teken van een supporter van Hansa die enkele maanden eerder bij een ongeluk in dit stadion om het leven kwam. De fans uit Rostock waren allemaal in '
+               'het zwart gekleed. Geen gewone spandoeken, enkel één zwart doek met ‘Ruhe in Frieden’. Ook de thuisfans en de ultras van Saarbrücken lieten zich van hun beste kant zien. Hun '
+               'fanvertegenwoordigers brachten een bloemenkrans naar het uitvak, die werd neergelegd op de plek van het ongeluk. Daarna bleef het in beide vakken negentien minuten lang muisstil, uit '
+               'respect. Geen gezang, geen trommels. Enkel het geluid van de bal en de spelers. Een prachtig en waardig moment van herdenken.\n'
+               '\n'
+               'Na die negentien minuten barstten de thuisfans los en hoorde je meteen hoe goed de akoestiek hier is. De fans van Rostock bleven de hele wedstrijd zonder georganiseerde support. Op '
+               'het veld won Hansa met 2-4, maar de uitslag was die dag bijzaak. Ik ben naar huis gegaan met het gevoel dat rivaliteit soms helemaal kan wijken voor menselijkheid en solidariteit.',
+         'de': 'Das neu gebaute Ludwigsparkstadion liegt in einer Art Mulde am Stadtrand von Saarbrücken. Du sitzt überall nah am Spielfeld, und das merkt man. Aber das Spiel gegen Hansa Rostock '
+               'Ende August werde ich nie vergessen.\n'
+               '\n'
+               'Der Nachmittag stand ganz im Zeichen eines Hansa-Fans, der einige Monate zuvor bei einem Unglück in diesem Stadion ums Leben gekommen war. Die Fans aus Rostock waren alle in Schwarz '
+               'gekleidet. Keine normalen Banner, nur ein schwarzes Tuch mit „Ruhe in Frieden“. Auch die Heimfans und die Ultras aus Saarbrücken haben sich von ihrer besten Seite gezeigt. Ihre '
+               'Fanvertreter brachten einen Blumenkranz zum Gästeblock, der an der Stelle des Unglücks niedergelegt wurde. Danach blieb es in beiden Blöcken neunzehn Minuten lang mucksmäuschenstill, '
+               'aus Respekt. Kein Gesang, keine Trommeln. Nur das Geräusch des Balls und der Spieler. Ein wunderschöner und würdiger Moment des Gedenkens.\n'
+               '\n'
+               'Nach diesen neunzehn Minuten legten die Heimfans los und man hörte sofort, wie gut die Akustik hier ist. Die Rostocker Fans blieben das ganze Spiel über ohne organisierten Support. '
+               'Auf dem Platz gewann Hansa mit 4:2, aber das Ergebnis war an diesem Tag Nebensache. Ich bin mit dem Gefühl nach Hause gefahren, dass Rivalität manchmal komplett hinter Menschlichkeit '
+               'und Solidarität zurücktreten kann.',
+         'en': 'The renovated Ludwigsparkstadion sits in a kind of bowl on the edge of Saarbrücken. You’re close to the pitch everywhere, and you can feel it. But the match against Hansa Rostock at '
+               'the end of August is one I’ll never forget.\n'
+               '\n'
+               'That afternoon was all about a Hansa fan who had lost his life in an accident in this stadium a few months earlier. The Rostock fans were all dressed in black. No regular banners, '
+               'just one black cloth reading ‘Ruhe in Frieden’ (rest in peace). The home fans and the Saarbrücken ultras also showed their very best side. Their fan representatives brought a wreath '
+               'of flowers to the away end, which was laid at the spot of the accident. After that, both ends stayed completely silent for nineteen minutes, out of respect. No singing, no drums. '
+               'Just the sound of the ball and the players. A beautiful and dignified moment of remembrance.\n'
+               '\n'
+               'After those nineteen minutes the home fans erupted and you could immediately hear how good the acoustics are here. The Rostock fans stayed without organised support for the whole '
+               'match. On the pitch Hansa won 4-2, but the result was secondary that day. I went home feeling that rivalry can sometimes step aside completely for humanity and solidarity.',
+         'tip': {'nl': 'Neem wat cash mee. Buiten het stadion kon ik mijn drinken en braadworst enkel met cash betalen. Binnen kan je wel met je kaart betalen. Een fanshop is er in het stadion zelf '
+                       'niet.',
+                 'de': 'Nimm etwas Bargeld mit. Draußen vor dem Stadion konnte ich Getränke und Bratwurst nur bar bezahlen. Drinnen geht es auch mit Karte. Einen Fanshop gibt es im Stadion selbst '
+                       'nicht.',
+                 'en': 'Bring some cash. Outside the stadium I could only pay for my drinks and bratwurst in cash. Inside you can pay by card. There’s no club shop in the stadium itself.'}}}
