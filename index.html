@@ -41,6 +41,12 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .tabs button{flex:1 1 auto;min-height:44px;padding:0 8px;font-size:15px!important;border-radius:999px;border:0;background:transparent;color:#A9B1BD;font:inherit;font-weight:700;cursor:pointer}
 .tabs button[aria-selected="true"]{background:#F5C542;color:#161D27}
 .hint{margin:0 0 20px;font-size:16px;color:#A9B1BD}
+.gbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:15px 18px;border-radius:16px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.5);color:#F5C542;font-weight:700;font-size:18px;text-decoration:none}.gbar span:nth-child(2){flex:1}.gbar small{display:block;color:#C9CFD8;font-weight:400;font-size:14px;margin-top:2px;line-height:1.35}.gbar:hover{background:rgba(245,197,66,.2)}
+.hint .small{margin:0;font-size:15px}
+.dmap{background:#1F2733;border:1px solid #2A3340;border-radius:20px;padding:14px;margin:0 0 12px}.dmap svg{display:block;width:100%;height:auto}.dmap circle{stroke:#161D27;stroke-width:1.5;cursor:pointer}.dmap circle.H{fill:#F5C542}.dmap circle.A{fill:#6EC1FF}.dmap circle.sel{stroke:#fff;stroke-width:2.5}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#C9CFD8;margin:10px 4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mapsel{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid #39424F;background:#252E3B;color:#E9ECF1;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}.mapsel span:last-child{color:#F5C542;flex:none}
+
 .list{display:flex;flex-direction:column;gap:12px;padding-bottom:80px}
 .card{border-radius:16px;background:#2A3340;border:1px solid #252D3A;overflow:hidden}
 .card.open{border-color:#F5C542}
@@ -204,7 +210,7 @@ DUITSEVOETBALBELEVING
 <button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
 <div class="editbar" id="editbar" hidden><span data-t="editbar">Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div>
-<p class="hint" id="hint"></p>
+<div class="hint" id="hint"></div>
 <div class="list" id="list"></div>
 </main>
 
@@ -307,7 +313,7 @@ const T = {
   nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'Ik geef sterren aan elk stadion en aan de sfeer van de thuis- en uitfans bij elke wedstrijd.', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sKm: 'km onderweg', tStad: 'Stadions', tTeams: 'Clubs',
     editbar: 'Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
-    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
+    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', gbT: 'Stadiongids', gbS: 'Alle stadions met mijn ervaring, tips en bereikbaarheid', hStad2: 'Tik op een stadion voor de wedstrijden. 🚗 = afstand heen en terug vanaf Antwerpen.', mapH: 'Thuis gezien', mapA: 'Enkel als uitploeg', mapTap: 'Tik op een bolletje of kies hieronder een club.', mapGo: 'Toon wedstrijden ↓', hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
     hTeams: (n) => `${n} clubs gezien. Tik op een club om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'tijd volgt', capTbc: 'capaciteit volgt',
     exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling, maar ook parkeren (indien met de auto) en de service van eten en drinken. Eén score per stadion.', personal: 'Alle scores zijn mijn persoonlijke ervaring en mening, en een momentopname: ze kunnen veranderen na een nieuw bezoek of een verbouwing.',
@@ -327,7 +333,7 @@ const T = {
   en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'I rate every stadium and the atmosphere of the home and away fans at every match.', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sKm: 'km on the road', tStad: 'Stadiums', tTeams: 'Teams',
     editbar: 'Rating mode on – tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
-    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
+    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', gbT: 'Stadium guide', gbS: 'Every stadium with my experience, tips and how to get there', hStad2: 'Tap a stadium for the matches. 🚗 = round-trip distance from Antwerp.', mapH: 'Seen at home', mapA: 'Only seen away', mapTap: 'Tap a dot or pick a team below.', mapGo: 'Show matches ↓', hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
     exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character, but also parking (if I came by car) and the food and drink service. One score per stadium.', personal: 'All scores are my personal experience and opinion, and a snapshot: they can change after a new visit or a renovation.',
@@ -348,7 +354,7 @@ const T = {
   de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Ich bewerte jedes Stadion und die Stimmung der Heim- und Gästefans bei jedem Spiel.', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sKm: 'km unterwegs', tStad: 'Stadien', tTeams: 'Vereine',
     editbar: 'Bewertungsmodus an – tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
-    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
+    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', gbT: 'Stadionführer', gbS: 'Alle Stadien mit meinem Eindruck, Tipps und der Anreise', hStad2: 'Tippe auf ein Stadion für die Spiele. 🚗 = Strecke hin und zurück ab Antwerpen.', mapH: 'Zu Hause gesehen', mapA: 'Nur auswärts gesehen', mapTap: 'Tippe auf einen Punkt oder wähle unten einen Verein.', mapGo: 'Spiele anzeigen ↓', hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
     exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Architektur, Sicht aufs Spielfeld und Ausstrahlung, aber auch Parken (falls ich mit dem Auto kam) und der Service bei Essen und Trinken. Eine Wertung pro Stadion.', personal: 'Alle Wertungen sind meine persönliche Erfahrung und Meinung und eine Momentaufnahme: Sie können sich nach einem neuen Besuch oder einem Umbau ändern.',
@@ -467,6 +473,9 @@ const stadiumItems = Object.keys(S).map((k) => {
 
 // Buitenlandse ploegen niet tonen bij Ploegen (wel bij Stadions)
 const BUITENLAND = ['AS Roma', 'Club Brugge', 'FK Qäbälä'];
+const DEMAP = {w:330,h:447,d:'M132,429L126,425L120,421L118,421L109,422L108,419L106,418L105,419L100,415L98,415L96,415L94,417L92,420L93,421L94,422L98,421L98,423L95,424L94,425L93,425L90,424L85,424L81,426L75,427L67,426L64,425L63,424L61,421L62,415L64,407L64,402L63,398L64,393L68,386L70,379L71,371L72,366L75,362L82,353L83,352L83,347L81,346L78,345L71,343L64,342L61,341L59,337L57,337L54,338L50,339L47,338L45,338L44,339L43,335L41,334L39,334L37,334L36,336L35,337L33,336L29,329L28,327L27,326L26,323L23,320L21,320L19,320L19,316L20,311L22,309L23,307L24,305L25,303L24,300L23,300L19,298L16,296L14,294L12,290L11,287L11,283L11,282L11,281L13,276L20,271L19,266L19,263L18,261L14,261L13,259L13,258L16,255L13,253L11,250L7,247L7,246L9,238L7,235L6,234L3,233L2,232L2,230L2,230L5,230L6,229L12,224L12,223L11,222L10,222L10,221L10,219L13,212L14,209L14,207L14,205L12,201L10,198L10,196L9,195L5,189L5,187L7,185L10,184L11,183L13,182L18,184L20,186L22,184L25,184L33,181L35,179L35,177L32,174L32,172L33,171L34,170L35,169L37,168L42,164L43,160L44,157L44,154L43,152L41,150L40,151L37,151L34,149L32,147L32,146L32,144L33,143L32,142L32,141L34,140L43,140L44,139L44,133L47,125L49,121L49,119L49,108L50,103L48,100L45,98L45,92L46,87L50,82L53,80L65,79L78,80L84,88L82,92L85,94L87,94L88,90L89,86L90,85L94,88L96,90L96,97L97,87L96,81L97,75L99,71L100,69L110,72L121,70L125,73L134,85L137,87L141,88L136,85L125,70L121,68L116,68L113,66L111,64L110,62L110,48L108,45L106,45L104,46L101,46L100,42L101,40L108,38L112,36L112,32L109,29L106,23L102,17L102,11L109,11L110,12L120,14L123,17L126,17L131,15L135,14L137,15L139,16L140,17L145,18L147,20L150,24L150,29L147,33L144,36L154,35L155,37L157,39L162,37L175,44L183,41L185,41L187,46L185,52L178,58L179,62L182,63L188,62L199,65L201,64L209,56L213,54L224,53L226,49L231,46L233,43L240,36L248,37L252,38L257,39L261,46L271,54L281,54L285,61L286,71L289,74L292,75L300,77L300,79L301,84L302,87L306,103L306,107L304,113L301,117L298,120L296,123L296,126L300,131L309,139L313,146L311,151L311,155L311,158L313,160L315,161L316,164L316,167L316,169L318,171L317,174L316,178L315,181L312,185L313,189L315,193L317,195L317,197L316,201L317,203L323,206L324,208L325,211L327,218L325,227L323,232L320,239L319,241L318,242L317,243L314,242L313,240L313,237L312,237L311,235L310,233L309,232L304,231L302,230L301,231L300,232L301,234L302,235L304,237L298,240L294,242L291,243L287,246L280,248L275,249L274,250L272,254L271,255L270,254L269,254L268,254L266,256L265,256L262,260L256,261L255,263L254,265L253,266L251,265L247,264L245,266L243,266L239,267L236,269L233,273L231,277L230,279L228,275L226,272L225,271L223,271L223,274L224,277L226,279L226,280L227,283L230,286L234,289L236,291L238,295L238,297L237,298L236,300L234,304L234,305L236,307L238,309L240,313L242,319L244,322L247,325L249,327L252,327L256,331L261,336L264,339L266,340L268,342L269,345L270,347L271,348L275,348L280,352L283,356L284,359L284,360L284,363L284,367L283,369L281,371L280,372L273,369L272,370L270,380L269,382L267,383L263,385L261,386L258,386L252,390L249,393L247,396L247,398L250,403L254,408L254,413L252,416L252,418L253,418L255,419L257,419L257,422L257,426L257,430L256,432L254,432L251,430L249,428L248,427L248,425L248,424L247,422L244,421L241,422L239,423L237,423L235,421L233,420L229,419L227,418L227,422L227,424L210,426L205,428L201,430L198,431L198,433L195,435L192,435L191,435L189,436L186,436L184,436L183,435L181,432L180,430L180,429L175,429L172,428L166,428L165,427L163,435L162,438L160,441L158,443L156,443L156,441L156,438L155,437L152,437L151,436L152,434L151,433L150,432L148,430L143,427L140,426L139,427L137,429L133,428L132,429ZM281,41L282,44L281,46L277,43L273,43L270,48L268,48L262,44L261,42L261,40L262,33L262,31L264,29L264,26L267,23L270,23L272,25L273,27L278,30L279,31L279,32L277,35L276,36L277,38L281,41ZM298,65L298,67L299,70L297,69L293,70L288,69L287,66L288,62L286,60L285,59L285,57L285,55L292,60L298,65ZM195,39L189,39L187,36L185,36L186,33L188,32L193,34L194,37L195,39ZM89,18L88,19L89,11L92,2L94,3L92,5L92,6L91,10L92,11L100,12L99,13L90,14L89,18ZM99,22L98,23L94,23L92,22L93,20L95,19L96,19L98,20L99,22Z'};
+const CLUBXY = {"1. FC Kaiserslautern": [69.9, 320.5], "1. FC Köln": [38.1, 236.0], "1. FC Magdeburg": [206.9, 168.2], "1. FC Saarbrücken": [42.6, 331.8], "1. FC Union Berlin": [275.7, 149.5], "1. FSV Mainz 05": [85.9, 289.9], "Alemannia Aachen": [10.6, 244.6], "Bayer Leverkusen": [42.6, 229.9], "Borussia Dortmund": [58.5, 204.4], "Borussia Mönchengladbach": [20.9, 222.6], "Dynamo Dresden": [282.1, 229.9], "Eintracht Frankfurt": [101.1, 284.8], "FC Augsburg": [180.6, 383.9], "FC Hansa Rostock": [223.2, 57.2], "FC Ingolstadt": [199.8, 359.6], "FC St. Pauli": [148.0, 87.8], "Fortuna Düsseldorf": [33.0, 217.5], "Hamburger SV": [145.5, 85.5], "Hannover 96": [139.5, 155.2], "Hertha BSC": [264.0, 146.7], "Karlsruher SC": [92.6, 344.3], "MSV Duisburg": [34.8, 209.0], "Preußen Münster": [64.6, 178.9], "RB Leipzig": [232.4, 212.4], "SC Freiburg": [72.0, 400.9], "SC Paderborn 07": [104.0, 190.8], "SV Darmstadt 98": [101.8, 296.7], "Schalke 04": [45.1, 201.0], "TSG Hoffenheim": [109.6, 331.8], "TSV 1860 München": [204.7, 395.8], "VfB Stuttgart": [121.7, 357.3], "VfL Bochum": [51.1, 204.4], "VfL Osnabrück": [80.5, 159.7]};
+
 const teams = {};
 base.forEach((m) => {
   [[m.home, m.h, m.a], [m.away, m.a, m.h]].forEach(([name, own, opp]) => {
@@ -607,6 +616,24 @@ function updateBanner() {
   try { off = localStorage.getItem('stadionsBannerOff') === '1'; } catch (e) {}
   document.getElementById('vbanner').hidden = !!myVote || off || tab === 'fans';
 }
+let mapSel = null;
+function guideBar() {
+  return `<a class="gbar" href="${lang === 'de' ? '' : '/' + lang}/stadion/"><span aria-hidden="true">📖</span><span>${L().gbT}<small>${L().gbS}</small></span><span aria-hidden="true">→</span></a><p class="small">${esc(L().hStad2)}</p>`;
+}
+function mapHtml() {
+  const home = new Set(base.map((m) => m.home));
+  const names = Object.keys(teams).filter((n) => CLUBXY[n]).sort((a, b) => home.has(a) - home.has(b));
+  const nh = names.filter((n) => home.has(n)).length;
+  const dots = names.map((n) => `<circle cx="${CLUBXY[n][0]}" cy="${CLUBXY[n][1]}" r="${home.has(n) ? 7 : 5.5}" class="${home.has(n) ? 'H' : 'A'}${mapSel === n ? ' sel' : ''}" data-club="${esc(n)}"><title>${esc(n)}</title></circle>`).join('');
+  let lab = '';
+  if (mapSel && CLUBXY[mapSel]) {
+    const [x, y] = CLUBXY[mapSel]; const w = Math.max(70, mapSel.length * 7 + 16); const lx = Math.min(Math.max(x, w / 2 - 4), DEMAP.w - w / 2 + 4);
+    lab = `<g pointer-events="none"><rect x="${lx - w / 2}" y="${y - 38}" width="${w}" height="24" rx="8" fill="#0F141C" stroke="#F5C542"/><text x="${lx}" y="${y - 21.5}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Archivo,sans-serif">${esc(mapSel)}</text></g>`;
+  }
+  return `<div class="dmap"><svg viewBox="-8 -8 ${DEMAP.w + 16} ${DEMAP.h + 16}" role="img" aria-label="${esc(L().mapH)} / ${esc(L().mapA)}"><path d="${DEMAP.d}" fill="#2F3A4A" stroke="#4A5668" stroke-width="1.2" stroke-linejoin="round"/>${dots}${lab}</svg>
+<div class="leg"><span><i style="background:#F5C542"></i>${L().mapH} (${nh})</span><span><i style="background:#6EC1FF"></i>${L().mapA} (${names.length - nh})</span></div>
+${mapSel ? `<button type="button" class="mapsel" data-go="${esc(mapSel)}"><span>${esc(mapSel)}</span><span>${L().mapGo}</span></button>` : ''}</div><p class="small">${esc(L().mapTap)}</p>`;
+}
 function render() {
   if (typeof totKm === 'function') totKm();
   updateBanner();
@@ -617,7 +644,7 @@ function render() {
   if (tab === 'ranking') return renderRanking();
   if (tab === 'fans') { renderFans(false); loadFans(); F.timer = setInterval(loadFans, 30000); return; }
   const items = tab === 'stadions' ? stadiumItems : teamItems;
-  document.getElementById('hint').textContent = tab === 'stadions' ? L().hStad : L().hTeams(teamItems.length);
+  document.getElementById('hint').innerHTML = tab === 'stadions' ? guideBar() : mapHtml();
   listEl.innerHTML = items.map((i) => {
     const isOpen = open === i.id;
     const n = i.list.length;
@@ -725,6 +752,15 @@ document.getElementById('editOff').addEventListener('click', () => {
 });
 
 document.getElementById('hint').addEventListener('click', (e) => {
+  const dot = e.target.closest('circle[data-club]');
+  if (dot) { mapSel = dot.dataset.club; document.getElementById('hint').innerHTML = mapHtml(); return; }
+  const go = e.target.closest('.mapsel');
+  if (go) {
+    open = 't:' + go.dataset.go; showAll = null; render();
+    const c = [...listEl.querySelectorAll('.head')].find((h) => h.dataset.id === open);
+    if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
   const b = e.target.closest('#rankSeg button');
   if (!b) return;
   rankView = b.dataset.v; renderRanking();

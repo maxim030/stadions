@@ -332,10 +332,107 @@ def page(k, lang):
 <div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="/?lang={lang}#fans">{L['voteBtn']}</a></div>
 <h2>{L['others']}</h2>
 <div class="others" id="others">{others}</div>
+<p style="margin-top:18px"><a class="cta" href="{PREFIX[lang]}/stadion/">📖 {OVT[lang]['all']}</a></p>
 <p style="margin-top:24px"><a href="/?lang={lang}#ranking">{L['back']}</a></p>
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
 <script>{live(k, lang)}</script>
+</body>
+</html>
+"""
+
+
+COL = {'sip': ('#FDE100', '#111111'), 'msa': ('#E30613', '#FFFFFF'), 'vel': ('#004D9D', '#FFFFFF'), 'msv': ('#00519E', '#FFFFFF'),
+       'bpk': ('#111111', '#00A651'), 'rhe': ('#ED1C24', '#FFFFFF'), 'boc': ('#005CA9', '#FFFFFF'), 'mew': ('#C3141E', '#FFFFFF'),
+       'lps': ('#005BA1', '#111111'), 'fws': ('#E2001A', '#FFFFFF'), 'ksc': ('#00428E', '#FFFFFF'), 'tsg': ('#1961B5', '#FFFFFF'),
+       'tiv': ('#111111', '#FFD500')}
+OVT = {
+ 'de': dict(all='Alle Stadionführer', h1='Stadionführer', title='Stadionführer: alle deutschen Stadien, die ich besucht habe',
+            desc=f'{N} deutsche Fußballstadien mit meiner persönlichen Bewertung, Tipps, Anreise mit Bus & Bahn und allen Spielen, die ich dort gesehen habe.',
+            intro=f'Alle {N} Stadien, die ich besucht habe, sortiert nach meinem Ranking. Tippe auf ein Stadion für meinen Eindruck, Tipps und die Anreise.',
+            x=lambda n: f'{n}× dort', back='Zur Startseite'),
+ 'nl': dict(all='Alle stadiongidsen', h1='Stadiongids', title='Stadiongids: alle Duitse stadions die ik bezocht',
+            desc=f'{N} Duitse voetbalstadions met mijn persoonlijke beoordeling, tips, bereikbaarheid met bus en trein en alle wedstrijden die ik er zag.',
+            intro=f'Alle {N} stadions die ik bezocht, volgens mijn ranking. Tik op een stadion voor mijn ervaring, tips en hoe je er geraakt.',
+            x=lambda n: f'{n}× geweest', back='Naar de startpagina'),
+ 'en': dict(all='All stadium guides', h1='Stadium guide', title='Stadium guide: every German stadium I have visited',
+            desc=f'{N} German football stadiums with my personal rating, tips, how to get there by public transport and every match I saw there.',
+            intro=f'All {N} stadiums I have visited, in order of my ranking. Tap a stadium for my experience, tips and how to get there.',
+            x=lambda n: f'{n}× visited', back='Back to home'),
+}
+OV_CSS = """.intro{font-size:17px;color:#D5DBE3;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#1F2733;border:1px solid #2A3340;text-decoration:none;color:#E9ECF1;transition:transform .15s}
+.g:active{transform:scale(.97)}
+.gh{position:relative;height:86px;background:repeating-linear-gradient(115deg,var(--a) 0 18px,var(--b) 18px 26px);}
+.gh::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(22,29,39,.55))}
+.gh svg{position:absolute;right:8px;bottom:6px;width:66px;opacity:.95;z-index:1}
+.rk{position:absolute;left:10px;top:8px;z-index:1;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:#161D27;color:#F5C542;font-family:'Archivo Black',sans-serif;font-size:16px;display:flex;align-items:center;justify-content:center}
+.gb{padding:11px 12px 13px;display:flex;flex-direction:column;flex:1}
+.gk{margin:0;color:#FF6B61;font-weight:700;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;line-height:1.3}
+.g h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;line-height:1.15;margin:4px 0 2px;overflow-wrap:break-word;hyphens:manual}
+.gc{margin:0;color:#9AA4B2;font-size:13px}
+.gs{margin:auto 0 0;padding-top:10px;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:#C9D1D9}
+.gs b{color:#F5C542;font-size:15px}
+.g.first{grid-column:1/-1}.g.first .gh{height:110px}.g.first h3{font-size:22px}.g.first .gh svg{width:96px}
+@media (min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}"""
+BOWL = '<svg viewBox="0 0 100 52" aria-hidden="true"><ellipse cx="50" cy="30" rx="47" ry="19" fill="#161D27" stroke="#fff" stroke-width="3"/><ellipse cx="50" cy="31" rx="29" ry="10" fill="#2E7D46" stroke="#fff" stroke-width="2"/><line x1="50" y1="21" x2="50" y2="41" stroke="#fff" stroke-width="1.5"/><path d="M6 24 L12 6 M94 24 L88 6 M30 13 L32 2 M70 13 L68 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
+OV_JS = """(()=>{const D=__D__;const SB='https://orciotkstclbqgahyozi.supabase.co',K='sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
+const h={apikey:K,Authorization:'Bearer '+K};const f=(n,d)=>{const s=n.toFixed(d);return D.lang==='en'?s:s.replace('.',',')};
+const mean=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:0;const shrink=(l,m)=>l.length?(l.reduce((a,b)=>a+b,0)+m)/(l.length+1):0;
+Promise.all(['stadium_ratings','match_ratings'].map(t=>fetch(SB+'/rest/v1/'+t+'?select=*',{headers:h}).then(r=>r.ok?r.json():Promise.reject()))).then(([a,b])=>{
+if(!a.length)return;const RS={},RM={};a.forEach(r=>RS[r.stadium]=+r.stars);b.forEach(r=>RM[r.match_id]=+r.stars);
+const all=mean(Object.values(RM)),sc={};D.keys.forEach(k=>{const sf=D.mids.filter(m=>m[1]===k&&!m[2]).map(m=>RM[m[0]]).filter(Boolean);const p=[RS[k]||0,shrink(sf,all)].filter(Boolean);sc[k]=p.length?p.reduce((x,y)=>x+y,0)/p.length:0});
+const g=document.getElementById('grid');const order=D.keys.filter(k=>sc[k]).sort((x,y)=>sc[y]-sc[x]);
+order.forEach((k,i)=>{const c=g.querySelector('[data-k="'+k+'"]');if(!c)return;c.querySelector('.rk').textContent=i+1;c.querySelector('.gs b').textContent=f(sc[k],2);c.classList.toggle('first',i===0);g.appendChild(c)});
+}).catch(()=>{})})();"""
+
+
+def overview(lang):
+    L, O = T[lang], OVT[lang]
+    cards = []
+    for i, k in enumerate(order):
+        st = S[k]
+        n = len([m for m in M if m[6] == k])
+        city = CITY[lang].get(st['city'], st['city'])
+        a, b = COL[k]
+        cards.append(f'<a class="g{" first" if i == 0 else ""}" data-k="{k}" href="{path(k, lang)}" style="--a:{a};--b:{b}">'
+                     f'<div class="gh"><span class="rk">{i + 1}</span>{BOWL}</div>'
+                     f'<div class="gb"><p class="gk">{e(CLUB[k])}</p><h3>{soft(st["name"])}</h3><p class="gc">{e(city)}</p>'
+                     f'<p class="gs"><span><b>{num(score[k]["total"], 2, lang)}</b> ★</span><span>{O["x"](n)}</span>'
+                     + (f'<span>🚗 {KM[k]} km</span>' if k in KM else '') + '</p></div></a>')
+    ou = lambda l: f'{BASE}{PREFIX[l]}/stadion/'
+    langs = ''.join(f'<a href="{PREFIX[l]}/stadion/" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else '') + f' title="{T[l]["langName"]}">{l.upper()}</a>' for l in LANGS)
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{ou(l)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{ou("en")}">'
+    D = {'lang': lang, 'keys': order, 'mids': [[mid(m), m[6], friendly(m)] for m in M]}
+    js = OV_JS.replace('__D__', json.dumps(D, ensure_ascii=False))
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(O['title'])}</title>
+<meta name="description" content="{e(O['desc'])}">
+<link rel="canonical" href="{ou(lang)}">
+{alt}
+<meta property="og:title" content="{e(O['title'])}">
+<meta property="og:description" content="{e(O['desc'])}">
+<meta property="og:url" content="{ou(lang)}">
+<meta name="theme-color" content="#161D27">
+<link rel="icon" type="image/png" href="/icon-192.png">
+{FONTS}
+<style>{CSS}{OV_CSS}</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="back" href="/?lang={lang}">← {O['back']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
+<p class="k">Duitse Voetbalbeleving</p>
+<h1>{O['h1']}</h1>
+<p class="intro">{O['intro']}</p>
+<div class="grid" id="grid">{''.join(cards)}</div>
+<footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
+</div>
+<script>{js}</script>
 </body>
 </html>
 """
@@ -349,6 +446,10 @@ for lang in LANGS:
         open(os.path.join(dd, 'index.html'), 'w').write(page(k, lang))
         alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{url(k, l)}"/>' for l in LANGS)
         entries.append(f'<url><loc>{url(k, lang)}</loc><lastmod>{TODAY.isoformat()}</lastmod>{alts}</url>')
+    od = os.path.join(REPO, PREFIX[lang].strip('/'), 'stadion')
+    open(os.path.join(od, 'index.html'), 'w').write(overview(lang))
+    oalts = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{PREFIX[l]}/stadion/"/>' for l in LANGS)
+    entries.append(f'<url><loc>{BASE}{PREFIX[lang]}/stadion/</loc><lastmod>{TODAY.isoformat()}</lastmod>{oalts}</url>')
 open(os.path.join(REPO, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + '\n'.join(entries) + '\n</urlset>\n')
