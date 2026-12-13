@@ -165,7 +165,7 @@ T = {
 }
 ARR = {'de': A_DE, 'nl': A_NL, 'en': A_EN}
 
-CSS = """*{box-sizing:border-box}body{margin:0;background:#0D1117;color:#E9ECF1;font-family:'Archivo',system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+CSS = """*{box-sizing:border-box}body{margin:0;background:#161D27;color:#E9ECF1;font-family:'Archivo',system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 a{color:#F5C542}.wrap{max-width:680px;margin:0 auto;padding:0 20px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0 6px}
 .brand{font-family:'Archivo Black',sans-serif;color:#fff;text-decoration:none;font-size:14px;letter-spacing:.5px}
@@ -201,7 +201,7 @@ h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px;line-he
 .more summary{cursor:pointer;list-style:none;text-align:center;padding:12px;border-radius:14px;border:1px dashed #39424F;color:#F5C542;font-weight:700;font-size:15px;margin:4px 0 10px}.more summary::-webkit-details-marker{display:none}.more[open] summary{display:none}
 .vote{background:linear-gradient(135deg,#2A1518,#161B22);border:1px solid #FF6B61;border-radius:18px;padding:18px;margin:36px 0}
 .vote p{margin:0 0 14px}
-.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#0D1117;font-weight:700;text-decoration:none}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:#F5C542;color:#161D27;font-weight:700;text-decoration:none}
 footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid #262D38;color:#9AA4B2;font-size:14px}
 @media (max-width:560px){.score{grid-template-columns:1fr 1fr}}@media (max-width:420px){.brand{font-size:12px}}"""
 
@@ -305,7 +305,7 @@ def page(k, lang):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url(k, lang)}">
 <meta property="og:type" content="article">
-<meta name="theme-color" content="#0D1117">
+<meta name="theme-color" content="#161D27">
 <link rel="icon" type="image/png" href="/icon-192.png">
 {FONTS}
 <style>{CSS}</style>
