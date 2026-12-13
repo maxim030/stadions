@@ -268,4 +268,19 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                        'niet.',
                  'de': 'Nimm etwas Bargeld mit. Draußen vor dem Stadion konnte ich Getränke und Bratwurst nur bar bezahlen. Drinnen geht es auch mit Karte. Einen Fanshop gibt es im Stadion selbst '
                        'nicht.',
-                 'en': 'Bring some cash. Outside the stadium I could only pay for my drinks and bratwurst in cash. Inside you can pay by card. There’s no club shop in the stadium itself.'}}}
+                 'en': 'Bring some cash. Outside the stadium I could only pay for my drinks and bratwurst in cash. Inside you can pay by card. There’s no club shop in the stadium itself.'}},
+ 'boc': {'nl': 'Het stadion zelf heeft wel iets. Het is knus, je zit kort op het veld en aan de catering was iedereen supervriendelijk. Toen ik er was, werd de hoofdtribune verbouwd. Enkel bovenaan '
+               'zat er wat volk, de rest bleef leeg. Eerlijk gezegd had ik meer verwacht van de thuisfans. Van een club die overal door duizenden supporters gevolgd wordt, dacht ik oprecht dat er '
+               'meer vuur in zou zitten. Maar goed, het was maar één wedstrijd, dus ik geef ze graag nog een kans.',
+         'de': 'Das Stadion selbst hat schon was. Es ist kuschelig, du sitzt nah am Rasen und am Catering waren alle super freundlich. Als ich da war, wurde die Haupttribüne umgebaut. Nur oben saßen '
+               'ein paar Leute, der Rest blieb leer. Ehrlich gesagt hatte ich von den Heimfans mehr erwartet. Bei einem Verein, der überall von Tausenden begleitet wird, dachte ich wirklich, da wäre '
+               'mehr Feuer drin. Aber gut, es war nur ein Spiel, also gebe ich ihnen gerne noch eine Chance.',
+         'en': 'The stadium itself definitely has something. It’s cosy, you’re right on top of the pitch and everyone at the catering was super friendly. When I was there, the main stand was being '
+               'rebuilt. Only the top part had some people in it, the rest stayed empty. Honestly, I expected more from the home fans. For a club that’s followed by thousands everywhere, I really '
+               'thought there’d be more fire in the stands. But hey, it was just one match, so I’m happy to give them another chance.',
+         'tip': {'nl': 'Ik verbleef in een hotel op een steenworp van het stadion, met een eigen parking. Een aanrader! Na de wedstrijd kan je er nog iets drinken om de kou eruit te krijgen, voor je '
+                       'doorgaat naar het Bermuda3eck, de bekende uitgaansbuurt van Bochum.',
+                 'de': 'Ich habe in einem Hotel direkt am Stadion übernachtet, mit eigenem Parkplatz. Sehr zu empfehlen! Nach dem Spiel kannst du dort noch etwas trinken und dich aufwärmen, bevor du '
+                       'weiter ins Bermuda3eck ziehst, das bekannte Kneipenviertel von Bochum.',
+                 'en': 'I stayed at a hotel a stone’s throw from the stadium, with its own car park. Highly recommended! After the match you can have a drink there to shake off the cold before '
+                       'heading on to the Bermuda3eck, Bochum’s famous nightlife district.'}}}
