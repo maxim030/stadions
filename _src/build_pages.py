@@ -99,7 +99,7 @@ T = {
     b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{A[0]} {nm} in {city} ({cp}): Hier spielt {c}. '
-        + (f'Ich war bisher <b>einmal</b> dort, am {first}. ' if n == 1 else f'Ich war bisher <b>{n}-mal</b> dort – zum ersten Mal am {first}, zuletzt am {last}. ')
+        + (f'Ich war bisher <b>einmal</b> dort. ' if n == 1 else f'Ich war bisher <b>{n}-mal</b> dort. ')
         + f'In meinem persönlichen Ranking aller {N} deutschen Stadien, die ich besucht habe, steht es auf <b>Platz {p}</b>.'),
     note=lambda t: f' Hinweis: {t}.',
     how=lambda aw: ('Beim Stadion achte ich auf Sicht, Komfort, Essen & Trinken und das Parken (wenn ich mit dem Auto komme). '
@@ -123,7 +123,7 @@ T = {
     b1='Totaal (op 5)', b2='Stadion ★', b3='Thuisfans ★ (gem.)',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{nm} is het stadion van {c} in {city} ({cp}). '
-        + (f'Ik was er tot nu toe <b>één keer</b>, op {first}. ' if n == 1 else f'Ik was er tot nu toe <b>{n} keer</b>: de eerste keer op {first}, de laatste keer op {last}. ')
+        + (f'Ik was er tot nu toe <b>één keer</b>. ' if n == 1 else f'Ik was er tot nu toe <b>{n} keer</b>. ')
         + f'In mijn persoonlijke ranking van alle {N} Duitse stadions die ik bezocht, staat het op <b>plaats {p}</b>.'),
     note=lambda t: f' Let op: {t[0].lower() + t[1:]}.',
     how=lambda aw: ('Bij het stadion let ik op het zicht, het comfort, eten en drinken en het parkeren (als ik met de auto kom). '
@@ -147,7 +147,7 @@ T = {
     b1='Overall (out of 5)', b2='Stadium ★', b3='Home fans ★ (avg)',
     lead=lambda nm, c, city, cp, n, first, last, p: (
         f'{nm} is the home of {c} in {city} ({cp}). '
-        + (f'I’ve been there <b>once</b> so far, on {first}. ' if n == 1 else f'I’ve been there <b>{n} times</b> so far: first on {first}, most recently on {last}. ')
+        + (f'I’ve been there <b>once</b> so far. ' if n == 1 else f'I’ve been there <b>{n} times</b> so far. ')
         + f'In my personal ranking of all {N} German stadiums I’ve visited, it’s <b>#{p}</b>.'),
     note=lambda t: f' Note: {t[0].lower() + t[1:]}.',
     how=lambda aw: ('For the stadium I look at the view, comfort, food and drinks, and parking (when I go by car). '
