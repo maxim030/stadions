@@ -117,6 +117,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .clubs button:active{background:#F5C542;color:#0D1117}
 .voted{margin:0 0 14px;font-size:16px;font-weight:700;color:#F5C542}
 .sharerow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.share.wa{background:#25D366;color:#06140B}.share.alt{background:transparent;color:#E9ECF1;border:1px solid #39424F}.guide{display:flex;align-items:center;gap:10px;margin:14px 16px 6px;padding:14px 16px;border-radius:14px;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.4);color:#F5C542;font-weight:700;text-decoration:none;font-size:15px}.guide span:nth-child(2){flex:1}.guide:hover{background:rgba(245,197,66,.2)}
+.showall{display:block;width:calc(100% - 32px);margin:10px 16px 16px;padding:13px;border-radius:14px;border:1px dashed #39424F;background:transparent;color:#F5C542;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .km{margin:4px 0 0!important;font-size:13px;color:#8A94A3}.pg{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;text-decoration:none}
 .share{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:#F5C542;color:#0D1117;font:inherit;font-weight:700;cursor:pointer}
 .seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:12px;border-radius:999px;background:#0D1117;border:1px solid #252D3A}
@@ -253,7 +254,7 @@ const T = {
     ttBtn: 'Bekijk op TikTok', vbH: 'Voor welke club ben jij?', vbP: 'Stem mee in het fanklassement', close: 'Sluiten',
     voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden', skip: 'Eerst rondkijken', ovlP: 'Kies je club en zie waar jullie fans staan. Anoniem, één stem per toestel.',
-    shareTxt: (c, p) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽${p ? ` We staan op plaats ${p}.` : ''} Help mee naar nummer 1!`, pushH: 'Help je club naar boven! 🚀', pushP: (c, p) => `${p ? `${c} staat nu op plaats ${p}. ` : ''}Stuur dit naar je vrienden en je fangroepen: elke stem telt.`, waBtn: 'Deel via WhatsApp', moreBtn: 'Andere app', stadPage: 'Meer info →', kmTxt: 'heen en terug vanaf Antwerpen', guideBtn: 'Stadiongids: bereikbaarheid, sfeer & meer', guides: 'Stadiongidsen:', confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
+    shareTxt: (c, p) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽${p ? ` We staan op plaats ${p}.` : ''} Help mee naar nummer 1!`, pushH: 'Help je club naar boven! 🚀', pushP: (c, p) => `${p ? `${c} staat nu op plaats ${p}. ` : ''}Stuur dit naar je vrienden en je fangroepen: elke stem telt.`, waBtn: 'Deel via WhatsApp', moreBtn: 'Andere app', stadPage: 'Meer info →', showAll: (n) => `Toon alle ${n} wedstrijden`, kmTxt: 'heen en terug vanaf Antwerpen', guideBtn: 'Stadiongids: bereikbaarheid, sfeer & meer', guides: 'Stadiongidsen:', confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
@@ -274,7 +275,7 @@ const T = {
     ttBtn: 'Watch on TikTok', vbH: 'Who do you support?', vbP: 'Vote in the fan ranking', close: 'Close',
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with friends', skip: 'Look around first', ovlP: 'Pick your club and see how your fans rank. Anonymous, one vote per device.',
-    shareTxt: (c, p) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽${p ? ` We're in position ${p}.` : ''} Help us reach number 1!`, pushH: 'Push your club to the top! 🚀', pushP: (c, p) => `${p ? `${c} is currently in position ${p}. ` : ''}Send this to your friends and fan groups: every vote counts.`, waBtn: 'Share via WhatsApp', moreBtn: 'Other app', stadPage: 'More info →', kmTxt: 'round trip from Antwerp', guideBtn: 'Stadium guide: getting there, atmosphere & more', guides: 'Stadium guides:', confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
+    shareTxt: (c, p) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽${p ? ` We're in position ${p}.` : ''} Help us reach number 1!`, pushH: 'Push your club to the top! 🚀', pushP: (c, p) => `${p ? `${c} is currently in position ${p}. ` : ''}Send this to your friends and fan groups: every vote counts.`, waBtn: 'Share via WhatsApp', moreBtn: 'Other app', stadPage: 'More info →', showAll: (n) => `Show all ${n} matches`, kmTxt: 'round trip from Antwerp', guideBtn: 'Stadium guide: getting there, atmosphere & more', guides: 'Stadium guides:', confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
     rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['(e.d.)', '(o.g.)']] },
@@ -295,7 +296,7 @@ const T = {
     ttBtn: 'Auf TikTok ansehen', vbH: 'Für welchen Verein bist du?', vbP: 'Jetzt in der Fan-Tabelle abstimmen', close: 'Schließen',
     voteH: 'Für welchen Verein bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen', skip: 'Erst umschauen', ovlP: 'Wähle deinen Verein und sieh, wo eure Fans stehen. Anonym, eine Stimme pro Gerät.',
-    shareTxt: (c, p) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽${p ? ` Wir stehen auf Platz ${p}.` : ''} Hilf uns auf Platz 1!`, pushH: 'Bring deinen Verein nach oben! 🚀', pushP: (c, p) => `${p ? `${c} steht gerade auf Platz ${p}. ` : ''}Schick das an deine Freunde und Fan-Gruppen: jede Stimme zählt.`, waBtn: 'Per WhatsApp teilen', moreBtn: 'Andere App', stadPage: 'Mehr Infos →', kmTxt: 'hin und zurück ab Antwerpen', guideBtn: 'Stadionführer: Anreise, Stimmung & mehr', guides: 'Stadionführer:', confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
+    shareTxt: (c, p) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽${p ? ` Wir stehen auf Platz ${p}.` : ''} Hilf uns auf Platz 1!`, pushH: 'Bring deinen Verein nach oben! 🚀', pushP: (c, p) => `${p ? `${c} steht gerade auf Platz ${p}. ` : ''}Schick das an deine Freunde und Fan-Gruppen: jede Stimme zählt.`, waBtn: 'Per WhatsApp teilen', moreBtn: 'Andere App', stadPage: 'Mehr Infos →', showAll: (n) => `Alle ${n} Spiele anzeigen`, kmTxt: 'hin und zurück ab Antwerpen', guideBtn: 'Stadionführer: Anreise, Stimmung & mehr', guides: 'Stadionführer:', confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
     rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
@@ -414,7 +415,7 @@ const teamItems = Object.keys(teams).map((n) => ({
   id: 't:' + n, kicker: '', title: n, sub: () => L().record(teams[n].w, teams[n].d, teams[n].l), list: teams[n].list, where: true
 })).sort((a, b) => b.list.length - a.list.length || a.title.localeCompare(b.title));
 
-let tab = 'stadions', open = null;
+let tab = 'stadions', open = null, showAll = null;
 const listEl = document.getElementById('list');
 
 let rankView = 'stad';
@@ -559,7 +560,7 @@ function render() {
 <div class="info">${i.kicker ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${i.key ? niceName(i.title) : esc(i.title)}</h3><p class="sub">${esc(i.sub())}</p>${i.key && (stadiumScore(i.key).total || KM[i.key]) ? `<p class="meta2">${stadiumScore(i.key).total ? `<span class="score">${fmt(stadiumScore(i.key).total)} ★</span>` : ''}${KM[i.key] ? `<span>🚗 ±${KM[i.key]} km</span>` : ''}</p>` : ''}${noteHtml(i.key)}</div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
-${isOpen ? `<div class="matches">${i.key && PAGES[i.key] ? `<a class="guide" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/"><span aria-hidden="true">📖</span><span>${L().guideBtn}</span><span aria-hidden="true">→</span></a>` : ''}${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${i.list.map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}</div>` : ''}
+${isOpen ? `<div class="matches">${i.key && PAGES[i.key] ? `<a class="guide" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/"><span aria-hidden="true">📖</span><span>${L().guideBtn}</span><span aria-hidden="true">→</span></a>` : ''}${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${(showAll === i.id ? i.list : i.list.slice(0, 3)).map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}${i.list.length > 3 && showAll !== i.id ? `<button type="button" class="showall" data-id="${esc(i.id)}">${L().showAll(i.list.length)}</button>` : ''}</div>` : ''}
 </article>`;
   }).join('');
 }
@@ -607,6 +608,8 @@ listEl.addEventListener('click', async (e) => {
     }
     return;
   }
+  const sa = e.target.closest('.showall');
+  if (sa) { showAll = sa.dataset.id; render(); return; }
   const b = e.target.closest('.head');
   if (!b) return;
   open = open === b.dataset.id ? null : b.dataset.id;
