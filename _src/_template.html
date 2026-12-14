@@ -57,7 +57,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .hint .small{margin:0;font-size:15px}
 .dmap{background:#1F2733;border:1px solid #2A3340;border-radius:20px;padding:14px;margin:0 0 12px}.dmap svg{display:block;width:100%;height:auto}.dmap circle{stroke:#161D27;stroke-width:1.5;cursor:pointer}.dmap circle.H{fill:#EBC55F}.dmap circle.A{fill:#6EC1FF}.dmap circle.sel{stroke:#fff;stroke-width:2.5}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#C9CFD8;margin:10px 4px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.mapsel{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid #39424F;background:#252E3B;color:#E9ECF1;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}.mapsel>span:last-child{color:#EBC55F;flex:none}.mapsel .ms-t{display:flex;flex-direction:column;gap:2px;min-width:0}.mapsel .ms-t span{color:#fff}.mapsel small{font-weight:400;font-size:13.5px;color:#A9B1BD}.mapsel.on{border-color:rgba(235,197,95,.55);background:rgba(235,197,95,.08)}.mapsel.off{justify-content:center;font-weight:400;color:#A9B1BD;cursor:default;border-style:dashed}
+.mapsel{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:12px;border:1px solid #39424F;background:#252E3B;color:#E9ECF1;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:left}.mapsel>span:last-child{color:#EBC55F;flex:none}.mapsel .ms-t{display:flex;flex-direction:column;gap:2px;min-width:0}.mapsel .ms-t span{color:#fff}.mapsel small{font-weight:400;font-size:13.5px;color:#A9B1BD}.mapsel.on{border-color:rgba(235,197,95,.55);background:rgba(235,197,95,.08)}.allclubs{display:block;width:100%;margin-top:4px;min-height:48px;border-radius:14px;border:1px dashed #4A5668;background:transparent;color:#C9D1D9;font:inherit;font-weight:700;font-size:15px;cursor:pointer}.sub.pop{margin-top:2px!important;font-size:14px}.mapsel.off{justify-content:center;font-weight:400;color:#A9B1BD;cursor:default;border-style:dashed}
 
 .list{display:flex;flex-direction:column;gap:12px;padding-bottom:80px}
 .card{border-radius:16px;background:#2A3340;border:1px solid #252D3A;overflow:hidden}
@@ -261,7 +261,7 @@ const T = {
   nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'Ik geef sterren aan elk stadion en aan de sfeer van de thuis- en uitfans bij elke wedstrijd.', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sKm: 'km onderweg', tStad: 'Stadions', tTeams: 'Clubs',
     editbar: 'Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
-    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', gidsS: 'GIDS', gbT: 'Stadiongids', gbS: 'Alle stadions met mijn ervaring, tips en bereikbaarheid', hStad2: 'Tik op een stadion voor de wedstrijden. 🚗 = afstand heen en terug vanaf Antwerpen.', mapH: 'Thuismatch gezien', mapA: 'Enkel als uitploeg', mapTap: 'Tik op een bolletje op de kaart.', mapGo: 'Wedstrijden ↓', inh: (n) => `± ${n} inwoners`, mln: (n) => `± ${n} miljoen inwoners`, hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
+    match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', gidsS: 'GIDS', gbT: 'Stadiongids', gbS: 'Alle stadions met mijn ervaring, tips en bereikbaarheid', hStad2: 'Tik op een stadion voor de wedstrijden. 🚗 = afstand heen en terug vanaf Antwerpen.', mapH: 'Thuismatch gezien', mapA: 'Enkel als uitploeg', mapTap: 'Tik op een bolletje op de kaart.', allClubs: (n) => `Toon alle ${n} clubs ↓`, mapGo: 'Wedstrijden ↓', inh: (n) => `± ${n} inwoners`, mln: (n) => `± ${n} miljoen inwoners`, hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
     hTeams: (n) => `${n} clubs gezien. Tik op een club om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'tijd volgt', capTbc: 'capaciteit volgt',
     exH: 'Hoe werkt de score?', exS: 'het stadion zelf: gebouw, zicht op het veld en uitstraling, maar ook parkeren (indien met de auto) en de service van eten en drinken. Eén score per stadion.', personal: 'Alle scores zijn mijn persoonlijke ervaring en mening, en een momentopname: ze kunnen veranderen na een nieuw bezoek of een verbouwing.',
@@ -281,7 +281,7 @@ const T = {
   en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'I rate every stadium and the atmosphere of the home and away fans at every match.', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sKm: 'km on the road', tStad: 'Stadiums', tTeams: 'Teams',
     editbar: 'Rating mode on – tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
-    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', gidsS: 'GUIDE', gbT: 'Stadium guide', gbS: 'Every stadium with my experience, tips and how to get there', hStad2: 'Tap a stadium for the matches. 🚗 = round-trip distance from Antwerp.', mapH: 'Seen playing at home', mapA: 'Only seen away', mapTap: 'Tap a dot on the map.', mapGo: 'Matches ↓', inh: (n) => `approx. ${n} inhabitants`, mln: (n) => `approx. ${n} million inhabitants`, hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
+    match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', gidsS: 'GUIDE', gbT: 'Stadium guide', gbS: 'Every stadium with my experience, tips and how to get there', hStad2: 'Tap a stadium for the matches. 🚗 = round-trip distance from Antwerp.', mapH: 'Seen playing at home', mapA: 'Only seen away', mapTap: 'Tap a dot on the map.', allClubs: (n) => `Show all ${n} teams ↓`, mapGo: 'Matches ↓', inh: (n) => `approx. ${n} inhabitants`, mln: (n) => `approx. ${n} million inhabitants`, hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
     exH: 'How does the score work?', exS: 'the stadium itself: building, view of the pitch and character, but also parking (if I came by car) and the food and drink service. One score per stadium.', personal: 'All scores are my personal experience and opinion, and a snapshot: they can change after a new visit or a renovation.',
@@ -302,7 +302,7 @@ const T = {
   de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Ich bewerte jedes Stadion und die Stimmung der Heim- und Gästefans bei jedem Spiel.', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sKm: 'km unterwegs', tStad: 'Stadien', tTeams: 'Vereine',
     editbar: 'Bewertungsmodus an – tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
-    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', gidsS: 'FÜHRER', gbT: 'Stadionführer', gbS: 'Alle Stadien mit meinem Eindruck, Tipps und der Anreise', hStad2: 'Tippe auf ein Stadion für die Spiele. 🚗 = Strecke hin und zurück ab Antwerpen.', mapH: 'Heimspiel gesehen', mapA: 'Nur auswärts gesehen', mapTap: 'Tippe auf einen Punkt auf der Karte.', mapGo: 'Spiele ↓', inh: (n) => `ca. ${n} Einwohner`, mln: (n) => `ca. ${n} Millionen Einwohner`, hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
+    match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', gidsS: 'FÜHRER', gbT: 'Stadionführer', gbS: 'Alle Stadien mit meinem Eindruck, Tipps und der Anreise', hStad2: 'Tippe auf ein Stadion für die Spiele. 🚗 = Strecke hin und zurück ab Antwerpen.', mapH: 'Heimspiel gesehen', mapA: 'Nur auswärts gesehen', mapTap: 'Tippe auf einen Punkt auf der Karte.', allClubs: (n) => `Alle ${n} Vereine anzeigen ↓`, mapGo: 'Spiele ↓', inh: (n) => `ca. ${n} Einwohner`, mln: (n) => `ca. ${n} Millionen Einwohner`, hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
     exH: 'Wie funktioniert die Wertung?', exS: 'das Stadion selbst: Architektur, Sicht aufs Spielfeld und Ausstrahlung, aber auch Parken (falls ich mit dem Auto kam) und der Service bei Essen und Trinken. Eine Wertung pro Stadion.', personal: 'Alle Wertungen sind meine persönliche Erfahrung und Meinung und eine Momentaufnahme: Sie können sich nach einem neuen Besuch oder einem Umbau ändern.',
@@ -568,7 +568,7 @@ function updateBanner() {
   try { off = localStorage.getItem('stadionsBannerOff') === '1'; } catch (e) {}
   document.getElementById('vbanner').hidden = !!myVote || off || tab === 'fans';
 }
-let mapSel = null, stadSort = 'v';
+let mapSel = null, allClubs = false, stadSort = 'v';
 try { if (localStorage.getItem('stadionsSort') === 's') stadSort = 's'; } catch (e) {}
 function guideBar() {
   return `<a class="gbar" href="${lang === 'de' ? '' : '/' + lang}/stadion/"><span aria-hidden="true">📖</span><span>${L().gbT}<small>${L().gbS}</small></span><span aria-hidden="true">→</span></a><div class="seg" id="stadSeg"><button type="button" data-v="v" aria-pressed="${stadSort === 'v'}">${L().sortV}</button><button type="button" data-v="s" aria-pressed="${stadSort === 's'}">${L().sortS}</button></div>`;
@@ -586,7 +586,7 @@ function mapHtml() {
   const lab = '';
   return `<div class="dmap"><svg viewBox="-8 -8 ${DEMAP.w + 16} ${DEMAP.h + 16}" role="img" aria-label="${esc(L().mapH)} / ${esc(L().mapA)}"><path d="${DEMAP.d}" fill="#2F3A4A" stroke="#4A5668" stroke-width="1.2" stroke-linejoin="round"/>${dots}${lab}</svg>
 <div class="leg"><span><i style="background:#EBC55F"></i>${L().mapH} (${nh})</span><span><i style="background:#6EC1FF"></i>${L().mapA} (${names.length - nh})</span></div>
-${mapSel ? `<button type="button" class="mapsel on" data-go="${esc(mapSel)}"><span class="ms-t"><span>${esc(mapSel)}</span>${CITYPOP[mapSel] ? `<small>${esc(tr(CITYPOP[mapSel][0]))} · ${popTxt(CITYPOP[mapSel][1])}</small>` : ''}</span><span>${L().mapGo}</span></button>` : `<div class="mapsel off">${esc(L().mapTap)}</div>`}</div>`;
+${mapSel ? '' : `<div class="mapsel off">${esc(L().mapTap)}</div>`}</div>`;
 }
 function render() {
   if (typeof totKm === 'function') totKm();
@@ -597,7 +597,8 @@ function render() {
   clearInterval(F.timer);
   if (tab === 'ranking') return renderRanking();
   if (tab === 'fans') { renderFans(false); loadFans(); F.timer = setInterval(loadFans, 30000); return; }
-  const items = tab === 'stadions' ? (stadSort === 's' ? stadiumItems.slice().sort((a, b) => stadiumScore(b.key).total - stadiumScore(a.key).total) : stadiumItems) : teamItems;
+  if (tab === 'ploegen' && mapSel && !allClubs) open = 't:' + mapSel;
+  const items = tab === 'stadions' ? (stadSort === 's' ? stadiumItems.slice().sort((a, b) => stadiumScore(b.key).total - stadiumScore(a.key).total) : stadiumItems) : allClubs ? teamItems : teamItems.filter((x) => x.title === mapSel);
   document.getElementById('hint').innerHTML = tab === 'stadions' ? guideBar() : mapHtml();
   listEl.innerHTML = items.map((i) => {
     const isOpen = open === i.id;
@@ -606,12 +607,12 @@ function render() {
     return `<article class="card ${isOpen ? 'open' : ''}">${i.key ? `<div class="cbar"><span>${esc(CLUBNM[i.key] || i.kicker)}</span>${sco ? `<b>${fmt2(sco)} ★</b>` : ''}</div>` : ''}
 <button type="button" class="head" data-id="${esc(i.id)}" aria-expanded="${isOpen}">
 <div class="badge"><b>${n}</b><small>${n === 1 ? L().match : L().matches}</small></div>
-<div class="info">${i.kicker && !i.key ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${i.key ? niceName(i.title) : esc(i.title)}</h3><p class="sub">${esc(i.sub())}</p></div>
+<div class="info">${i.kicker && !i.key ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${i.key ? niceName(i.title) : esc(i.title)}</h3><p class="sub">${esc(i.sub())}</p>${!i.key && CITYPOP[i.title] ? `<p class="sub pop">${esc(tr(CITYPOP[i.title][0]))} · ${popTxt(CITYPOP[i.title][1])}</p>` : ''}</div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
 ${isOpen ? `<div class="matches">${i.key && PAGES[i.key] ? `<a class="guide" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/"><span aria-hidden="true">📖</span><span>${L().guideBtn}</span><span aria-hidden="true">→</span></a>` : ''}${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${(showAll === i.id ? i.list : i.list.slice(0, 3)).map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}${i.list.length > 3 && showAll !== i.id ? `<button type="button" class="showall" data-id="${esc(i.id)}">${L().showAll(i.list.length)}</button>` : ''}</div>` : ''}
 </article>`;
-  }).join('');
+  }).join('') + (tab === 'ploegen' && !allClubs ? `<button type="button" class="allclubs">${L().allClubs(teamItems.length)}</button>` : '');
 }
 
 listEl.addEventListener('input', (e) => {
@@ -659,18 +660,21 @@ listEl.addEventListener('click', async (e) => {
   }
   const sa = e.target.closest('.showall');
   if (sa) { showAll = sa.dataset.id; render(); return; }
+  if (e.target.closest('.allclubs')) { allClubs = true; mapSel = null; open = null; render(); return; }
   const cbar = e.target.closest('.cbar');
   const b = e.target.closest('.head') || (cbar && cbar.nextElementSibling);
   if (!b) return;
+  if (tab === 'ploegen' && !allClubs && open === b.dataset.id) { mapSel = null; open = null; render(); return; }
   open = open === b.dataset.id ? null : b.dataset.id;
   render();
   if (open && window.askVoteSoon) window.askVoteSoon();
+  if (tab === 'ploegen' && allClubs) { mapSel = open && open.startsWith('t:') ? open.slice(2) : null; document.getElementById('hint').innerHTML = mapHtml(); }
   if (open) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 });
 document.querySelector('.tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  tab = b.dataset.tab; open = null; render();
+  tab = b.dataset.tab; open = null; if (allClubs) mapSel = null; render();
 });
 
 // Verborgen beoordeelmodus: open de site met #beoordelen achter het adres
@@ -712,8 +716,12 @@ document.getElementById('hint').addEventListener('click', (e) => {
   const ss = e.target.closest('#stadSeg button');
   if (ss) { stadSort = ss.dataset.v; try { localStorage.setItem('stadionsSort', stadSort); } catch (err) {} render(); return; }
   const dot = e.target.closest('circle[data-club]');
-  if (dot) { mapSel = dot.dataset.club; document.getElementById('hint').innerHTML = mapHtml(); return; }
-  const go = e.target.closest('.mapsel');
+  if (dot) {
+    mapSel = dot.dataset.club; allClubs = false; showAll = null; render();
+    const c = listEl.querySelector('.card'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    track('kaart-club'); return;
+  }
+  const go = e.target.closest('.mapsel[data-go]');
   if (go) {
     open = 't:' + go.dataset.go; showAll = null; render();
     const c = [...listEl.querySelectorAll('.head')].find((h) => h.dataset.id === open);
@@ -772,7 +780,6 @@ document.addEventListener('click', (e) => {
   if (/tiktok\.com/.test(h)) track(a.classList.contains('cta') || a.closest('footer') ? 'tiktok-profiel' : 'tiktok-video');
   else if (a.classList.contains('gbar')) track('stadiongids-balk');
   else if (a.classList.contains('guide') || a.classList.contains('gbtn')) track('stadiongids-stadion');
-  else if (a.classList.contains('mapsel')) track('kaart-club');
   else if (a.closest('#stadSeg')) track('sorteer-' + a.dataset.v);
   else if (/wa\.me|share/i.test(h + (a.id || '') + a.className)) track('delen');
 });
