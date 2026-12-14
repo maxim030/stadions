@@ -21,6 +21,7 @@ RA = {r['match_id']: float(r['stars']) for r in R['a']}
 TODAY = datetime.date.today()
 LANGS = ['de', 'nl', 'en']
 PREFIX = {'de': '', 'nl': '/nl', 'en': '/en'}
+HOME = {'de': '/?lang=de', 'nl': '/nl/', 'en': '/en/'}
 GC_JS = "<script>(()=>{try{if(localStorage.getItem('stadionsPin'))return}catch(e){}if(location.protocol==='file:')return;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://duitsevoetbalbeleving.goatcounter.com/count';document.body.appendChild(s);document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.goatcounter||!window.goatcounter.count)return;const h=a.getAttribute('href')||'';const n=/tiktok\\.com/.test(h)?'tiktok-video':/^https?:/.test(h)?'externe-link':null;if(n)window.goatcounter.count({path:'klik-'+n,title:n,event:true})})})();</script>"
 
 CLUB = {
@@ -318,7 +319,7 @@ def page(k, lang):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="back" href="/?lang={lang}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
+<div class="top"><a class="back" href="{HOME[lang]}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
 <h1>{soft(nm)}</h1>
 {travel_map(k, lang, CITY[lang].get(st["city"], st["city"]))}
@@ -335,11 +336,11 @@ def page(k, lang):
 {anreise}
 <h2>{L['games'](soft(nm), n)}</h2>
 {''.join(rows[:3])}{(f'<details class="more"><summary>{L["showAll"](n)}</summary>' + ''.join(rows[3:]) + '</details>') if n > 3 else ''}
-<div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="/?lang={lang}#fans">{L['voteBtn']}</a></div>
+<div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="{HOME[lang]}#fans">{L['voteBtn']}</a></div>
 <h2>{L['others']}</h2>
 <div class="others" id="others">{others}</div>
 <p style="margin-top:18px"><a class="cta" href="{PREFIX[lang]}/stadion/">📖 {OVT[lang]['all']}</a></p>
-<p style="margin-top:24px"><a href="/?lang={lang}#ranking">{L['back']}</a></p>
+<p style="margin-top:24px"><a href="{HOME[lang]}#ranking">{L['back']}</a></p>
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
 <script>{live(k, lang)}</script>
@@ -432,7 +433,7 @@ def overview(lang):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="back" href="/?lang={lang}">← {O['back']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
+<div class="top"><a class="back" href="{HOME[lang]}">← {O['back']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">Duitse Voetbalbeleving</p>
 <h1>{O['h1']}</h1>
 <p class="intro">{O['intro']}</p>

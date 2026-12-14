@@ -40,7 +40,7 @@ var T={de:['Abseits!','Diese Seite gibt es nicht (mehr). Vielleicht stimmt der L
 en:['Offside!',"This page doesn't exist (anymore). Maybe the link isn't quite right.",'Back to home','📖 To the stadium guide','/en/stadion/'],
 nl:['Buitenspel!','Deze pagina bestaat niet (meer). Misschien klopt de link niet helemaal.','Naar de startpagina','📖 Naar de stadiongids','/nl/stadion/']}[l]||null;
 if(!T)return;document.documentElement.lang=l;document.getElementById('h').textContent=T[0];document.getElementById('t').textContent=T[1];
-var a1=document.getElementById('a1');a1.textContent=T[2];a1.href='/?lang='+l;var a2=document.getElementById('a2');a2.textContent=T[3];a2.href=T[4];document.title=T[0]+' · Duitse Voetbalbeleving';})();
+var a1=document.getElementById('a1');a1.textContent=T[2];a1.href=l==='de'?'/?lang=de':'/'+l+'/';var a2=document.getElementById('a2');a2.textContent=T[3];a2.href=T[4];document.title=T[0]+' · Duitse Voetbalbeleving';})();
 </script>
 </body>
 </html>
