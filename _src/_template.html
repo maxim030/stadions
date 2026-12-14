@@ -643,6 +643,7 @@ listEl.addEventListener('click', async (e) => {
   if (!b) return;
   open = open === b.dataset.id ? null : b.dataset.id;
   render();
+  if (open && window.askVoteSoon) window.askVoteSoon();
   if (open) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 });
 document.querySelector('.tabs').addEventListener('click', (e) => {
@@ -755,7 +756,15 @@ loadRatings();
 (() => {
   let skipped = false;
   try { skipped = sessionStorage.getItem('stadionsSkip') === '1'; } catch (e) {}
-  if (!myVote && !pin && !skipped && location.hash !== '#beoordelen') openOverlay();
+  // Niet meteen bij binnenkomen: pas na het openen van een stadion/club of na 30 seconden rondkijken.
+  if (!myVote && !pin && !skipped && location.hash !== '#beoordelen') {
+    let done = false;
+    window.askVoteSoon = () => {
+      if (done || myVote || pin || tab === 'fans' || !document.getElementById('ovl').hidden) return;
+      done = true; setTimeout(() => { if (!myVote && tab !== 'fans') openOverlay(); }, 6000);
+    };
+    setTimeout(() => window.askVoteSoon && window.askVoteSoon(), 30000);
+  }
   checkEditHash();
 })();
 </script>

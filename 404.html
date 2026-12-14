@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagina niet gevonden · Duitse Voetbalbeleving</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#161D27">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#161D27;color:#E9ECF1;font-family:Archivo,system-ui,sans-serif;padding:24px;box-sizing:border-box}
+.c{max-width:440px;width:100%}
+.fl{height:6px;border-radius:3px;margin-bottom:28px;background:linear-gradient(90deg,#111 0 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)}
+.n{font-family:'Archivo Black',sans-serif;font-size:72px;line-height:1;color:#EBC55F;margin:0}
+h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:26px;line-height:1.2;margin:14px 0 8px}
+p{color:#A9B1BD;font-size:16px;line-height:1.5;margin:0 0 6px}
+.b{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+a{display:block;padding:15px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:16px}
+.p{background:#EBC55F;color:#161D27}
+.s{background:#1F2733;border:1px solid #2A3340;color:#E9ECF1}
+</style>
+</head>
+<body>
+<div class="c">
+<div class="fl"></div>
+<p class="n">404</p>
+<h1 id="h">Buitenspel!</h1>
+<p id="t">Deze pagina bestaat niet (meer). Misschien klopt de link niet helemaal.</p>
+<div class="b">
+<a class="p" id="a1" href="/">Naar de startpagina</a>
+<a class="s" id="a2" href="/nl/stadion/">📖 Naar de stadiongids</a>
+</div>
+</div>
+<script>
+(function(){var l='nl';try{l=localStorage.getItem('stadionsLang')||'';}catch(e){}
+if(!l){var n=(navigator.language||'').slice(0,2);l=n==='de'?'de':n==='nl'?'nl':'en';}
+var T={de:['Abseits!','Diese Seite gibt es nicht (mehr). Vielleicht stimmt der Link nicht ganz.','Zur Startseite','📖 Zum Stadionführer','/stadion/'],
+en:['Offside!',"This page doesn't exist (anymore). Maybe the link isn't quite right.",'Back to home','📖 To the stadium guide','/en/stadion/'],
+nl:['Buitenspel!','Deze pagina bestaat niet (meer). Misschien klopt de link niet helemaal.','Naar de startpagina','📖 Naar de stadiongids','/nl/stadion/']}[l]||null;
+if(!T)return;document.documentElement.lang=l;document.getElementById('h').textContent=T[0];document.getElementById('t').textContent=T[1];
+var a1=document.getElementById('a1');a1.textContent=T[2];a1.href='/?lang='+l;var a2=document.getElementById('a2');a2.textContent=T[3];a2.href=T[4];document.title=T[0]+' · Duitse Voetbalbeleving';})();
+</script>
+</body>
+</html>
