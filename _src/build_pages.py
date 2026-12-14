@@ -367,15 +367,15 @@ OVT = {
 }
 OV_CSS = """.intro{font-size:17px;color:#D5DBE3;margin:0 0 22px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.g{display:flex;flex-direction:column;padding:14px;border-radius:18px;background:#1F2733;border:1px solid #2A3340;text-decoration:none;color:#E9ECF1;transition:transform .15s}
+.g{display:flex;flex-direction:column;overflow:hidden;padding:14px;border-radius:18px;background:#1F2733;border:1px solid #2A3340;text-decoration:none;color:#E9ECF1;transition:transform .15s}
 .g:active{transform:scale(.97)}.g:hover{border-color:#4A5668}
 .gt{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rk{flex:none;width:30px;height:30px;border-radius:50%;background:#EBC55F;color:#161D27;font-family:'Archivo Black',sans-serif;font-size:14px;display:flex;align-items:center;justify-content:center}
 .gs{font-size:14px;color:#EBC55F;white-space:nowrap}.gs b{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:18px}
 .fl{display:block;height:5px;margin:12px 0;border-radius:3px;background:linear-gradient(90deg,#111 0 33.3%,#DD0000 33.3% 66.6%,#FFCE00 66.6%)}
-.g h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;line-height:1.15;margin:0 0 6px;overflow-wrap:break-word;hyphens:manual}
-.gk{margin:0;font-weight:700;font-size:13.5px;line-height:1.3;color:#D5DBE3}
-.gc{margin:2px 0 0;color:#8A94A3;font-size:13px}
+.g h3{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:16px;line-height:1.15;margin:0;overflow-wrap:break-word;hyphens:manual}
+.gk{margin:-14px -14px 12px;padding:10px 14px;background:#2A3340;border-bottom:1px solid #343E4D;font-weight:700;font-size:13.5px;line-height:1.3;color:#fff}
+.gc{margin:6px 0 0;color:#8A94A3;font-size:13px}
 .g.first{grid-column:1/-1}.g.first h3{font-size:22px}.g.first .gk{font-size:15px}
 @media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}"""
 BOWL = '<svg viewBox="0 0 100 52" aria-hidden="true"><ellipse cx="50" cy="30" rx="47" ry="19" fill="#161D27" stroke="#fff" stroke-width="3"/><ellipse cx="50" cy="31" rx="29" ry="10" fill="#2E7D46" stroke="#fff" stroke-width="2"/><line x1="50" y1="21" x2="50" y2="41" stroke="#fff" stroke-width="1.5"/><path d="M6 24 L12 6 M94 24 L88 6 M30 13 L32 2 M70 13 L68 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'
@@ -398,8 +398,9 @@ def overview(lang):
         n = len([m for m in M if m[6] == k])
         city = CITY[lang].get(st['city'], st['city'])
         cards.append(f'<a class="g{" first" if i == 0 else ""}" data-k="{k}" href="{path(k, lang)}">'
+                     f'<p class="gk">{e(CLUB[k]).replace("Mainz 05", "Mainz&nbsp;05").replace("1. ", "1.&nbsp;")}</p>'
                      f'<div class="gt"><span class="rk">{i + 1}</span><span class="gs"><b>{num(score[k]["total"], 2, lang)}</b> ★</span></div><span class="fl" aria-hidden="true"></span>'
-                     f'<h3>{soft(st["name"])}</h3><p class="gk">{e(CLUB[k]).replace("Mainz 05", "Mainz&nbsp;05").replace("1. ", "1.&nbsp;")}</p>'
+                     f'<h3>{soft(st["name"])}</h3>'
                      + (f'<p class="gc">{e(city)}</p>' if CITY['de'].get(st['city'], st['city']) not in CLUB[k] and city not in CLUB[k] else '') + '</a>')
     ou = lambda l: f'{BASE}{PREFIX[l]}/stadion/'
     langs = ''.join(f'<a href="{PREFIX[l]}/stadion/" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == lang else '') + f' title="{T[l]["langName"]}">{l.upper()}</a>' for l in LANGS)
