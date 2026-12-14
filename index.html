@@ -112,7 +112,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .rank .tot{flex:none;text-align:right;font-family:'Archivo Black',sans-serif;font-size:26px;color:#EBC55F;line-height:1}
 .rank.rs{display:block;padding:0;overflow:hidden}.rbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px;background:#343E4D;border-bottom:1px solid #3C4757;font-weight:700;font-size:15px;color:#fff}.rbar b{color:#EBC55F;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:17px;white-space:nowrap}.rbody{display:flex;align-items:center;gap:14px;padding:14px 18px}.rbody .info{flex:1;min-width:0}.rank.rs .pos{width:34px;height:34px;border-radius:50%;background:#EBC55F;color:#161D27;font-size:15px;display:flex;align-items:center;justify-content:center}.gbtn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:58px;height:58px;border-radius:14px;background:rgba(235,197,95,.12);border:1px solid rgba(235,197,95,.45);text-decoration:none;font-size:22px}.gbtn small{font-size:10px;font-weight:700;color:#EBC55F;letter-spacing:.3px}
 .rank .tot small{display:block;font-family:inherit;font-size:11px;color:#8A94A3;margin-top:4px}
-.editbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 16px;border-radius:12px;background:#2A2410;border:1px solid #EBC55F;font-size:14px;color:#EBC55F}
+.editbar{margin:24px 0 0;border-radius:12px;background:#1F2733;border:1px solid #39424F;font-size:14px;color:#A9B1BD}.editbar summary{padding:12px 16px;cursor:pointer;font-weight:700;color:#C9D1D9;list-style:none}.editbar summary::-webkit-details-marker{display:none}.eb-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 12px}
 .editbar[hidden]{display:none}
 .editbar button,.linkbtn{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .linkbtn{color:#6E7885;font-weight:400}
@@ -223,9 +223,9 @@ DUITSEVOETBALBELEVING
 <button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
 <button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
-<div class="editbar" id="editbar" hidden><span data-t="editbar">Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div>
 <div class="hint" id="hint"></div>
 <div class="list" id="list"></div>
+<details class="editbar" id="editbar" hidden><summary data-t="editS">✏️ Beoordeelmodus aan</summary><div class="eb-in"><span data-t="editbar">Tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.</span><button type="button" id="editOff" data-t="off">Uit</button></div></details>
 </main>
 
 <div class="ovl" id="ovl" hidden role="dialog" aria-modal="true" aria-labelledby="ovlH">
@@ -326,7 +326,7 @@ const PAGES = {"tiv": {"slug": "tivoli-alemannia-aachen", "pos": 1}, "rhe": {"sl
 const T = {
   nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'Ik geef sterren aan elk stadion en aan de sfeer van de thuis- en uitfans bij elke wedstrijd.', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sKm: 'km onderweg', tStad: 'Stadions', tTeams: 'Clubs',
-    editbar: 'Beoordeelmodus aan – tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
+    editS: '✏️ Beoordeelmodus aan', editbar: 'Tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
     match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', gidsS: 'GIDS', gbT: 'Stadiongids', gbS: 'Alle stadions met mijn ervaring, tips en bereikbaarheid', hStad2: 'Tik op een stadion voor de wedstrijden. 🚗 = afstand heen en terug vanaf Antwerpen.', mapH: 'Thuismatch gezien', mapA: 'Enkel als uitploeg', mapTap: 'Tik op een bolletje op de kaart.', allClubs: (n) => `Toon alle ${n} clubs ↓`, mapGo: 'Wedstrijden ↓', inh: (n) => `± ${n} inwoners`, mln: (n) => `± ${n} miljoen inwoners`, hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
     hTeams: (n) => `${n} clubs gezien. Tik op een club om de wedstrijden te zien.`, record: (w, d, l) => `Met mij erbij: ${w}W · ${d}G · ${l}V`,
     stadium: 'Stadion', sfeer: 'Sfeer', notRated: 'nog niet beoordeeld', of5: 'van 5', none: 'Nog geen beoordelingen.', tbc: 'tijd volgt', capTbc: 'capaciteit volgt',
@@ -346,7 +346,7 @@ const T = {
     days: {}, words: [] },
   en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'I rate every stadium and the atmosphere of the home and away fans at every match.', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sKm: 'km on the road', tStad: 'Stadiums', tTeams: 'Teams',
-    editbar: 'Rating mode on – tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
+    editS: '✏️ Rating mode on', editbar: 'Tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
     match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', gidsS: 'GUIDE', gbT: 'Stadium guide', gbS: 'Every stadium with my experience, tips and how to get there', hStad2: 'Tap a stadium for the matches. 🚗 = round-trip distance from Antwerp.', mapH: 'Seen playing at home', mapA: 'Only seen away', mapTap: 'Tap a dot on the map.', allClubs: (n) => `Show all ${n} teams ↓`, mapGo: 'Matches ↓', inh: (n) => `approx. ${n} inhabitants`, mln: (n) => `approx. ${n} million inhabitants`, hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
     hTeams: (n) => `${n} teams seen. Tap a team to see the matches.`, record: (w, d, l) => `With me there: ${w}W · ${d}D · ${l}L`,
     stadium: 'Stadium', sfeer: 'Atmosphere', notRated: 'not rated yet', of5: 'out of 5', none: 'No ratings yet.', tbc: 'time tbc', capTbc: 'capacity tbc',
@@ -367,7 +367,7 @@ const T = {
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['Berlijn', 'Berlin'], ['(e.d.)', '(o.g.)']] },
   de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Ich bewerte jedes Stadion und die Stimmung der Heim- und Gästefans bei jedem Spiel.', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sKm: 'km unterwegs', tStad: 'Stadien', tTeams: 'Vereine',
-    editbar: 'Bewertungsmodus an – tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
+    editS: '✏️ Bewertungsmodus an', editbar: 'Tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
     match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', gidsS: 'FÜHRER', gbT: 'Stadionführer', gbS: 'Alle Stadien mit meinem Eindruck, Tipps und der Anreise', hStad2: 'Tippe auf ein Stadion für die Spiele. 🚗 = Strecke hin und zurück ab Antwerpen.', mapH: 'Heimspiel gesehen', mapA: 'Nur auswärts gesehen', mapTap: 'Tippe auf einen Punkt auf der Karte.', allClubs: (n) => `Alle ${n} Vereine anzeigen ↓`, mapGo: 'Spiele ↓', inh: (n) => `ca. ${n} Einwohner`, mln: (n) => `ca. ${n} Millionen Einwohner`, hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
     hTeams: (n) => `${n} Vereine gesehen. Tippe auf einen Verein, um die Spiele zu sehen.`, record: (w, d, l) => `Mit mir dabei: ${w}S · ${d}U · ${l}N`,
     stadium: 'Stadion', sfeer: 'Stimmung', notRated: 'noch nicht bewertet', of5: 'von 5', none: 'Noch keine Bewertungen.', tbc: 'Uhrzeit folgt', capTbc: 'Kapazität folgt',
