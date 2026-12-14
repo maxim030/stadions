@@ -604,7 +604,7 @@ function render() {
     return `<article class="card ${isOpen ? 'open' : ''}">${i.key ? `<div class="cbar"><span>${esc(CLUBNM[i.key] || i.kicker)}</span>${sco ? `<b>${fmt2(sco)} ★</b>` : ''}</div>` : ''}
 <button type="button" class="head" data-id="${esc(i.id)}" aria-expanded="${isOpen}">
 <div class="badge"><b>${n}</b><small>${n === 1 ? L().match : L().matches}</small></div>
-<div class="info">${i.kicker && !i.key ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${i.key ? niceName(i.title) : esc(i.title)}</h3><p class="sub">${esc(i.sub())}</p>${noteHtml(i.key)}</div>
+<div class="info">${i.kicker && !i.key ? `<p class="k">${esc(i.kicker)}</p>` : ''}<h3>${i.key ? niceName(i.title) : esc(i.title)}</h3><p class="sub">${esc(i.sub())}</p></div>
 <svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9B1BD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
 </button>
 ${isOpen ? `<div class="matches">${i.key && PAGES[i.key] ? `<a class="guide" href="${lang === 'de' ? '' : '/' + lang}/stadion/${PAGES[i.key].slug}/"><span aria-hidden="true">📖</span><span>${L().guideBtn}</span><span aria-hidden="true">→</span></a>` : ''}${i.key ? `<div class="rate big"><span>${L().stadium}</span>${starsHtml('stadium', i.key, R.stadium[i.key] || 0)}</div>` : ''}${(showAll === i.id ? i.list : i.list.slice(0, 3)).map((m) => matchHtml(m, i.where ? tr(S[m.key].name) : '')).join('')}${i.list.length > 3 && showAll !== i.id ? `<button type="button" class="showall" data-id="${esc(i.id)}">${L().showAll(i.list.length)}</button>` : ''}</div>` : ''}
