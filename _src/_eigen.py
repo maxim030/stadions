@@ -2,19 +2,34 @@
 # Stijl: zoals Maxim het zelf zou schrijven. Geen dubbele punten of gedachtestreepjes, geen herhaalde woorden tussen stadions.
 E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische stadion terug te zien, met die gele masten '
                'die machtig boven het dak uittorenen. Anders dan in België lopen hier twee à tweeënhalf uur voor de '
-               'wedstrijd al massa’s fans rond. Het voetbalfeest begint hier dus ruim voor de aftrap 👍',
+               'wedstrijd al massa’s fans rond. Het voetbalfeest begint hier dus ruim voor de aftrap 👍\n'
+               '\n'
+               "En dan is er natuurlijk de Gelbe Wand. De Südtribüne is één grote gele muur met zo'n 25.000 "
+               'staanplaatsen, de grootste staantribune van Europa. Als die volledige tribune zingt, springt en met '
+               'vlaggen zwaait, is dat gewoon fantastisch om te zien. Dat moet je minstens één keer meegemaakt hebben.',
          'de': 'Es ist jedes Mal wieder beeindruckend, dieses legendäre Stadion zu sehen, mit den gelben Pylonen, die '
                'mächtig über das Dach hinausragen. Anders als in Belgien sind hier schon zwei, zweieinhalb Stunden vor '
-               'dem Spiel unglaublich viele Fans unterwegs. Das Fußballfest beginnt hier also lange vor dem Anpfiff 👍',
+               'dem Spiel unglaublich viele Fans unterwegs. Das Fußballfest beginnt hier also lange vor dem Anpfiff 👍\n'
+               '\n'
+               'Und dann ist da natürlich die Gelbe Wand. Die Südtribüne ist eine riesige gelbe Mauer mit rund 25.000 '
+               'Stehplätzen, die größte Stehtribüne Europas. Wenn die ganze Tribüne singt, springt und die Fahnen '
+               'schwenkt, ist das einfach fantastisch. Das muss man mindestens einmal erlebt haben.',
          'en': 'It’s impressive every single time to see this iconic stadium again, with those yellow pylons towering '
                'over the roof. Unlike in Belgium, there are already crowds of fans around two or two and a half hours '
-               'before the match. So the party here starts long before kick-off 👍',
+               'before the match. So the party here starts long before kick-off 👍\n'
+               '\n'
+               'And then of course there’s the Yellow Wall. The Südtribüne is one huge yellow wall with around 25,000 '
+               'standing places, the largest standing terrace in Europe. When that whole stand sings, jumps and waves '
+               'its flags, it’s simply fantastic to see. You have to experience it at least once.',
          'tip': {'nl': 'Kom je met de auto, zorg dan dat je minstens drie uur voor de aftrap in de buurt van Dortmund '
-                       'bent. Parkeren kan hier echt een helse klus zijn, dus neem je tijd en geniet van de sfeer.',
+                       'bent. Parkeren kan hier echt een helse klus zijn, dus neem je tijd en geniet van de sfeer. Zit '
+                       'ook zeker vroeg genoeg op je plaats in het stadion. De show begint al tijdens de opwarming 😉',
                  'de': 'Wenn du mit dem Auto kommst, sei mindestens drei Stunden vor Anpfiff in der Nähe von Dortmund. '
-                       'Die Parkplatzsuche kann hier echt zur Qual werden, also nimm dir Zeit und genieß die Stimmung.',
+                       'Die Parkplatzsuche kann hier echt zur Qual werden, also nimm dir Zeit und genieß die Stimmung. '
+                       'Sei auch rechtzeitig auf deinem Platz im Stadion. Die Show beginnt schon beim Aufwärmen 😉',
                  'en': 'If you’re coming by car, make sure you’re near Dortmund at least three hours before kick-off. '
-                       'Parking here can be a real nightmare, so take your time and enjoy the atmosphere.'}},
+                       'Parking here can be a real nightmare, so take your time and enjoy the atmosphere. Also make '
+                       'sure you’re in your seat early. The show already starts during the warm-up 😉'}},
  'msa': {'nl': 'Vanbuiten lijkt het een grote grijze doos, maar binnen is het een schitterende arena. Hypermodern en '
                'met een eigen tramhalte vlak ernaast. Eigenlijk is ze een maatje te groot voor Fortuna, toch kom ik '
                'hier telkens graag terug. De ultras van Düsseldorf zorgen altijd voor lawaai en kleur, en het uitvak '
