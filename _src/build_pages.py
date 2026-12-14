@@ -3,7 +3,7 @@ plus sitemap.xml (met hreflang) en robots.txt.
 Gebruik: python3 build_pages.py <repo-map>
 Leest /tmp/sm.json (S en M uit _data.js) en _ratings.json (momentopname Supabase).
 """
-import json, sys, os, re, html, datetime
+import json, math, sys, os, re, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _anreise import A as A_DE, LINKS
 from _anreise_i18n import NL as A_NL, EN as A_EN
@@ -312,7 +312,7 @@ def page(k, lang):
 <meta name="theme-color" content="#161D27">
 <link rel="icon" type="image/png" href="/icon-192.png">
 {FONTS}
-<style>{CSS}</style>
+<style>{CSS}{TMAP_CSS}</style>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -320,6 +320,7 @@ def page(k, lang):
 <div class="top"><a class="back" href="/?lang={lang}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
 <h1>{soft(nm)}</h1>
+{travel_map(k, lang, CITY[lang].get(st["city"], st["city"]))}
 <p class="meta">{L['meta'](P, today)}</p>
 <div class="score">
 <div class="box"><b id="vTot">{num(sc['total'], 2, lang)}</b><span>{L['b1']}</span></div>
@@ -441,6 +442,61 @@ def overview(lang):
 </html>
 """
 
+
+GEO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_geo.json')))
+XY = {'sip': (7.4517, 51.4926), 'msa': (6.7333, 51.2615), 'vel': (7.0675, 51.5546), 'msv': (6.7786, 51.4084),
+      'bpk': (6.3855, 51.1746), 'rhe': (6.8750, 50.9336), 'boc': (7.2365, 51.4900), 'mew': (8.2244, 49.9842),
+      'lps': (6.9880, 49.2455), 'fws': (7.7765, 49.4345), 'ksc': (8.4128, 49.0201), 'tsg': (8.8877, 49.2381),
+      'tiv': (6.0939, 50.7932)}
+TM = {'nl': ('Antwerpen', 'heen en terug', 'vanaf Antwerpen'), 'de': ('Antwerpen', 'hin und zurück', 'ab Antwerpen'),
+      'en': ('Antwerp', 'round trip', 'from Antwerp')}
+
+
+def travel_map(k, lang, city):
+    if k not in XY or k not in KM:
+        return ''
+    slon, slat = XY[k]
+    alon, alat = 4.40, 51.22
+    W, R, pad = 360, 2.1, 1.5
+    kk = math.cos(math.radians((alat + slat) / 2))
+    lo0, lo1 = min(alon, slon) - pad, max(alon, slon) + pad
+    la0, la1 = min(alat, slat) - pad * .75, max(alat, slat) + pad * .75
+    w, h = (lo1 - lo0) * kk, la1 - la0
+    if w / h < R:
+        dd = (h * R / kk - (lo1 - lo0)) / 2; lo0 -= dd; lo1 += dd
+    else:
+        dd = ((lo1 - lo0) * kk / R - h) / 2; la0 -= dd; la1 += dd
+    sc = W / ((lo1 - lo0) * kk); H = (la1 - la0) * sc
+    P = lambda lo, la: ((lo - lo0) * kk * sc, (la1 - la) * sc)
+    def pth(g):
+        polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        out = ''
+        for poly in polys:
+            for ring in poly:
+                pts, last = [], None
+                for x, y in (P(*p) for p in ring):
+                    if -60 < x < W + 60 and -60 < y < H + 60 or True:
+                        if last is None or abs(x - last[0]) + abs(y - last[1]) > 1.0:
+                            pts.append((x, y)); last = (x, y)
+                if len(pts) > 3:
+                    out += 'M' + 'L'.join('%.0f,%.0f' % p for p in pts) + 'Z'
+        return out
+    ax, ay = P(alon, alat); sx, sy = P(slon, slat); mx, my = (ax + sx) / 2, (ay + sy) / 2 - 22
+    right = sx < W - 90
+    a, rt, fr = TM[lang]
+    svg = (f'<svg viewBox="0 0 {W} {H:.0f}" role="img" aria-label="{e(a)} → {e(city)}"><defs><clipPath id="tmc"><rect width="{W}" height="{H:.0f}" rx="14"/></clipPath></defs>'
+           f'<g clip-path="url(#tmc)"><rect width="{W}" height="{H:.0f}" fill="#1A212C"/>'
+           f'<path d="{pth(GEO["fr"])}{pth(GEO["nl"])}{pth(GEO["lu"])}" fill="#202835" stroke="#2E3848" stroke-width="1"/>'
+           f'<path d="{pth(GEO["be"])}" fill="#27303D" stroke="#3A4556" stroke-width="1"/>'
+           f'<path d="{pth(GEO["de"])}" fill="#2F3A4A" stroke="#4A5668" stroke-width="1.2" stroke-linejoin="round"/>'
+           f'<path d="M{ax:.0f},{ay:.0f} Q{mx:.0f},{my:.0f} {sx:.0f},{sy:.0f}" fill="none" stroke="#EBC55F" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>'
+           f'<circle cx="{ax:.0f}" cy="{ay:.0f}" r="5" fill="#E9ECF1" stroke="#161D27" stroke-width="2"/><circle cx="{sx:.0f}" cy="{sy:.0f}" r="8" fill="#EBC55F" stroke="#161D27" stroke-width="2"/>'
+           f'<text x="{ax - 9:.0f}" y="{ay + 17:.0f}" text-anchor="end" fill="#C9D1D9" font-size="12" font-weight="700">{e(a)}</text>'
+           f'<text x="{sx + (13 if right else -13):.0f}" y="{sy + 5:.0f}" text-anchor="{"start" if right else "end"}" fill="#fff" font-size="13" font-weight="700">{e(city)}</text></g></svg>')
+    km = f'{KM[k]:,}'.replace(',', '.' if lang != 'en' else ',')
+    return (f'<div class="tmap"><div class="tm-in">{svg}</div><div class="tm-f"><span>🚗 <b>{km} km</b> {rt}</span><span class="tm-a">{fr}</span></div></div>')
+
+TMAP_CSS = ".tmap{margin:16px 0 20px;background:#1F2733;border:1px solid #2A3340;border-radius:20px;overflow:hidden}.tm-in{padding:6px}.tmap svg{display:block;width:100%;height:auto;font-family:Archivo,sans-serif}.tm-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 16px 12px;font-size:15px;color:#C9D1D9}.tm-f b{color:#EBC55F}.tm-a{color:#8A94A3}"
 
 entries = [f'<url><loc>{BASE}/</loc><lastmod>{TODAY.isoformat()}</lastmod></url>']
 for lang in LANGS:
