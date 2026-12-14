@@ -21,6 +21,7 @@ RA = {r['match_id']: float(r['stars']) for r in R['a']}
 TODAY = datetime.date.today()
 LANGS = ['de', 'nl', 'en']
 PREFIX = {'de': '', 'nl': '/nl', 'en': '/en'}
+GC_JS = "<script>(()=>{try{if(localStorage.getItem('stadionsPin'))return}catch(e){}if(location.protocol==='file:')return;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://duitsevoetbalbeleving.goatcounter.com/count';document.body.appendChild(s);document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.goatcounter||!window.goatcounter.count)return;const h=a.getAttribute('href')||'';const n=/tiktok\\.com/.test(h)?'tiktok-video':/^https?:/.test(h)?'externe-link':null;if(n)window.goatcounter.count({path:'klik-'+n,title:n,event:true})})})();</script>"
 
 CLUB = {
     'sip': 'Borussia Dortmund', 'msa': 'Fortuna Düsseldorf', 'vel': 'FC Schalke 04', 'msv': 'MSV Duisburg',
@@ -342,6 +343,7 @@ def page(k, lang):
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
 <script>{live(k, lang)}</script>
+{GC_JS}
 </body>
 </html>
 """
@@ -438,6 +440,7 @@ def overview(lang):
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
 <script>{js}</script>
+{GC_JS}
 </body>
 </html>
 """
@@ -498,7 +501,8 @@ def travel_map(k, lang, city):
 
 TMAP_CSS = ".tmap{margin:16px 0 20px;background:#1F2733;border:1px solid #2A3340;border-radius:20px;overflow:hidden}.tm-in{padding:6px}.tmap svg{display:block;width:100%;height:auto;font-family:Archivo,sans-serif}.tm-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 16px 12px;font-size:15px;color:#C9D1D9}.tm-f b{color:#EBC55F}.tm-a{color:#8A94A3}"
 
-entries = [f'<url><loc>{BASE}/</loc><lastmod>{TODAY.isoformat()}</lastmod></url>']
+_ha = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{PREFIX[l]}/"/>' for l in LANGS)
+entries = [f'<url><loc>{BASE}{PREFIX[l]}/</loc><lastmod>{TODAY.isoformat()}</lastmod>{_ha}</url>' for l in LANGS]
 for lang in LANGS:
     for k in order:
         dd = os.path.join(REPO, PREFIX[lang].strip('/'), 'stadion', slug(k))

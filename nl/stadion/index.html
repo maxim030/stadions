@@ -87,5 +87,6 @@ const all=mean(Object.values(RM)),sc={};D.keys.forEach(k=>{const sf=D.mids.filte
 const g=document.getElementById('grid');const order=D.keys.filter(k=>sc[k]).sort((x,y)=>sc[y]-sc[x]);
 order.forEach((k,i)=>{const c=g.querySelector('[data-k="'+k+'"]');if(!c)return;c.querySelector('.rk').textContent=i+1;c.querySelector('.gs b').textContent=f(sc[k],2);c.classList.toggle('first',i===0);g.appendChild(c)});
 }).catch(()=>{})})();</script>
+<script>(()=>{try{if(localStorage.getItem('stadionsPin'))return}catch(e){}if(location.protocol==='file:')return;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://duitsevoetbalbeleving.goatcounter.com/count';document.body.appendChild(s);document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.goatcounter||!window.goatcounter.count)return;const h=a.getAttribute('href')||'';const n=/tiktok\.com/.test(h)?'tiktok-video':/^https?:/.test(h)?'externe-link':null;if(n)window.goatcounter.count({path:'klik-'+n,title:n,event:true})})})();</script>
 </body>
 </html>

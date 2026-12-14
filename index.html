@@ -1,11 +1,15 @@
 <!doctype html>
-<html lang="nl">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Duitse Voetbalbeleving · Stadion-Ranking Deutschland</title>
 <meta name="description" content="13 deutsche Stadien nach 40 Spielen bewertet: Stadion, Stimmung der Heim- und Gästefans. Persönliches Ranking + Fan-Tabelle von @duitsevoetbalbeleving.">
 <link rel="canonical" href="https://duitsevoetbalbeleving.be/">
+<link rel="alternate" hreflang="de" href="https://duitsevoetbalbeleving.be/">
+<link rel="alternate" hreflang="nl" href="https://duitsevoetbalbeleving.be/nl/">
+<link rel="alternate" hreflang="en" href="https://duitsevoetbalbeleving.be/en/">
+<link rel="alternate" hreflang="x-default" href="https://duitsevoetbalbeleving.be/">
 <meta name="google-site-verification" content="fV6ZM-o-uv3FaeC2vzeUtFYKTyl1y9ofiwuGghJ3DwM" />
 <meta property="og:type" content="website">
 <meta property="og:title" content="Duitse Voetbalbeleving · Auf der Tribüne">
@@ -16,9 +20,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161D27">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -382,7 +386,8 @@ const T = {
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
 };
 let lang = 'nl';
-try { lang = localStorage.getItem('stadionsLang') || ''; } catch (e) {}
+const PAGE_LANG = ''; /*PAGE_LANG*/
+try { lang = PAGE_LANG || localStorage.getItem('stadionsLang') || ''; if (PAGE_LANG) localStorage.setItem('stadionsLang', PAGE_LANG); } catch (e) { lang = PAGE_LANG; }
 try { const q = new URLSearchParams(location.search).get('lang'); if (q && ['nl', 'en', 'de'].includes(q)) { lang = q; localStorage.setItem('stadionsLang', q); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
 if (!T[lang]) { const n = (navigator.language || 'nl').slice(0, 2); lang = T[n] ? n : n === 'fr' ? 'nl' : 'en'; }
 const L = () => T[lang];
@@ -569,7 +574,7 @@ async function castVote(club) {
     const res = await rpc('cast_vote', { club });
     if (res === 'druk') { alert(L().busy); return false; }
     if (res !== 'ok') throw new Error(res);
-    myVote = club;
+    myVote = club; track('stem');
     try { localStorage.setItem('stadionsVote', club); } catch (err) {}
     closeOverlay();
     tab = 'fans'; open = null; render();
@@ -818,6 +823,17 @@ render();
 if (tab !== 'stadions') setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 50);
 loadRatings();
 // Bezoekersteller (GoatCounter, zonder cookies). Telt jouw eigen toestel niet mee zodra de beoordeelcode erop staat.
+function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'klik-' + name, title: name, event: true }); } catch (e) {} }
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a,button'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (/tiktok\.com/.test(h)) track(a.classList.contains('cta') || a.closest('footer') ? 'tiktok-profiel' : 'tiktok-video');
+  else if (a.classList.contains('gbar')) track('stadiongids-balk');
+  else if (a.classList.contains('guide')) track('stadiongids-stadion');
+  else if (a.classList.contains('mapsel')) track('kaart-club');
+  else if (a.closest('#stadSeg')) track('sorteer-' + a.dataset.v);
+  else if (/wa\.me|share/i.test(h + (a.id || '') + a.className)) track('delen');
+});
 (() => {
   let me = false;
   try { me = !!localStorage.getItem('stadionsPin') || location.hash === '#beoordelen'; } catch (e) {}
