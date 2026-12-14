@@ -304,6 +304,10 @@ def page(k, lang):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url(k, lang)}">
+<meta property="og:image" content="{BASE}/og-{lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#161D27">
 <link rel="icon" type="image/png" href="/icon-192.png">
@@ -414,6 +418,10 @@ def overview(lang):
 <meta property="og:title" content="{e(O['title'])}">
 <meta property="og:description" content="{e(O['desc'])}">
 <meta property="og:url" content="{ou(lang)}">
+<meta property="og:image" content="{BASE}/og-{lang}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161D27">
 <link rel="icon" type="image/png" href="/icon-192.png">
 {FONTS}
