@@ -143,12 +143,19 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .seg{display:inline-flex;gap:2px;padding:3px;margin-bottom:12px;border-radius:999px;background:#161D27;border:1px solid #252D3A}
 .seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:#A9B1BD;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed="true"]{background:#252D3A;color:#EBC55F}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:20px 0 10px}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.pc .nm{font-weight:700;font-size:14px;line-height:1.25;margin-bottom:3px;color:#fff;overflow-wrap:anywhere}
+.pc .vt{font-size:13px;color:#A9B1BD;margin-bottom:8px}
+.pc .blk{width:100%;border-radius:10px 10px 4px 4px;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;font-size:22px;background:#343E4D;border-top:3px solid}
+.pc.p1 .blk{height:70px;color:#EBC55F;border-color:#EBC55F}.pc.p2 .blk{height:52px;color:#C9D1D9;border-color:#AEB6C1}.pc.p3 .blk{height:40px;color:#D19A70;border-color:#C08458}
+.pc .cr{font-size:18px;margin-bottom:2px}.pc.me .nm{color:#EBC55F}
 .fr{display:grid;grid-template-columns:32px 1fr auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid #2A3340}
-.fr .p{font-family:'Archivo Black',sans-serif;color:#FF6B61;text-align:center}
+.fr .p{width:26px;height:26px;border-radius:50%;background:#343E4D;color:#C9D1D9;font-family:'Archivo Black',sans-serif;font-size:12px;display:flex;align-items:center;justify-content:center}
 .fr .n{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fr .c{font-weight:700;color:#EBC55F}
 .fr .bar{grid-column:2/4;height:6px;border-radius:3px;background:#252D3A;overflow:hidden}
-.fr .bar i{display:block;height:100%;background:#EBC55F;border-radius:3px}
+.fr .bar i{display:block;height:100%;background:#4A5668;border-radius:3px}.fr.me .bar i{background:#EBC55F}
 .fr.me .n{color:#EBC55F}
 .vbanner{display:flex;align-items:center;margin-top:20px;border-radius:16px;background:#242C3A;border:1px solid rgba(235,197,95,.45)}
 .vbanner[hidden]{display:none}
@@ -277,7 +284,7 @@ const T = {
     voteH: 'Voor welke club ben jij?', voteP: 'Kies je club. Anoniem, en je kan maar één keer stemmen.', searchPh: 'Zoek je club…',
     voted: (c) => `Jij stemde voor ${c} ✓`, shareBtn: 'Deel met je vrienden', skip: 'Eerst rondkijken', ovlP: 'Kies je club en zie waar jullie fans staan. Anoniem, één stem per toestel.',
     shareTxt: (c, p) => `Ik stemde voor ${c} in het fanklassement van @duitsevoetbalbeleving ⚽${p ? ` We staan op plaats ${p}.` : ''} Help mee naar nummer 1!`, pushH: 'Help je club naar boven! 🚀', pushP: (c, p) => `${p ? `${c} staat nu op plaats ${p}. ` : ''}Stuur dit naar je vrienden en je fangroepen: elke stem telt.`, waBtn: 'Deel via WhatsApp', moreBtn: 'Andere app', stadPage: 'Stadiongids →', showAll: (n) => `Toon alle ${n} wedstrijden`, kmTxt: 'heen en terug vanaf Antwerpen', guideBtn: 'Stadiongids: bereikbaarheid, sfeer & meer', guides: 'Stadiongidsen:', confirm: (c) => `Je kiest ${c}.\nJe stem kan daarna niet meer veranderd worden. Zeker?`,
-    rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
+    rankH: 'Fanklassement', vN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'}`, votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
   en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'The stadium guide has my experience, tips and how to get there for every stadium. The ranking shows how I rate each stadium and the atmosphere of the fans.', hbRank: 'Ranking', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
@@ -298,7 +305,7 @@ const T = {
     voteH: 'Who do you support?', voteP: 'Pick your club. Anonymous, and you can only vote once.', searchPh: 'Search your club…',
     voted: (c) => `You voted for ${c} ✓`, shareBtn: 'Share with friends', skip: 'Look around first', ovlP: 'Pick your club and see how your fans rank. Anonymous, one vote per device.',
     shareTxt: (c, p) => `I voted for ${c} in the @duitsevoetbalbeleving fan ranking ⚽${p ? ` We're in position ${p}.` : ''} Help us reach number 1!`, pushH: 'Push your club to the top! 🚀', pushP: (c, p) => `${p ? `${c} is currently in position ${p}. ` : ''}Send this to your friends and fan groups: every vote counts.`, waBtn: 'Share via WhatsApp', moreBtn: 'Other app', stadPage: 'Stadium guide →', showAll: (n) => `Show all ${n} matches`, kmTxt: 'round trip from Antwerp', guideBtn: 'Stadium guide: getting there, atmosphere & more', guides: 'Stadium guides:', confirm: (c) => `You picked ${c}.\nYour vote can't be changed afterwards. Sure?`,
-    rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
+    rankH: 'Fan ranking', vN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'}`, votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['Berlijn', 'Berlin'], ['(e.d.)', '(o.g.)']] },
   de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Im Stadionführer findest du zu jedem Stadion meinen Eindruck, Tipps und die Anreise. In der Rangliste siehst du, wie ich jedes Stadion und die Stimmung der Fans bewerte.', hbRank: 'Rangliste', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
@@ -319,7 +326,7 @@ const T = {
     voteH: 'Für welchen Verein bist du?', voteP: 'Wähle deinen Verein. Anonym, und du kannst nur einmal abstimmen.', searchPh: 'Verein suchen…',
     voted: (c) => `Du hast für ${c} gestimmt ✓`, shareBtn: 'Mit Freunden teilen', skip: 'Erst umschauen', ovlP: 'Wähle deinen Verein und sieh, wo eure Fans stehen. Anonym, eine Stimme pro Gerät.',
     shareTxt: (c, p) => `Ich habe für ${c} in der Fan-Tabelle von @duitsevoetbalbeleving gestimmt ⚽${p ? ` Wir stehen auf Platz ${p}.` : ''} Hilf uns auf Platz 1!`, pushH: 'Bring deinen Verein nach oben! 🚀', pushP: (c, p) => `${p ? `${c} steht gerade auf Platz ${p}. ` : ''}Schick das an deine Freunde und Fan-Gruppen: jede Stimme zählt.`, waBtn: 'Per WhatsApp teilen', moreBtn: 'Andere App', stadPage: 'Stadionführer →', showAll: (n) => `Alle ${n} Spiele anzeigen`, kmTxt: 'hin und zurück ab Antwerpen', guideBtn: 'Stadionführer: Anreise, Stimmung & mehr', guides: 'Stadionführer:', confirm: (c) => `Du wählst ${c}.\nDeine Stimme kann danach nicht mehr geändert werden. Sicher?`,
-    rankH: 'Fan-Tabelle', votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
+    rankH: 'Fan-Tabelle', vN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'}`, votesN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'} · live`, top10: 'Top 10', all: 'Alle',
     noVotes: 'Noch keine Stimmen. Sei der Erste!', busy: 'Gerade zu viele Stimmen auf einmal. Bitte in ein paar Minuten erneut versuchen.', voteFail: 'Abstimmen fehlgeschlagen. Prüfe dein Internet.', loading: 'Lädt…',
     words: [['Uitverkocht', 'Ausverkauft'], ['oefenmatch', 'Testspiel'], ['coronamaatregelen', 'Corona-Beschränkungen'], ['plaatsen', 'Plätze'], ['fans', 'Zuschauer'], ['Keulen', 'Köln'], ['Aken', 'Aachen'], ['Berlijn', 'Berlin'], ['(e.d.)', '(ET)'], ['(pen.)', '(Elfm.)']] }
 };
@@ -548,10 +555,14 @@ function renderFansRank() {
   const total = F.rank.reduce((a, r) => a + r.votes, 0);
   const max = F.rank.length ? F.rank[0].votes : 1;
   const rows = F.view === 'top' ? F.rank.slice(0, 10) : F.rank;
-  let pos = 0, prev = null;
+  const pod = rows.length >= 3;
+  const col = (r, p) => `<div class="pc p${p}${r.club === myVote ? ' me' : ''}">${p === 1 ? '<div class="cr" aria-hidden="true">👑</div>' : ''}<div class="nm">${esc(r.club)}</div><div class="vt">${L().vN(r.votes)}</div><div class="blk">${p}</div></div>`;
+  const rest = pod ? rows.slice(3) : rows;
+  const off = pod ? 3 : 0;
   return `<h3>${L().rankH}</h3><p class="sub">${L().votesN(total)}</p>
 <div class="seg" id="fanSeg"><button type="button" data-v="top" aria-pressed="${F.view === 'top'}">${L().top10}</button><button type="button" data-v="all" aria-pressed="${F.view === 'all'}">${L().all}${F.rank.length > 10 ? ` (${F.rank.length})` : ''}</button></div>
-${rows.length ? rows.map((r, i) => { if (r.votes !== prev) { pos = i + 1; prev = r.votes; } return `<div class="fr ${r.club === myVote ? 'me' : ''}"><span class="p">${pos}</span><span class="n">${esc(r.club)}</span><span class="c">${r.votes}</span><span class="bar"><i style="width:${Math.max(3, Math.round((r.votes / max) * 100))}%"></i></span></div>`; }).join('') : `<p class="sub">${L().noVotes}</p>`}`;
+${!rows.length ? `<p class="sub">${L().noVotes}</p>` : ''}${pod ? `<div class="pod">${col(rows[1], 2)}${col(rows[0], 1)}${col(rows[2], 3)}</div>` : ''}
+${rest.map((r, i) => `<div class="fr ${r.club === myVote ? 'me' : ''}"><span class="p">${i + 1 + off}</span><span class="n">${esc(r.club)}</span><span class="c">${r.votes}</span><span class="bar"><i style="width:${Math.max(3, Math.round((r.votes / max) * 100))}%"></i></span></div>`).join('')}`;
 }
 function renderFans(onlyRank) {
   document.getElementById('hint').textContent = '';
