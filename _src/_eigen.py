@@ -185,8 +185,9 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                '\n'
                'Man spürt hier diese typische Ruhrpott-Mentalität. Bodenständig, herzlich und voller Leidenschaft. '
                'Kurz vor Anpfiff wird das Licht gedimmt, überall gehen die Schals hoch und das ganze Stadion singt die '
-               'Vereinshymne und das alte Steigerlied. Das lohnt sich wirklich! Danach übernimmt die Nordkurve, 90 '
-               'Minuten lang. Hier wird nicht höflich geklatscht, hier wird mit ganzem Herzen gekämpft und angefeuert.',
+               'Vereinshymne und das alte Steigerlied. Das ist wirklich etwas Besonderes! Danach übernimmt die '
+               'Nordkurve, 90 Minuten lang. Hier wird nicht höflich geklatscht, hier wird mit ganzem Herzen gekämpft '
+               'und angefeuert.',
          'en': 'Anyone walking towards the Veltins-Arena for the first time immediately notices that Schalke 04 is no '
                'ordinary club. It feels like a village of its own on the edge of Gelsenkirchen. So get there early, so '
                'you can stroll around the huge club grounds with all their training pitches and past the old '
@@ -194,7 +195,7 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                '\n'
                'You can feel that typical Ruhr mentality here. Down to earth, warm-hearted and full of passion. Just '
                'before kick-off the lights dim, scarves go up everywhere and the whole stadium sings the club anthem '
-               'and the old miners’ song. It’s really worth it! Then the Nordkurve takes over, for 90 minutes '
+               'and the old miners’ song. It’s really something special! Then the Nordkurve takes over, for 90 minutes '
                'straight. Nobody claps politely here, people fight and cheer with all their heart.',
          'tip': {'nl': 'Kom je met de auto, reken er dan op dat parkeren daar niet simpel is.',
                  'de': 'Wenn du mit dem Auto kommst, stell dich auf eine schwierige Parkplatzsituation ein.',
