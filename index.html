@@ -228,9 +228,9 @@ DUITSEVOETBALBELEVING
 
 <main class="wrap">
 <div class="tabs" role="tablist" aria-label="Weergave">
-<button type="button" role="tab" data-tab="stadions" aria-selected="true" data-t="tStad">Stadions</button>
+<button type="button" role="tab" data-tab="ranking" aria-selected="true">Ranking</button>
 <button type="button" role="tab" data-tab="ploegen" aria-selected="false" data-t="tTeams">Clubs</button>
-<button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
+<button type="button" role="tab" data-tab="stadions" aria-selected="false" data-t="tStad">Stadions</button>
 <button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
 <div class="hint" id="hint"></div>
@@ -332,6 +332,7 @@ const MNOTE = {
 };
 
 const PAGES = {"tiv": {"slug": "tivoli-alemannia-aachen", "pos": 1}, "rhe": {"slug": "rheinenergiestadion-1-fc-koeln", "pos": 2}, "vel": {"slug": "veltins-arena-fc-schalke-04", "pos": 3}, "ksc": {"slug": "bbbank-wildpark-karlsruher-sc", "pos": 4}, "msa": {"slug": "merkur-spiel-arena-fortuna-duesseldorf", "pos": 5}, "sip": {"slug": "signal-iduna-park-borussia-dortmund", "pos": 6}, "mew": {"slug": "mewa-arena-1-fsv-mainz-05", "pos": 7}, "msv": {"slug": "msv-arena-msv-duisburg", "pos": 8}, "fws": {"slug": "fritz-walter-stadion-1-fc-kaiserslautern", "pos": 9}, "bpk": {"slug": "borussia-park-borussia-moenchengladbach", "pos": 10}, "lps": {"slug": "ludwigsparkstadion-1-fc-saarbruecken", "pos": 11}, "tsg": {"slug": "prezero-arena-tsg-hoffenheim", "pos": 12}, "boc": {"slug": "vonovia-ruhrstadion-vfl-bochum", "pos": 13}};
+const RSNAP = {"stadium": {"rhe": 4.5, "boc": 3.7, "lps": 4, "fws": 4, "tsg": 4.4, "mew": 4.3, "vel": 4.3, "sip": 4.3, "ksc": 4.3, "msv": 4.2, "msa": 4.5, "bpk": 4.2, "tiv": 4.6}, "match": {"10/09/2022|msa": 4, "21/04/2017|msa": 4, "29/08/2026|mew": 4.2, "28/01/2023|msv": 4, "25/02/2024|sip": 4.4, "28/11/2025|bpk": 4, "03/02/2018|bpk": 4, "19/09/2026|tiv": 5, "09/02/2019|sip": 4.3, "07/12/2019|sip": 4.7, "24/02/2019|sip": 4.5, "28/11/2018|sip": 3, "30/10/2022|vel": 5, "05/11/2015|sip": 4.2, "11/03/2018|sip": 4.8, "15/08/2026|sip": 3, "22/03/2026|msa": 4.2, "11/09/2022|msv": 4.5, "16/12/2017|sip": 4.4, "14/09/2024|bpk": 4.2, "26/01/2019|sip": 4.6, "20/11/2021|sip": 4.4, "27/01/2023|msa": 4.5, "25/08/2018|msa": 4, "19/05/2024|msa": 4.2, "30/08/2026|lps": 4.2, "31/10/2026|fws": 4.5, "06/10/2024|msa": 4, "25/11/2023|msa": 4.8, "22/03/2026|msv": 4.8, "11/11/2023|msv": 3.5, "17/02/2024|tsg": 2.3, "19/02/2023|sip": 4.6, "10/05/2025|tiv": 4.4, "08/03/2025|tiv": 4.5, "29/01/2023|vel": 4.4, "10/11/2018|rhe": 4.5, "27/11/2026|boc": 3.2, "05/04/2025|msa": 4.1, "17/02/2024|ksc": 4.7}, "away": {"15/08/2026|sip": 4, "25/02/2024|sip": 3, "27/01/2023|msa": 4.3, "09/02/2019|sip": 2, "26/01/2019|sip": 4, "28/11/2018|sip": 3, "10/09/2022|msa": 4.7, "21/04/2017|msa": 4.4, "05/11/2015|sip": 2, "06/10/2024|msa": 3.5, "22/03/2026|msv": 5, "25/08/2018|msa": 4, "11/11/2023|msv": 2, "28/01/2023|msv": 4, "19/09/2026|tiv": 5, "08/03/2025|tiv": 5, "10/11/2018|rhe": 5, "27/11/2026|boc": 3.5, "11/09/2022|msv": 4.6, "31/10/2026|fws": 5, "19/02/2023|sip": 4.5, "10/05/2025|tiv": 4.5, "29/01/2023|vel": 4.4, "30/10/2022|vel": 4.2, "07/12/2019|sip": 4.2, "24/02/2019|sip": 4.1, "29/08/2026|mew": 4.8, "11/03/2018|sip": 4.8, "30/08/2026|lps": 4.5, "16/12/2017|sip": 1.8, "17/02/2024|tsg": 4.2, "22/03/2026|msa": 5, "19/05/2024|msa": 4.8, "25/11/2023|msa": 4.6, "03/02/2018|bpk": 0.3, "28/11/2025|bpk": 1, "14/09/2024|bpk": 4.2, "20/11/2021|sip": 4.4, "05/04/2025|msa": 4.6, "17/02/2024|ksc": 4.7}};
 
 
 // ---------- Talen ----------
@@ -437,7 +438,7 @@ const base = M.map((r) => {
 const SB = 'https://orciotkstclbqgahyozi.supabase.co';
 const SBKEY = 'sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
 const sbHead = { apikey: SBKEY, 'Content-Type': 'application/json' };
-const R = { stadium: {}, match: {}, away: {} };
+const R = typeof RSNAP === 'object' ? { stadium: { ...RSNAP.stadium }, match: { ...RSNAP.match }, away: { ...RSNAP.away } } : { stadium: {}, match: {}, away: {} };
 let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
@@ -523,7 +524,7 @@ const teamItems = Object.keys(teams).map((n) => ({
   id: 't:' + n, kicker: '', title: n, sub: () => L().record(teams[n].w, teams[n].d, teams[n].l), list: teams[n].list, where: true
 })).sort((a, b) => b.list.length - a.list.length || a.title.localeCompare(b.title));
 
-let tab = 'stadions', open = null, showAll = null;
+let tab = 'ranking', open = null, showAll = null;
 const listEl = document.getElementById('list');
 
 let rankView = 'stad';
@@ -862,9 +863,10 @@ document.getElementById('ovlLang').addEventListener('click', (e) => {
 
 applyLang();
 if (location.hash === '#fans') tab = 'fans';
-else if (location.hash === '#ranking') tab = 'ranking';
+else if (location.hash === '#stadions') tab = 'stadions';
+else if (location.hash === '#clubs') tab = 'ploegen';
 render();
-if (tab !== 'stadions') setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 50);
+if (location.hash) setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 50);
 loadRatings();
 // Bezoekersteller (GoatCounter, zonder cookies). Telt jouw eigen toestel niet mee zodra de beoordeelcode erop staat.
 function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'klik-' + name, title: name, event: true }); } catch (e) {} }

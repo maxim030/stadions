@@ -228,9 +228,9 @@ DUITSEVOETBALBELEVING
 
 <main class="wrap">
 <div class="tabs" role="tablist" aria-label="Weergave">
-<button type="button" role="tab" data-tab="stadions" aria-selected="true" data-t="tStad">Stadions</button>
+<button type="button" role="tab" data-tab="ranking" aria-selected="true">Ranking</button>
 <button type="button" role="tab" data-tab="ploegen" aria-selected="false" data-t="tTeams">Clubs</button>
-<button type="button" role="tab" data-tab="ranking" aria-selected="false">Ranking</button>
+<button type="button" role="tab" data-tab="stadions" aria-selected="false" data-t="tStad">Stadions</button>
 <button type="button" role="tab" data-tab="fans" aria-selected="false">Fans</button>
 </div>
 <div class="hint" id="hint"></div>
@@ -371,7 +371,7 @@ const base = M.map((r) => {
 const SB = 'https://orciotkstclbqgahyozi.supabase.co';
 const SBKEY = 'sb_publishable_-wxXyzm5BNlb_sMhQUDvtw_Uju_UBnX';
 const sbHead = { apikey: SBKEY, 'Content-Type': 'application/json' };
-const R = { stadium: {}, match: {}, away: {} };
+const R = typeof RSNAP === 'object' ? { stadium: { ...RSNAP.stadium }, match: { ...RSNAP.match }, away: { ...RSNAP.away } } : { stadium: {}, match: {}, away: {} };
 let pin = null;
 try { pin = localStorage.getItem('stadionsPin'); } catch (e) {}
 const mid = (m) => m.date + '|' + m.key;
@@ -457,7 +457,7 @@ const teamItems = Object.keys(teams).map((n) => ({
   id: 't:' + n, kicker: '', title: n, sub: () => L().record(teams[n].w, teams[n].d, teams[n].l), list: teams[n].list, where: true
 })).sort((a, b) => b.list.length - a.list.length || a.title.localeCompare(b.title));
 
-let tab = 'stadions', open = null, showAll = null;
+let tab = 'ranking', open = null, showAll = null;
 const listEl = document.getElementById('list');
 
 let rankView = 'stad';
@@ -796,9 +796,10 @@ document.getElementById('ovlLang').addEventListener('click', (e) => {
 
 applyLang();
 if (location.hash === '#fans') tab = 'fans';
-else if (location.hash === '#ranking') tab = 'ranking';
+else if (location.hash === '#stadions') tab = 'stadions';
+else if (location.hash === '#clubs') tab = 'ploegen';
 render();
-if (tab !== 'stadions') setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 50);
+if (location.hash) setTimeout(() => document.querySelector('.tabs').scrollIntoView({ block: 'start' }), 50);
 loadRatings();
 // Bezoekersteller (GoatCounter, zonder cookies). Telt jouw eigen toestel niet mee zodra de beoordeelcode erop staat.
 function track(name) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'klik-' + name, title: name, event: true }); } catch (e) {} }

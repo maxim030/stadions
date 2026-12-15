@@ -10,6 +10,8 @@ import json,sys,html
 sl=json.load(open('/tmp/slugs.json'));d=json.load(open('/tmp/sm.json'))
 t=open('_template.html').read()
 data=open('_data.js').read()+'\nconst PAGES = '+json.dumps(sl,ensure_ascii=False)+';\n'
+rs=json.load(open('_ratings.json'))
+data+='const RSNAP = '+json.dumps({'stadium':{r['stadium']:r['stars'] for r in rs['s']},'match':{r['match_id']:r['stars'] for r in rs['m']},'away':{r['match_id']:r['stars'] for r in rs['a']}})+';\n'
 links=''.join(f'<a href="/nl/stadion/{v["slug"]}/">{html.escape(d["S"][k]["name"])}</a>' for k,v in sl.items())
 out=t.replace('/*DATA*/',data).replace('<!--STADLINKS-->',links)
 open('out/index.html','w').write(out); open(sys.argv[1]+'/index.html','w').write(out)
