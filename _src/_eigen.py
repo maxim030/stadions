@@ -176,8 +176,8 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                '\n'
                'Je voelt hier die typische Ruhrgebied-mentaliteit. Nuchter, hartelijk en vol passie. Vlak voor de '
                'aftrap dimt het licht, gaan overal sjaals omhoog en zingt het hele stadion het clublied en het oude '
-               'mijnwerkerslied. Dat is echt de moeite! Daarna neemt de Nordkurve het over, 90 minuten lang. Hier '
-               'wordt niet beleefd geklapt, hier wordt gestreden en gesupporterd met heel het hart.',
+               'mijnwerkerslied. Dat is echt de moeite! Daarna neemt de Nordkurve het over, 90 minuten lang. Hier zit '
+               'niemand braaf te klappen. Hier supportert iedereen met heel zijn hart.',
          'de': 'Wer zum ersten Mal Richtung Veltins-Arena läuft, merkt sofort, dass Schalke 04 kein gewöhnlicher '
                'Verein ist. Es wirkt wie ein eigenes Dorf am Rand von Gelsenkirchen. Komm also früh genug, damit du in '
                'Ruhe über das riesige Vereinsgelände mit seinen vielen Trainingsplätzen schlendern kannst, vorbei an '
@@ -186,8 +186,8 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'Man spürt hier diese typische Ruhrpott-Mentalität. Bodenständig, herzlich und voller Leidenschaft. '
                'Kurz vor Anpfiff wird das Licht gedimmt, überall gehen die Schals hoch und das ganze Stadion singt die '
                'Vereinshymne und das alte Steigerlied. Das ist wirklich etwas Besonderes! Danach übernimmt die '
-               'Nordkurve, 90 Minuten lang. Hier wird nicht höflich geklatscht, hier wird mit ganzem Herzen gekämpft '
-               'und angefeuert.',
+               'Nordkurve, 90 Minuten lang. Hier sitzt niemand brav da und klatscht. Hier ist jeder mit ganzem Herzen '
+               'dabei.',
          'en': 'Anyone walking towards the Veltins-Arena for the first time immediately notices that Schalke 04 is no '
                'ordinary club. It feels like a village of its own on the edge of Gelsenkirchen. So get there early, so '
                'you can stroll around the huge club grounds with all their training pitches and past the old '
@@ -196,7 +196,7 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
                'You can feel that typical Ruhr mentality here. Down to earth, warm-hearted and full of passion. Just '
                'before kick-off the lights dim, scarves go up everywhere and the whole stadium sings the club anthem '
                'and the old miners’ song. It’s really something special! Then the Nordkurve takes over, for 90 minutes '
-               'straight. Nobody claps politely here, people fight and cheer with all their heart.',
+               'straight. Nobody just sits there clapping politely. Everyone here supports with all their heart.',
          'tip': {'nl': 'Kom je met de auto, reken er dan op dat parkeren daar niet simpel is.',
                  'de': 'Wenn du mit dem Auto kommst, stell dich auf eine schwierige Parkplatzsituation ein.',
                  'en': 'If you’re coming by car, be prepared for difficult parking.'}},
