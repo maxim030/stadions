@@ -172,31 +172,30 @@ E = {'sip': {'nl': 'Het blijft elke keer weer indrukwekkend om dit iconische sta
  'vel': {'nl': 'Wie voor het eerst richting de Veltins-Arena loopt, merkt meteen dat Schalke 04 geen gewone club is. '
                'Het lijkt wel een eigen dorp aan de rand van Gelsenkirchen. Kom dus ruim op tijd, zodat je rustig kan '
                'rondlopen over het enorme clubterrein met zijn vele trainingsvelden en langs de oude lichtmasten van '
-               'het legendarische Parkstadion, die er nog altijd als stille getuigen staan.\n'
+               'het legendarische Parkstadion.\n'
                '\n'
                'Je voelt hier die typische Ruhrgebied-mentaliteit. Nuchter, hartelijk en vol passie. Vlak voor de '
                'aftrap dimt het licht, gaan overal sjaals omhoog en zingt het hele stadion het clublied en het oude '
-               'mijnwerkerslied. Daar krijg je het warm en koud van. Daarna neemt de Nordkurve het over, 90 minuten '
-               'lang. Hier wordt niet beleefd geklapt, hier wordt gestreden en gesupporterd met heel het hart.',
+               'mijnwerkerslied. Dat is echt de moeite! Daarna neemt de Nordkurve het over, 90 minuten lang. Hier '
+               'wordt niet beleefd geklapt, hier wordt gestreden en gesupporterd met heel het hart.',
          'de': 'Wer zum ersten Mal Richtung Veltins-Arena läuft, merkt sofort, dass Schalke 04 kein gewöhnlicher '
                'Verein ist. Es wirkt wie ein eigenes Dorf am Rand von Gelsenkirchen. Komm also früh genug, damit du in '
                'Ruhe über das riesige Vereinsgelände mit seinen vielen Trainingsplätzen schlendern kannst, vorbei an '
-               'den alten Flutlichtmasten des legendären Parkstadions, die dort noch immer als stille Zeugen stehen.\n'
+               'den alten Flutlichtmasten des legendären Parkstadions.\n'
                '\n'
                'Man spürt hier diese typische Ruhrpott-Mentalität. Bodenständig, herzlich und voller Leidenschaft. '
                'Kurz vor Anpfiff wird das Licht gedimmt, überall gehen die Schals hoch und das ganze Stadion singt die '
-               'Vereinshymne und das alte Steigerlied. Da läuft es dir heiß und kalt den Rücken runter. Danach '
-               'übernimmt die Nordkurve, 90 Minuten lang. Hier wird nicht höflich geklatscht, hier wird mit ganzem '
-               'Herzen gekämpft und angefeuert.',
+               'Vereinshymne und das alte Steigerlied. Das lohnt sich wirklich! Danach übernimmt die Nordkurve, 90 '
+               'Minuten lang. Hier wird nicht höflich geklatscht, hier wird mit ganzem Herzen gekämpft und angefeuert.',
          'en': 'Anyone walking towards the Veltins-Arena for the first time immediately notices that Schalke 04 is no '
                'ordinary club. It feels like a village of its own on the edge of Gelsenkirchen. So get there early, so '
                'you can stroll around the huge club grounds with all their training pitches and past the old '
-               'floodlight pylons of the legendary Parkstadion, which still stand there as silent witnesses.\n'
+               'floodlight pylons of the legendary Parkstadion.\n'
                '\n'
                'You can feel that typical Ruhr mentality here. Down to earth, warm-hearted and full of passion. Just '
                'before kick-off the lights dim, scarves go up everywhere and the whole stadium sings the club anthem '
-               'and the old miners’ song. It sends shivers down your spine. Then the Nordkurve takes over, for 90 '
-               'minutes straight. Nobody claps politely here, people fight and cheer with all their heart.',
+               'and the old miners’ song. It’s really worth it! Then the Nordkurve takes over, for 90 minutes '
+               'straight. Nobody claps politely here, people fight and cheer with all their heart.',
          'tip': {'nl': 'Kom je met de auto, reken er dan op dat parkeren daar niet simpel is.',
                  'de': 'Wenn du mit dem Auto kommst, stell dich auf eine schwierige Parkplatzsituation ein.',
                  'en': 'If you’re coming by car, be prepared for difficult parking.'}},
