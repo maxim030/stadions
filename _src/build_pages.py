@@ -22,7 +22,7 @@ TODAY = datetime.date.today()
 LANGS = ['de', 'nl', 'en']
 PREFIX = {'de': '', 'nl': '/nl', 'en': '/en'}
 HOME = {'de': '/?lang=de', 'nl': '/nl/', 'en': '/en/'}
-SHARE_JS = "<script>(()=>{const b=document.getElementById('shareBtn');if(!b)return;b.addEventListener('click',async()=>{const u=location.href.split('#')[0],t=document.title;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'klik-deel-gids',title:'deel-gids',event:true})}catch(e){}if(navigator.share){try{await navigator.share({title:t,url:u})}catch(e){}return}try{await navigator.clipboard.writeText(u);const s=b.querySelector('span'),o=s.textContent;s.textContent=b.dataset.done;setTimeout(()=>s.textContent=o,2000)}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(t+' '+u)}})})();</script>"
+SHARE_JS = "<script>(()=>{try{const a=document.querySelector('.back[data-ov]');const r=document.referrer?new URL(document.referrer):null;if(a&&r&&r.origin===location.origin&&r.pathname===a.dataset.ov){a.href=a.dataset.ov;a.textContent=a.dataset.ovt}}catch(e){}})();(()=>{const b=document.getElementById('shareBtn');if(!b)return;b.addEventListener('click',async()=>{const u=location.href.split('#')[0],t=document.title;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'klik-deel-gids',title:'deel-gids',event:true})}catch(e){}if(navigator.share){try{await navigator.share({title:t,url:u})}catch(e){}return}try{await navigator.clipboard.writeText(u);const s=b.querySelector('span'),o=s.textContent;s.textContent=b.dataset.done;setTimeout(()=>s.textContent=o,2000)}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(t+' '+u)}})})();</script>"
 GC_JS = "<script>(()=>{try{if(localStorage.getItem('stadionsPin'))return}catch(e){}if(location.protocol==='file:')return;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://duitsevoetbalbeleving.goatcounter.com/count';document.body.appendChild(s);document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.goatcounter||!window.goatcounter.count)return;const h=a.getAttribute('href')||'';const n=/tiktok\\.com/.test(h)?'tiktok-video':/^https?:/.test(h)?'externe-link':null;if(n)window.goatcounter.count({path:'klik-'+n,title:n,event:true})})})();</script>"
 
 CLUB = {
@@ -320,7 +320,7 @@ def page(k, lang):
 </head>
 <body>
 <div class="wrap">
-<div class="top"><a class="back" href="{HOME[lang]}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
+<div class="top"><a class="back" href="{HOME[lang]}" data-ov="{PREFIX[lang]}/stadion/" data-ovt="← {OVT[lang]['all']}">← {L['back2']}</a><nav class="langs" aria-label="Language">{langs}</nav></div>
 <p class="k">{e(c)} · {e(city)}</p>
 <h1>{soft(nm)}</h1>
 {travel_map(k, lang, CITY[lang].get(st["city"], st["city"]))}
