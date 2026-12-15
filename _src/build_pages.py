@@ -22,6 +22,7 @@ TODAY = datetime.date.today()
 LANGS = ['de', 'nl', 'en']
 PREFIX = {'de': '', 'nl': '/nl', 'en': '/en'}
 HOME = {'de': '/?lang=de', 'nl': '/nl/', 'en': '/en/'}
+SHARE_JS = "<script>(()=>{const b=document.getElementById('shareBtn');if(!b)return;b.addEventListener('click',async()=>{const u=location.href.split('#')[0],t=document.title;try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'klik-deel-gids',title:'deel-gids',event:true})}catch(e){}if(navigator.share){try{await navigator.share({title:t,url:u})}catch(e){}return}try{await navigator.clipboard.writeText(u);const s=b.querySelector('span'),o=s.textContent;s.textContent=b.dataset.done;setTimeout(()=>s.textContent=o,2000)}catch(e){location.href='https://wa.me/?text='+encodeURIComponent(t+' '+u)}})})();</script>"
 GC_JS = "<script>(()=>{try{if(localStorage.getItem('stadionsPin'))return}catch(e){}if(location.protocol==='file:')return;const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://duitsevoetbalbeleving.goatcounter.com/count';document.body.appendChild(s);document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||!window.goatcounter||!window.goatcounter.count)return;const h=a.getAttribute('href')||'';const n=/tiktok\\.com/.test(h)?'tiktok-video':/^https?:/.test(h)?'externe-link':null;if(n)window.goatcounter.count({path:'klik-'+n,title:n,event:true})})})();</script>"
 
 CLUB = {
@@ -113,7 +114,7 @@ T = {
     games=lambda nm, n: f'Meine {"Spiele" if n > 1 else "Spiel"} {A[1]} {nm}', clock='Uhr',
     home='Heimfans', away='Gästefans', goals='Tore', tt='TikTok-Video',
     vote=lambda c: f'<b>Fan von {c}?</b> Stimm in der Fan-Tabelle für deinen Verein ab – anonym, eine Stimme pro Gerät.',
-    voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
+    share='Diesen Stadionführer teilen', copied='Link kopiert ✓', voteBtn='Jetzt abstimmen', others='Weitere Stadien in meinem Ranking', back='← Komplettes Ranking & alle Spiele',
     km=lambda n: f'{n} km hin und zurück ab Antwerpen.',
     open='Anzeigen', showAll=lambda n: f'Alle {n} Spiele anzeigen', back2='Zurück',
     tipH='Tipp', own='Mein Eindruck', ownBy='Maxim, @duitsevoetbalbeleving',
@@ -136,7 +137,7 @@ T = {
     games=lambda nm, n: f'Mijn {"wedstrijden" if n > 1 else "wedstrijd"} in {nm}', clock='',
     home='Thuisfans', away='Uitfans', goals='Doelpunten', tt='TikTok-video',
     vote=lambda c: f'<b>Supporter van {c}?</b> Stem in het fanklassement voor je club – anoniem, één stem per toestel.',
-    voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
+    share='Deel deze gids', copied='Link gekopieerd ✓', voteBtn='Stem nu', others='Andere stadions in mijn ranking', back='← Volledige ranking en alle wedstrijden',
     km=lambda n: f'{n} km heen en terug vanaf Antwerpen.',
     open='Toon', showAll=lambda n: f'Toon alle {n} wedstrijden', back2='Terug',
     tipH='Tip', own='Mijn ervaring', ownBy='Maxim, @duitsevoetbalbeleving',
@@ -159,7 +160,7 @@ T = {
     games=lambda nm, n: f'My {"matches" if n > 1 else "match"} at {nm}', clock='',
     home='Home fans', away='Away fans', goals='Goals', tt='TikTok video',
     vote=lambda c: f'<b>Do you support {c}?</b> Vote for your club in the fan table – anonymous, one vote per device.',
-    voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
+    share='Share this guide', copied='Link copied ✓', voteBtn='Vote now', others='Other stadiums in my ranking', back='← Full ranking & all matches',
     km=lambda n: f'{n} km round trip from Antwerp.',
     open='Show', showAll=lambda n: f'Show all {n} matches', back2='Back',
     tipH='Tip', own='My experience', ownBy='Maxim, @duitsevoetbalbeleving',
@@ -337,6 +338,7 @@ def page(k, lang):
 <h2>{L['games'](soft(nm), n)}</h2>
 {''.join(rows[:3])}{(f'<details class="more"><summary>{L["showAll"](n)}</summary>' + ''.join(rows[3:]) + '</details>') if n > 3 else ''}
 <div class="vote"><p>{L['vote'](e(c))}</p><a class="cta" href="{HOME[lang]}#fans">{L['voteBtn']}</a></div>
+<p class="shr"><button type="button" id="shareBtn" data-done="{L['copied']}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg><span>{L['share']}</span></button></p>
 <h2>{L['others']}</h2>
 <div class="others" id="others">{others}</div>
 <p style="margin-top:18px"><a class="cta" href="{PREFIX[lang]}/stadion/">📖 {OVT[lang]['all']}</a></p>
@@ -344,7 +346,7 @@ def page(k, lang):
 <footer>© {TODAY.year} Duitse Voetbalbeleving · <a href="https://www.tiktok.com/@duitsevoetbalbeleving">@duitsevoetbalbeleving</a></footer>
 </div>
 <script>{live(k, lang)}</script>
-{GC_JS}
+{SHARE_JS}{GC_JS}
 </body>
 </html>
 """
@@ -500,7 +502,7 @@ def travel_map(k, lang, city):
     km = f'{KM[k]:,}'.replace(',', '.' if lang != 'en' else ',')
     return (f'<div class="tmap"><div class="tm-in">{svg}</div><div class="tm-f"><span>🚗 <b>{km} km</b> {rt}</span><span class="tm-a">{fr}</span></div></div>')
 
-TMAP_CSS = ".tmap{margin:16px 0 20px;background:#1F2733;border:1px solid #2A3340;border-radius:20px;overflow:hidden}.tm-in{padding:6px}.tmap svg{display:block;width:100%;height:auto;font-family:Archivo,sans-serif}.tm-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 16px 12px;font-size:15px;color:#C9D1D9}.tm-f b{color:#EBC55F}.tm-a{color:#8A94A3}"
+TMAP_CSS = ".shr{margin:26px 0 6px}.shr button{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid #39424F;background:transparent;color:#C9D1D9;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.shr button:hover{border-color:#EBC55F;color:#EBC55F}.tmap{margin:16px 0 20px;background:#1F2733;border:1px solid #2A3340;border-radius:20px;overflow:hidden}.tm-in{padding:6px}.tmap svg{display:block;width:100%;height:auto;font-family:Archivo,sans-serif}.tm-f{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 16px 12px;font-size:15px;color:#C9D1D9}.tm-f b{color:#EBC55F}.tm-a{color:#8A94A3}"
 
 _ha = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{PREFIX[l]}/"/>' for l in LANGS)
 entries = [f'<url><loc>{BASE}{PREFIX[l]}/</loc><lastmod>{TODAY.isoformat()}</lastmod>{_ha}</url>' for l in LANGS]

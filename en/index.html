@@ -173,6 +173,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .ovl-skip{align-self:center;min-height:44px;margin-top:8px;padding:0 12px;border:0;background:none;color:#8A94A3;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
 .hero h1::before{content:'';display:block;width:66px;height:10px;margin-bottom:16px;border-radius:3px;outline:1px solid rgba(255,255,255,.8);background:linear-gradient(90deg,#000 0 33.33%,#DD0000 33.33% 66.66%,#FFCE00 66.66%)}
 .lead2{margin:10px 0 0;max-width:640px;font-size:16px;line-height:1.5;color:#8A94A3}
+.hbtns{display:flex;gap:10px;margin-top:18px;max-width:640px}.hbtns>*{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer}.hb1{background:#EBC55F;color:#161D27;border:0}.hb2{border:1px solid #4A5668;color:#E9ECF1;background:#1F2733}
 .lead-link{padding:0;border:0;background:none;color:#EBC55F;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 .lead-link:hover{text-decoration:underline}
 .note-tag{display:inline-flex;align-items:flex-start;gap:6px;margin:8px 0 0;padding:5px 10px;border-radius:10px;background:rgba(235,197,95,.12);border:1px solid rgba(235,197,95,.35);color:#EBC55F;font-size:13px;font-weight:600;line-height:1.3}
@@ -206,7 +207,8 @@ DUITSEVOETBALBELEVING
 <section class="wrap hero">
 <h1 class="display" data-t="title">Op de tribune</h1>
 <p class="lead" data-t="lead">Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.</p>
-<p class="lead2"><span data-t="lead2"></span> <button type="button" class="lead-link" id="toRanking" data-t="lead2Btn"></button></p>
+<p class="lead2"><span data-t="lead2"></span></p>
+<div class="hbtns"><a class="hb1" id="toGuide" href="/nl/stadion/"><span aria-hidden="true">📖</span> <span data-t="gbT"></span></a><button type="button" class="hb2" id="toRanking"><span aria-hidden="true">🏆</span> <span data-t="hbRank"></span></button></div>
 </section>
 
 <section class="wrap stats">
@@ -324,7 +326,7 @@ const PAGES = {"tiv": {"slug": "tivoli-alemannia-aachen", "pos": 1}, "rhe": {"sl
 
 // ---------- Talen ----------
 const T = {
-  nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'Ik geef sterren aan elk stadion en aan de sfeer van de thuis- en uitfans bij elke wedstrijd.', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
+  nl: { follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'In de stadiongids lees je per stadion mijn ervaring, tips en hoe je er geraakt. In de ranking zie je hoe ik elk stadion en de sfeer van de fans beoordeel.', hbRank: 'Ranking', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sKm: 'km onderweg', tStad: 'Stadions', tTeams: 'Clubs',
     editS: '✏️ Beoordeelmodus aan', editbar: 'Tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
     match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', gidsS: 'GIDS', gbT: 'Stadiongids', gbS: 'Alle stadions met mijn ervaring, tips en bereikbaarheid', hStad2: 'Tik op een stadion voor de wedstrijden. 🚗 = afstand heen en terug vanaf Antwerpen.', mapH: 'Thuismatch gezien', mapA: 'Enkel als uitploeg', mapTap: 'Tik op een bolletje op de kaart.', allClubs: (n) => `Toon alle ${n} clubs ↓`, mapGo: 'Wedstrijden ↓', inh: (n) => `± ${n} inwoners`, mln: (n) => `± ${n} miljoen inwoners`, hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
@@ -344,7 +346,7 @@ const T = {
     rankH: 'Fanklassement', votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
-  en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'I rate every stadium and the atmosphere of the home and away fans at every match.', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
+  en: { follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'The stadium guide has my experience, tips and how to get there for every stadium. The ranking shows how I rate each stadium and the atmosphere of the fans.', hbRank: 'Ranking', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sKm: 'km on the road', tStad: 'Stadiums', tTeams: 'Teams',
     editS: '✏️ Rating mode on', editbar: 'Tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
     match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', gidsS: 'GUIDE', gbT: 'Stadium guide', gbS: 'Every stadium with my experience, tips and how to get there', hStad2: 'Tap a stadium for the matches. 🚗 = round-trip distance from Antwerp.', mapH: 'Seen playing at home', mapA: 'Only seen away', mapTap: 'Tap a dot on the map.', allClubs: (n) => `Show all ${n} teams ↓`, mapGo: 'Matches ↓', inh: (n) => `approx. ${n} inhabitants`, mln: (n) => `approx. ${n} million inhabitants`, hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
@@ -365,7 +367,7 @@ const T = {
     rankH: 'Fan ranking', votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['Berlijn', 'Berlin'], ['(e.d.)', '(o.g.)']] },
-  de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Ich bewerte jedes Stadion und die Stimmung der Heim- und Gästefans bei jedem Spiel.', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
+  de: { follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Im Stadionführer findest du zu jedem Stadion meinen Eindruck, Tipps und die Anreise. In der Rangliste siehst du, wie ich jedes Stadion und die Stimmung der Fans bewerte.', hbRank: 'Rangliste', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sKm: 'km unterwegs', tStad: 'Stadien', tTeams: 'Vereine',
     editS: '✏️ Bewertungsmodus an', editbar: 'Tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
     match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', gidsS: 'FÜHRER', gbT: 'Stadionführer', gbS: 'Alle Stadien mit meinem Eindruck, Tipps und der Anreise', hStad2: 'Tippe auf ein Stadion für die Spiele. 🚗 = Strecke hin und zurück ab Antwerpen.', mapH: 'Heimspiel gesehen', mapA: 'Nur auswärts gesehen', mapTap: 'Tippe auf einen Punkt auf der Karte.', allClubs: (n) => `Alle ${n} Vereine anzeigen ↓`, mapGo: 'Spiele ↓', inh: (n) => `ca. ${n} Einwohner`, mln: (n) => `ca. ${n} Millionen Einwohner`, hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
@@ -407,6 +409,7 @@ function applyLang() {
   document.title = L().title + ' · Duitse Voetbalbeleving';
   document.getElementById('vbX').setAttribute('aria-label', L().close);
   document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = L()[el.dataset.t]));
+  const tg = document.getElementById('toGuide'); if (tg) tg.href = (lang === 'de' ? '' : '/' + lang) + '/stadion/';
   document.querySelectorAll('#lang button, #ovlLang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
   const os = document.getElementById('ovlSearch'); if (os) { os.placeholder = L().searchPh; os.setAttribute('aria-label', L().searchPh); }
 }
@@ -640,7 +643,7 @@ function updateBanner() {
 let mapSel = null, allClubs = false, stadSort = 'v';
 try { if (localStorage.getItem('stadionsSort') === 's') stadSort = 's'; } catch (e) {}
 function guideBar() {
-  return `<a class="gbar" href="${lang === 'de' ? '' : '/' + lang}/stadion/"><span aria-hidden="true">📖</span><span>${L().gbT}<small>${L().gbS}</small></span><span aria-hidden="true">→</span></a><div class="seg" id="stadSeg"><button type="button" data-v="v" aria-pressed="${stadSort === 'v'}">${L().sortV}</button><button type="button" data-v="s" aria-pressed="${stadSort === 's'}">${L().sortS}</button></div>`;
+  return `<div class="seg" id="stadSeg"><button type="button" data-v="v" aria-pressed="${stadSort === 'v'}">${L().sortV}</button><button type="button" data-v="s" aria-pressed="${stadSort === 's'}">${L().sortS}</button></div>`;
 }
 function popTxt(n) {
   const loc = lang === 'en' ? 'en-GB' : 'de-DE';
@@ -855,7 +858,7 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('a,button'); if (!a) return;
   const h = a.getAttribute('href') || '';
   if (/tiktok\.com/.test(h)) track(a.classList.contains('cta') || a.closest('footer') ? 'tiktok-profiel' : 'tiktok-video');
-  else if (a.classList.contains('gbar')) track('stadiongids-balk');
+  else if (a.id === 'toGuide') track('stadiongids-knop');
   else if (a.classList.contains('guide') || a.classList.contains('gbtn')) track('stadiongids-stadion');
   else if (a.closest('#stadSeg')) track('sorteer-' + a.dataset.v);
   else if (/wa\.me|share/i.test(h + (a.id || '') + a.className)) track('delen');
