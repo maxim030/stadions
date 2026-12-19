@@ -135,6 +135,7 @@ h1{margin:0;font-size:clamp(34px,8vw,88px);line-height:.98;letter-spacing:-1px}
 .clubs{margin-top:10px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
 .clubs button{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #252D3A;background:#242C3A;color:#E9ECF1;font:inherit;font-size:16px;font-weight:700;text-align:left;cursor:pointer}
 .clubs button:active{background:#EBC55F;color:#161D27}
+.poll .pk{margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#EBC55F}.poll h3{margin:0 0 6px}.poll .till{margin:0 0 12px;color:#C9D1D9;font-weight:700}.pastp summary{list-style:none;cursor:pointer;font-weight:800;min-height:28px;display:flex;align-items:center;justify-content:space-between}.pastp summary::-webkit-details-marker{display:none}.pastp summary::after{content:'↓';color:#EBC55F}.pastp[open] summary::after{content:'↑'}.pp{margin-top:16px;padding-top:14px;border-top:1px solid #252D3A}.pp .pk{margin:0 0 4px;font-size:12px;color:#8B95A5}.pp b{display:block;margin-bottom:4px}.fr .p.w{background:#EBC55F;color:#161D27}
 .voted{margin:0 0 14px;font-size:16px;font-weight:700;color:#EBC55F}
 .sharerow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}.share.wa{background:#25D366;color:#06140B}.share.alt{background:transparent;color:#E9ECF1;border:1px solid #39424F}.guide{display:flex;align-items:center;gap:10px;margin:14px 16px 6px;padding:14px 16px;border-radius:14px;background:rgba(235,197,95,.12);border:1px solid rgba(235,197,95,.4);color:#EBC55F;font-weight:700;text-decoration:none;font-size:15px}.guide span:nth-child(2){flex:1}.guide:hover{background:rgba(235,197,95,.2)}
 .showall{display:block;width:calc(100% - 32px);margin:10px 16px 16px;padding:13px;border-radius:14px;border:1px dashed #39424F;background:transparent;color:#EBC55F;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
@@ -270,7 +271,7 @@ DUITSEVOETBALBELEVING
 
 // ---------- Talen ----------
 const T = {
-  nl: { abMore: 'Lees verder ↓', abLess: 'Minder tonen ↑', abH: "Over mij", ab1: "Ik ben een Belg uit Antwerpen die sinds 2015 regelmatig naar Duitsland trekt voor het voetbal. Ik vind de Duitse voetbalcultuur gewoon geweldig.", ab2: "De stadions zitten er bijna altijd vol of hebben een hoge bezetting. De sfeer en gezelligheid zijn er telkens weer top. De ticketprijzen vallen goed mee. Een wedstrijd is er echt een uitstap voor het hele gezin. Je ziet er ook veel meer vrouwelijke supporters dan in België. Supporters van beide ploegen lopen er gewoon door elkaar en kunnen zelfs naast elkaar zitten. In België is zoiets echt ondenkbaar. En iedereen loopt trots rond in de kleuren van zijn club.", ab3: "Ik ben ook helemaal fan van hun 50+1‑regel. Die zorgt ervoor dat de leden de baas blijven over hun club, en niet een rijke investeerder. Dat vind ik heel sterk.", ab4: "Op deze site hou ik alles bij. Elke wedstrijd die ik zag, mijn ranking van de stadions en een gids per stadion. Gewoon voor het plezier.", follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'In de stadiongids lees je per stadion mijn ervaring, tips en hoe je er geraakt. In de ranking zie je hoe ik elk stadion en de sfeer van de fans beoordeel. Op de kaart zie je alle clubs die ik al zag spelen.', hbRank: 'Ranking', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
+  nl: { pollK: 'Vraag van de maand', pollTill: (d) => `⏳ Stemmen kan tot en met ${d}`, pollP: 'Kies een club. Na je stem zie je de tussenstand.', pollMine: (c) => `Jij stemde voor ${c} ✓`, pollPast: 'Vorige vragen', pollN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'}`, pollClosed: 'Deze vraag is ondertussen afgesloten.', pollWin: 'Winnaar', abMore: 'Lees verder ↓', abLess: 'Minder tonen ↑', abH: "Over mij", ab1: "Ik ben een Belg uit Antwerpen die sinds 2015 regelmatig naar Duitsland trekt voor het voetbal. Ik vind de Duitse voetbalcultuur gewoon geweldig.", ab2: "De stadions zitten er bijna altijd vol of hebben een hoge bezetting. De sfeer en gezelligheid zijn er telkens weer top. De ticketprijzen vallen goed mee. Een wedstrijd is er echt een uitstap voor het hele gezin. Je ziet er ook veel meer vrouwelijke supporters dan in België. Supporters van beide ploegen lopen er gewoon door elkaar en kunnen zelfs naast elkaar zitten. In België is zoiets echt ondenkbaar. En iedereen loopt trots rond in de kleuren van zijn club.", ab3: "Ik ben ook helemaal fan van hun 50+1‑regel. Die zorgt ervoor dat de leden de baas blijven over hun club, en niet een rijke investeerder. Dat vind ik heel sterk.", ab4: "Op deze site hou ik alles bij. Elke wedstrijd die ik zag, mijn ranking van de stadions en een gids per stadion. Gewoon voor het plezier.", follow: 'Volg op TikTok', title: 'Op de tribune', lead2: 'In de stadiongids lees je per stadion mijn ervaring, tips en hoe je er geraakt. In de ranking zie je hoe ik elk stadion en de sfeer van de fans beoordeel. Op de kaart zie je alle clubs die ik al zag spelen.', hbRank: 'Ranking', lead2Btn: 'Bekijk de ranking →', lead: 'Alle Duitse stadions die ik bezocht, met elke wedstrijd die ik er zag.',
     sMatches: 'wedstrijden', sStadiums: 'stadions', sGoals: 'doelpunten gezien', sKm: 'km onderweg', tStad: 'Stadions', tTeams: 'Kaart',
     editS: '✏️ Beoordeelmodus aan', editbar: 'Tik op een ster voor een hele score, met − en + pas je per 0,1 aan. Nog eens op dezelfde ster = wissen.', off: 'Uit',
     match: 'KEER', matches: 'KEER', m1: 'wedstrijd', mN: 'wedstrijden', gidsS: 'GIDS', gbT: 'Stadiongids', gbS: 'Alle stadions met mijn ervaring, tips en bereikbaarheid', hStad2: 'Tik op een stadion voor de wedstrijden. 🚗 = afstand heen en terug vanaf Antwerpen.', mapH: 'Thuismatch gezien', mapA: 'Enkel als uitploeg', mapTap: 'Tik op een bolletje op de kaart.', allClubs: (n) => `Toon alle ${n} clubs ↓`, mapGo: 'Wedstrijden ↓', inh: (n) => `± ${n} inwoners`, mln: (n) => `± ${n} miljoen inwoners`, hStad: 'Tik op een stadion voor de wedstrijden en de stadiongids. 🚗 = afstand heen en terug vanaf Antwerpen.',
@@ -290,7 +291,7 @@ const T = {
     rankH: 'Fanklassement', vN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'}`, votesN: (n) => `${n} ${n === 1 ? 'stem' : 'stemmen'} · live`, top10: 'Top 10', all: 'Alles',
     noVotes: 'Nog geen stemmen. Wees de eerste!', busy: 'Even te veel stemmen tegelijk. Probeer over een paar minuten opnieuw.', voteFail: 'Stemmen mislukt. Controleer je internet.', loading: 'Laden…',
     days: {}, words: [] },
-  en: { abMore: 'Read more ↓', abLess: 'Show less ↑', abH: "About me", ab1: "I'm a Belgian from Antwerp and I've been heading to Germany regularly for football since 2015. I just love German football culture.", ab2: "The stadiums are almost always sold out or close to it. The atmosphere is great every single time and you feel at home straight away. Tickets are reasonably priced. A match there is a proper family day out. You also see far more women in the stands than in Belgium. Fans of both teams simply mix and can even sit next to each other. In Belgium that would be unthinkable. And everyone proudly wears their club's colours.", ab3: "I'm also a big fan of the 50+1 rule. It makes sure the members stay in charge of their club, not some rich investor. I think that's brilliant.", ab4: "On this site I keep track of everything. Every match I saw, my stadium ranking and a guide to each stadium. Just for the fun of it.", follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'The stadium guide has my experience, tips and how to get there for every stadium. The ranking shows how I rate each stadium and the atmosphere of the fans. The map shows every club I have seen play.', hbRank: 'Ranking', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
+  en: { pollK: 'Question of the month', pollTill: (d) => `⏳ Voting closes on ${d}`, pollP: 'Pick a club. You will see the standings after voting.', pollMine: (c) => `You voted for ${c} ✓`, pollPast: 'Previous questions', pollN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'}`, pollClosed: 'This question has closed in the meantime.', pollWin: 'Winner', abMore: 'Read more ↓', abLess: 'Show less ↑', abH: "About me", ab1: "I'm a Belgian from Antwerp and I've been heading to Germany regularly for football since 2015. I just love German football culture.", ab2: "The stadiums are almost always sold out or close to it. The atmosphere is great every single time and you feel at home straight away. Tickets are reasonably priced. A match there is a proper family day out. You also see far more women in the stands than in Belgium. Fans of both teams simply mix and can even sit next to each other. In Belgium that would be unthinkable. And everyone proudly wears their club's colours.", ab3: "I'm also a big fan of the 50+1 rule. It makes sure the members stay in charge of their club, not some rich investor. I think that's brilliant.", ab4: "On this site I keep track of everything. Every match I saw, my stadium ranking and a guide to each stadium. Just for the fun of it.", follow: 'Follow on TikTok', title: 'On the terraces', lead2: 'The stadium guide has my experience, tips and how to get there for every stadium. The ranking shows how I rate each stadium and the atmosphere of the fans. The map shows every club I have seen play.', hbRank: 'Ranking', lead2Btn: 'See the ranking →', lead: 'Every German stadium I have visited, with every match I saw there.',
     sMatches: 'matches', sStadiums: 'stadiums', sGoals: 'goals seen', sKm: 'km on the road', tStad: 'Stadiums', tTeams: 'Map',
     editS: '✏️ Rating mode on', editbar: 'Tap a star for a whole score, use − and + to adjust by 0.1. Tap the same star again = clear.', off: 'Off',
     match: 'MATCH', matches: 'MATCHES', m1: 'match', mN: 'matches', gidsS: 'GUIDE', gbT: 'Stadium guide', gbS: 'Every stadium with my experience, tips and how to get there', hStad2: 'Tap a stadium for the matches. 🚗 = round-trip distance from Antwerp.', mapH: 'Seen playing at home', mapA: 'Only seen away', mapTap: 'Tap a dot on the map.', allClubs: (n) => `Show all ${n} teams ↓`, mapGo: 'Matches ↓', inh: (n) => `approx. ${n} inhabitants`, mln: (n) => `approx. ${n} million inhabitants`, hStad: 'Tap a stadium for the matches and the stadium guide. 🚗 = round-trip distance from Antwerp.',
@@ -311,7 +312,7 @@ const T = {
     rankH: 'Fan ranking', vN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'}`, votesN: (n) => `${n} ${n === 1 ? 'vote' : 'votes'} · live`, top10: 'Top 10', all: 'All',
     noVotes: 'No votes yet. Be the first!', busy: 'Too many votes at once. Please try again in a few minutes.', voteFail: 'Voting failed. Check your internet.', loading: 'Loading…',
     words: [['Uitverkocht', 'Sold out'], ['oefenmatch', 'friendly'], ['coronamaatregelen', 'COVID restrictions'], ['plaatsen', 'seats'], ['Keulen', 'Cologne'], ['Aken', 'Aachen'], ['Berlijn', 'Berlin'], ['(e.d.)', '(o.g.)']] },
-  de: { abMore: 'Weiterlesen ↓', abLess: 'Weniger anzeigen ↑', abH: "Über mich", ab1: "Ich bin Belgier aus Antwerpen und fahre seit 2015 regelmäßig zum Fußball nach Deutschland. Die deutsche Fußballkultur finde ich einfach großartig.", ab2: "Die Stadien sind fast immer ausverkauft oder zumindest richtig gut gefüllt. Die Stimmung ist jedes Mal klasse und man fühlt sich sofort wohl. Die Ticketpreise sind fair. Ein Spiel ist hier ein echter Familienausflug. Man sieht auch viel mehr Frauen im Stadion als in Belgien. Fans beider Mannschaften laufen einfach durcheinander und können sogar nebeneinander sitzen. In Belgien wäre so etwas wirklich undenkbar. Und jeder trägt stolz die Farben seines Vereins.", ab3: "Außerdem bin ich ein großer Fan der 50+1‑Regel. Sie sorgt dafür, dass die Mitglieder das Sagen in ihrem Verein haben und nicht irgendein reicher Investor. Das finde ich richtig stark.", ab4: "Auf dieser Seite halte ich alles fest. Jedes Spiel, das ich gesehen habe, mein Ranking der Stadien und einen Führer zu jedem Stadion. Einfach aus Spaß an der Sache.", follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Im Stadionführer findest du zu jedem Stadion meinen Eindruck, Tipps und die Anreise. In der Rangliste siehst du, wie ich jedes Stadion und die Stimmung der Fans bewerte. Auf der Karte siehst du alle Vereine, die ich schon live gesehen habe.', hbRank: 'Rangliste', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
+  de: { pollK: 'Frage des Monats', pollTill: (d) => `⏳ Abstimmen bis einschließlich ${d}`, pollP: 'Wähl einen Verein. Nach deiner Stimme siehst du den Zwischenstand.', pollMine: (c) => `Du hast für ${c} gestimmt ✓`, pollPast: 'Frühere Fragen', pollN: (n) => `${n} ${n === 1 ? 'Stimme' : 'Stimmen'}`, pollClosed: 'Diese Frage ist inzwischen geschlossen.', pollWin: 'Sieger', abMore: 'Weiterlesen ↓', abLess: 'Weniger anzeigen ↑', abH: "Über mich", ab1: "Ich bin Belgier aus Antwerpen und fahre seit 2015 regelmäßig zum Fußball nach Deutschland. Die deutsche Fußballkultur finde ich einfach großartig.", ab2: "Die Stadien sind fast immer ausverkauft oder zumindest richtig gut gefüllt. Die Stimmung ist jedes Mal klasse und man fühlt sich sofort wohl. Die Ticketpreise sind fair. Ein Spiel ist hier ein echter Familienausflug. Man sieht auch viel mehr Frauen im Stadion als in Belgien. Fans beider Mannschaften laufen einfach durcheinander und können sogar nebeneinander sitzen. In Belgien wäre so etwas wirklich undenkbar. Und jeder trägt stolz die Farben seines Vereins.", ab3: "Außerdem bin ich ein großer Fan der 50+1‑Regel. Sie sorgt dafür, dass die Mitglieder das Sagen in ihrem Verein haben und nicht irgendein reicher Investor. Das finde ich richtig stark.", ab4: "Auf dieser Seite halte ich alles fest. Jedes Spiel, das ich gesehen habe, mein Ranking der Stadien und einen Führer zu jedem Stadion. Einfach aus Spaß an der Sache.", follow: 'Folge auf TikTok', title: 'Auf der Tribüne', lead2: 'Im Stadionführer findest du zu jedem Stadion meinen Eindruck, Tipps und die Anreise. In der Rangliste siehst du, wie ich jedes Stadion und die Stimmung der Fans bewerte. Auf der Karte siehst du alle Vereine, die ich schon live gesehen habe.', hbRank: 'Rangliste', lead2Btn: 'Zur Rangliste →', lead: 'Alle deutschen Stadien, die ich besucht habe, mit jedem Spiel, das ich dort gesehen habe.',
     sMatches: 'Spiele', sStadiums: 'Stadien', sGoals: 'Tore gesehen', sKm: 'km unterwegs', tStad: 'Stadien', tTeams: 'Karte',
     editS: '✏️ Bewertungsmodus an', editbar: 'Tippe auf einen Stern für eine ganze Wertung, mit − und + änderst du um 0,1. Nochmal auf denselben Stern = löschen.', off: 'Aus',
     match: 'SPIEL', matches: 'SPIELE', m1: 'Spiel', mN: 'Spiele', gidsS: 'FÜHRER', gbT: 'Stadionführer', gbS: 'Alle Stadien mit meinem Eindruck, Tipps und der Anreise', hStad2: 'Tippe auf ein Stadion für die Spiele. 🚗 = Strecke hin und zurück ab Antwerpen.', mapH: 'Heimspiel gesehen', mapA: 'Nur auswärts gesehen', mapTap: 'Tippe auf einen Punkt auf der Karte.', allClubs: (n) => `Alle ${n} Vereine anzeigen ↓`, mapGo: 'Spiele ↓', inh: (n) => `ca. ${n} Einwohner`, mln: (n) => `ca. ${n} Millionen Einwohner`, hStad: 'Tippe auf ein Stadion für die Spiele und den Stadionführer. 🚗 = Strecke hin und zurück ab Antwerpen.',
@@ -509,9 +510,10 @@ try { myVote = localStorage.getItem('stadionsVote'); } catch (e) {}
 const sortKey = (n) => n.replace(/^(1\. |FC |SV |SC |VfL |VfB |TSV |SpVgg |SSV |FSV |KSV |KFC |BSG |SG |TSG |RB |BFC )+/, '');
 async function loadFans() {
   try {
-    const jobs = [rpc('fan_ranking', {})];
-    if (!F.clubs && !myVote) jobs.push(fetch(`${SB}/rest/v1/fan_clubs?select=name`, { headers: sbHead }).then((r) => r.json()));
-    const [rank, clubs] = await Promise.all(jobs);
+    const jobs = [rpc('fan_ranking', {}), rpc('polls_overview', {}).catch(() => null)];
+    if (!F.clubs) jobs.push(fetch(`${SB}/rest/v1/fan_clubs?select=name`, { headers: sbHead }).then((r) => r.json()));
+    const [rank, polls, clubs] = await Promise.all(jobs);
+    if (polls) P.list = polls;
     F.rank = rank.map((r) => ({ club: r.club, votes: Number(r.votes) }));
     if (clubs) F.clubs = clubs.map((c) => c.name).sort((a, b) => sortKey(a).localeCompare(sortKey(b), 'de'));
     if (tab === 'fans') renderFans(true);
@@ -554,6 +556,60 @@ function closeOverlay() {
   document.getElementById('ovl').hidden = true;
   document.body.style.overflow = '';
 }
+
+// ---------- Vraag van de maand ----------
+const P = { list: null, busy: false };
+const pollMineGet = (id) => { try { return localStorage.getItem('stadionsPoll' + id); } catch (e) { return null; } };
+const pollLabel = (p, c) => { if (p.kind === 'club') return c; const o = (p.options || []).find((x) => x.id === c); return o ? o[lang] || o.nl : c; };
+const pollDate = (iso) => new Date(new Date(iso).getTime() - 1).toLocaleDateString(lang === 'en' ? 'en-GB' : lang === 'de' ? 'de-DE' : 'nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
+const pollMonth = (iso) => new Date(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : lang === 'de' ? 'de-DE' : 'nl-BE', { month: 'long', year: 'numeric' });
+function pollBars(p, mine, limit) {
+  const res = p.results || [];
+  const max = res.length ? res[0].votes : 1;
+  return res.slice(0, limit).map((r) => {
+    const pos = res.filter((x) => x.votes > r.votes).length + 1;
+    return `<div class="fr ${r.choice === mine ? 'me' : ''}"><span class="p${pos === 1 ? ' w' : ''}">${pos}</span><span class="n">${esc(pollLabel(p, r.choice))}</span><span class="c">${r.votes}</span><span class="bar"><i style="width:${Math.max(3, Math.round((r.votes / max) * 100))}%"></i></span></div>`;
+  }).join('');
+}
+function pollChoices(p) {
+  if (p.kind === 'club') return F.clubs ? `<input class="search" id="pollSearch" type="search" placeholder="${L().searchPh}" autocomplete="off" aria-label="${L().searchPh}">
+<div class="clubs" id="pollList">${F.clubs.map((c) => `<button type="button" data-pc="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : `<p class="sub">${L().loading}</p>`;
+  return `<div class="clubs" id="pollList">${(p.options || []).map((o) => `<button type="button" data-pc="${esc(o.id)}">${esc(o[lang] || o.nl)}</button>`).join('')}</div>`;
+}
+function renderPollBox() {
+  const cur = (P.list || []).find((p) => p.active);
+  if (!cur) return '';
+  const mine = pollMineGet(cur.id);
+  const total = (cur.results || []).reduce((a, r) => a + r.votes, 0);
+  return `<p class="pk">${L().pollK}</p><h3>${esc(cur.q[lang] || cur.q.nl)}</h3><p class="sub till">${esc(L().pollTill(pollDate(cur.ends)))}</p>`
+    + (mine ? `<p class="voted">${esc(L().pollMine(pollLabel(cur, mine)))}</p><p class="sub">${L().votesN(total)}</p>${pollBars(cur, mine, 10)}`
+            : `<p class="sub">${L().pollP}</p>${pollChoices(cur)}`);
+}
+function renderPollPast() {
+  const past = (P.list || []).filter((p) => !p.active);
+  if (!past.length) return '';
+  return `<details class="panel pastp"><summary>${L().pollPast} (${past.length})</summary>${past.map((p) => {
+    const total = (p.results || []).reduce((a, r) => a + r.votes, 0);
+    return `<div class="pp"><p class="pk">${esc(pollMonth(p.starts))} · ${L().pollN(total)}</p><b>${esc(p.q[lang] || p.q.nl)}</b>${pollBars(p, pollMineGet(p.id), 3)}</div>`;
+  }).join('')}</details>`;
+}
+async function castPoll(choice) {
+  const cur = (P.list || []).find((p) => p.active);
+  if (!cur || P.busy || pollMineGet(cur.id)) return;
+  if (!confirm(L().confirm(pollLabel(cur, choice)))) return;
+  P.busy = true;
+  try {
+    const res = await rpc('cast_poll_vote', { pid: cur.id, choice });
+    if (res === 'druk') { alert(L().busy); return; }
+    if (res === 'gesloten') { alert(L().pollClosed); P.list = await rpc('polls_overview', {}); renderFans(false); return; }
+    if (res !== 'ok') throw new Error(res);
+    try { localStorage.setItem('stadionsPoll' + cur.id, choice); } catch (err) {}
+    track('stem-vraag');
+    P.list = await rpc('polls_overview', {}).catch(() => P.list);
+    renderFans(false);
+  } catch (err) { alert(L().voteFail); }
+  finally { P.busy = false; }
+}
 function renderFansRank() {
   const total = F.rank.reduce((a, r) => a + r.votes, 0);
   const max = F.rank.length ? F.rank[0].votes : 1;
@@ -571,7 +627,12 @@ function renderFans(onlyRank) {
   document.getElementById('hint').textContent = '';
   if (onlyRank && document.getElementById('fanRank')) {
     document.getElementById('fanRank').innerHTML = renderFansRank();
-    if (!myVote && F.clubs && !document.getElementById('clubList')) renderFans(false);
+    const pb = document.getElementById('pollBox');
+    const cur = (P.list || []).find((p) => p.active);
+    if (!myVote && F.clubs && !document.getElementById('clubList')) return renderFans(false);
+    if (cur && !pb) return renderFans(false);
+    if (pb && cur && (pollMineGet(cur.id) || !document.getElementById('pollList'))) pb.innerHTML = renderPollBox();
+    if (!document.getElementById('pollPast') && (P.list || []).some((p) => !p.active)) return renderFans(false);
     return;
   }
   const voteBox = myVote
@@ -580,7 +641,9 @@ function renderFans(onlyRank) {
     : `<h3>${L().voteH}</h3><p class="sub">${L().voteP}</p>
 ${F.clubs ? `<input class="search" id="clubSearch" type="search" placeholder="${L().searchPh}" autocomplete="off" aria-label="${L().searchPh}">
 <div class="clubs" id="clubList">${F.clubs.map((c) => `<button type="button" data-club="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : `<p class="sub">${L().loading}</p>`}`;
-  listEl.innerHTML = `<div class="panel">${voteBox}</div><div class="panel" id="fanRank">${renderFansRank()}</div>`;
+  const pollHtml = renderPollBox();
+  const pastHtml = renderPollPast();
+  listEl.innerHTML = `${pollHtml ? `<div class="panel poll" id="pollBox">${pollHtml}</div>` : ''}<div class="panel">${voteBox}</div><div class="panel" id="fanRank">${renderFansRank()}</div>${pastHtml ? `<div id="pollPast">${pastHtml}</div>` : ''}`;
 }
 
 function updateBanner() {
@@ -636,6 +699,11 @@ ${isOpen ? `<div class="matches">${i.key && PAGES[i.key] ? `<a class="guide" hre
 }
 
 listEl.addEventListener('input', (e) => {
+  if (e.target.id === 'pollSearch') {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#pollList button').forEach((b) => (b.hidden = q && !b.dataset.pc.toLowerCase().includes(q)));
+    return;
+  }
   if (e.target.id !== 'clubSearch') return;
   const q = e.target.value.trim().toLowerCase();
   document.querySelectorAll('#clubList button').forEach((b) => (b.hidden = q && !b.dataset.club.toLowerCase().includes(q)));
@@ -655,6 +723,8 @@ listEl.addEventListener('click', async (e) => {
   }
   const seg = e.target.closest('#fanSeg button');
   if (seg) { F.view = seg.dataset.v; document.getElementById('fanRank').innerHTML = renderFansRank(); return; }
+  const pc = e.target.closest('#pollList button');
+  if (pc) { castPoll(pc.dataset.pc); return; }
   const cb = e.target.closest('#clubList button');
   if (cb) { castVote(cb.dataset.club); return; }
   const s = e.target.closest('.stars button, .adj');
