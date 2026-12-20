@@ -97,7 +97,7 @@ N = len(order)
 
 T = {
  'de': dict(
-    title=lambda nm, c: f'{nm} ({c}) – Anreise, Stimmung & Bewertung',
+    title=lambda nm, c: f'{nm} ({c}) – Erfahrungen, Bewertung & Anreise',
     desc=lambda nm, city, p, sc, n: f'Meine persönliche Bewertung von {nm} in {city}: Platz {p} von {N} in meinem Stadion-Ranking ({sc}/5) nach {n} {"Spiel" if n == 1 else "Spielen"}. Stimmung, Anreise mit Bus & Bahn, Parken und Essen.',
     meta=lambda p, dt: f'Platz {p} von {N} in meinem Stadion-Ranking',
     b1='Gesamt (von 5)', b2='Stadion ★', b3='Heimfans ★ (Ø)', b4='Gästefans ★ (Ø)', howH='Wie bewerte ich?',
